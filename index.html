@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Rocky Book</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#f4f6f5; --card:#fff; --text:#16201d; --muted:#64716d; --line:#e2e7e5;
+  --accent:#0f766e; --accent-soft:#d9f2ee; --in:#15803d; --out:#b91c1c; --warn:#fff4d6; --warn-text:#6b4e00;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#101614; --card:#1a2320; --text:#e8eeec; --muted:#94a39e; --line:#2a3632;
+    --accent:#2dd4bf; --accent-soft:#143732; --in:#4ade80; --out:#f87171; --warn:#3a2f10; --warn-text:#f5d98a;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-tap-highlight-color:transparent;display:flex;flex-direction:column}
+html[lang=ur] body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",system-ui,sans-serif;line-height:1.7}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+header{background:#0f766e;color:#fff;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;font-size:19px;font-weight:650;display:flex;align-items:center;justify-content:space-between}
+#lang{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:18px;padding:5px 14px;font-size:14px;font-weight:600;min-height:36px}
+main{flex:1;overflow-y:auto;padding:14px 14px 96px;max-width:640px;width:100%;margin:0 auto}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:9px 0 8px;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--accent);font-weight:600}
+#fab{position:fixed;inset-inline-end:18px;bottom:calc(74px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;
+  background:#0f766e;color:#fff;font-size:32px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:18px 4px 8px;font-weight:650}
+html[lang=ur] h2{letter-spacing:0;font-size:14px}
+.month{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.month b{font-size:17px}
+.month button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat.wide{grid-column:1/-1}
+.stat small{display:block;color:var(--muted);font-size:12.5px;margin-bottom:2px}
+.stat span{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat span i{font-style:normal;font-size:12px;font-weight:500;color:var(--muted);margin-inline-end:4px}
+.in{color:var(--in)} .out{color:var(--out)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.row{display:flex;width:100%;align-items:center;gap:10px;padding:12px 14px;background:none;border:0;border-top:1px solid var(--line);text-align:start}
+.row:first-child{border-top:0}
+.row:active{background:var(--accent-soft)}
+.ri{flex:1;min-width:0}
+.rp{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ra{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+html[dir=rtl] .ra{text-align:left}
+.ra small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.ra small.in{color:var(--in);font-weight:700;font-size:inherit}
+.day{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:600;margin:14px 4px 6px}
+.empty{color:var(--muted);text-align:center;padding:28px 10px}
+.banner{background:var(--warn);color:var(--warn-text);border-radius:12px;padding:11px 14px;margin-bottom:12px;font-size:14px;display:flex;gap:10px;align-items:center}
+.banner button{margin-inline-start:auto;border:0;background:none;font-weight:700;color:inherit;text-decoration:underline;white-space:nowrap}
+.field{margin-bottom:13px}
+.field label,.lbl{display:block;font-size:13px;color:var(--muted);margin-bottom:5px;font-weight:600}
+input[type=text],input[type=search],input[type=date],input[type=time],input[type=number],select,textarea{
+  width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:46px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.seg label,.chips label{position:relative;margin:0}
+.seg input,.chips input{position:absolute;opacity:0;inset:0}
+.seg span,.chips span{display:block;text-align:center;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;color:var(--text);font-size:15px}
+.chips span{border-radius:22px;padding:8px 14px;font-weight:500}
+.chips input:checked+span{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:650}
+.seg input:checked+span.o{background:var(--out);border-color:var(--out);color:#fff}
+.seg input:checked+span.i{background:var(--in);border-color:var(--in);color:#fff}
+@media (prefers-color-scheme:dark){.seg input:checked+span.o,.seg input:checked+span.i{color:#101614}}
+.btn{display:block;width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:650;margin-bottom:10px;text-align:center}
+.btn.pri{background:#0f766e;border-color:#0f766e;color:#fff}
+.btn.danger{color:var(--out)}
+.hint{color:var(--muted);font-size:13.5px;margin:0 2px 12px}
+dialog{border:0;padding:0;width:100%;max-width:640px;height:100%;max-height:100%;margin:0 auto;background:var(--bg);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dh{display:flex;align-items:center;background:#0f766e;color:#fff;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;font-size:18px;font-weight:650;position:sticky;top:0;z-index:1}
+.dh button{background:none;border:0;color:#fff;font-size:24px;width:44px;height:44px}
+.db{padding:16px 14px 30px}
+.amt{font-size:26px!important;font-weight:700;font-variant-numeric:tabular-nums}
+html[dir=rtl] .amt{text-align:right}
+.ans{font-size:17px;line-height:1.45}
+html[lang=ur] .ans{line-height:1.9}
+.ans b{font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 10px;align-items:center;font-size:13px;color:var(--muted)}
+.tags span{background:var(--accent-soft);color:var(--accent);border-radius:14px;padding:3px 10px;font-weight:600}
+.ex{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px}
+.me{width:fit-content;max-width:85%;margin:14px 0 10px;margin-inline-start:auto;background:#0f766e;color:#fff;border-radius:16px;padding:9px 14px;overflow-wrap:anywhere}
+main.chat{display:flex;flex-direction:column;overflow:hidden;padding-bottom:10px}
+#chatlog{flex:1;overflow-y:auto;min-height:0}
+main.chat .addm{margin:8px 0 0}
+.draft{border-color:var(--accent)}
+.dname{font-weight:650;font-size:17px;overflow-wrap:anywhere}
+.dname small{font-weight:500;color:var(--muted)}
+.damt{font-size:24px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}
+.dmeta{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.dbtn{display:flex;gap:8px;margin-top:12px}
+.dbtn .btn{margin:0;padding:11px 6px}
+.dstate{margin-top:10px;font-weight:650;color:var(--muted)}
+.dstate.in{color:var(--in)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent);border-radius:20px;padding:6px;padding-inline-start:12px;font-size:14px;font-weight:600;margin-bottom:10px}
+.pill button{border:0;background:none;color:inherit;font-size:16px;width:26px;height:26px}
+.mrow{display:flex;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+.mrow span{flex:1}
+.mrow button{border:0;background:none;color:var(--out);font-size:14px;padding:6px}
+.addm{display:flex;gap:8px;margin-bottom:12px}
+.addm button{width:auto;margin:0;padding:0 18px;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#16201d;color:#fff;padding:10px 18px;border-radius:22px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99;max-width:90%}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header><span data-t="app">Rocky Book</span><button id="lang" type="button"></button></header>
+<main id="main"></main>
+<button id="fab" aria-label="Add entry">+</button>
+<nav id="nav">
+  <button data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="home"></span></button>
+  <button data-tab="history"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-t="history"></span></button>
+  <button data-tab="ask"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.8 9.5a2.3 2.3 0 1 1 3.3 2.1c-.7.4-1.1.9-1.1 1.6M12 16h.01"/></svg><span data-t="ask"></span></button>
+  <button data-tab="people"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span data-t="people"></span></button>
+  <button data-tab="more"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg><span data-t="backup"></span></button>
+</nav>
+
+<dialog id="dlg">
+  <form id="form" autocomplete="off">
+    <div class="dh"><button type="button" id="close" aria-label="Close">✕</button><span id="dtitle"></span></div>
+    <div class="db">
+      <div class="field seg">
+        <label><input type="radio" name="type" value="out" checked><span class="o" data-t="iPaid"></span></label>
+        <label><input type="radio" name="type" value="in"><span class="i" data-t="iReceived"></span></label>
+      </div>
+      <div class="field"><label for="f-amount" data-t="amount"></label>
+        <input class="amt" id="f-amount" type="text" inputmode="decimal" placeholder="0.00" dir="ltr" required></div>
+      <div class="field"><label for="f-person" id="l-person"></label>
+        <input id="f-person" type="text" list="people-list" data-tp="personPh" required maxlength="80">
+        <datalist id="people-list"></datalist></div>
+      <div class="field two">
+        <div><label for="f-date" data-t="date"></label><input id="f-date" type="date" required></div>
+        <div><label for="f-time" data-t="time"></label><input id="f-time" type="time" required></div>
+      </div>
+      <div class="field"><span class="lbl" data-t="how"></span><div class="chips" id="f-methods"></div></div>
+      <div class="field"><label for="f-note" data-t="note"></label>
+        <input id="f-note" type="text" data-tp="notePh" maxlength="200"></div>
+      <button class="btn pri" type="submit" data-t="save"></button>
+      <button class="btn danger" type="button" id="del" data-t="del" hidden></button>
+    </div>
+  </form>
+</dialog>
+<div id="toast"></div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const DEFAULT_METHODS = ['Cash', 'Bank transfer', 'Card', 'Cheque', 'Other'];
+
+// ---------- languages ----------
+const T = {
+  en: {
+    app: 'Rocky Book', home: 'Home', history: 'History', ask: 'Chat', people: 'People', backup: 'Backup', cur: 'AED', other: 'اردو',
+    paid: 'Paid', received: 'Received', balance: 'Balance (received − paid)', byMethod: 'By method',
+    entriesMonth: n => `Entries this month (${n})`, noEntriesMonth: m => `No entries in ${m}.<br>Tap + to add one.`,
+    noBackup: 'No backup yet. Your records exist only on this phone.', oldBackup: 'Last backup was over 2 weeks ago.', backUp: 'Back up',
+    searchPh: 'Search name or note', both: 'Paid + received', paidOnly: 'Paid only', recvOnly: 'Received only', anyMethod: 'Any method',
+    from: 'From', to: 'To', noMatch: 'Nothing matches these filters.', noEntries: 'No entries yet. Tap + to add one.',
+    peopleHint: 'Tap a name to see every entry for that person.', peopleEmpty: 'People appear here once you add entries.',
+    nEntries: n => n === 1 ? '1 entry' : `${n} entries`,
+    backupHint: 'Your records are stored only on this phone. Save a backup file regularly (send it to yourself on WhatsApp or email) so nothing is lost if the phone is lost or reset.',
+    lastBackup: d => `Last backup: ${d}.`, saveBackup: 'Save backup file', csv: 'Export for Excel (CSV)', restore: 'Restore from backup file',
+    methodsTitle: 'Payment methods', remove: 'Remove', addMethodPh: 'Add a method', add: 'Add', stored: e => `${e} stored on this phone.`,
+    newEntry: 'New entry', editEntry: 'Edit entry', iPaid: 'I paid', iReceived: 'I received', amount: 'Amount (AED)',
+    paidTo: 'Paid to', recvFrom: 'Received from', personPh: 'Name of person or company', date: 'Date', time: 'Time', how: 'How',
+    note: 'Note (optional)', notePh: 'What for, cheque no., reference…', save: 'Save', del: 'Delete this entry',
+    badAmount: 'Enter a valid amount', needName: 'Enter a name', saved: 'Saved', deleted: 'Deleted', cantSave: 'Could not save: ',
+    confirmDel: 'Delete this entry? This cannot be undone.', backupDone: 'Backup file created', nothingExport: 'Nothing to export yet',
+    notBackup: 'That is not a backup file', noneInFile: 'No entries found in that file',
+    confirmRestore: (n, fresh, old) => `Restore ${n} entries from this file?\n${fresh} new, ${old} already on this phone (these will be overwritten by the file's version).`,
+    restored: n => `Restored ${n} entries`, already: 'Already in the list', storageErr: 'Could not open storage on this phone.',
+    chatPh: 'Type an entry or a question', send: 'Send', tryAsking: 'To ask a question', toAdd: 'To add an entry',
+    chatHello: 'Type what happened and I will prepare the entry for you to confirm. You can also ask questions about your records.',
+    entryExamples: p => [`Paid ${p} 500 cash for wiring`, 'Received 2000 from Khalid by cheque', 'Paid landlord 4000 cheque yesterday for rent'],
+    draftTitle: 'Save this entry?', newName: 'new name', edit: 'Edit', cancel: 'Cancel', savedTick: 'Saved ✓', cancelled: 'Cancelled',
+    whoMissing: 'I could not tell who this was. Tap Edit to add the name.',
+    examples: p => [`How much did I pay ${p} this month?`, 'How much did I receive last month?', 'Total paid by cash this year',
+      `When did I last pay ${p}?`, 'Who did I pay the most?', 'Biggest payment last 30 days', 'What is my balance this month?'],
+    askHint: 'Works without internet and answers only from the entries saved on this phone. It understands names, methods, dates (today, last week, November, 2026…) and words in your notes.',
+    notUnderstood: w => `Sorry, I could not understand that, and nothing in your records mentions “${w}”.`,
+    ignored: w => `Nothing in your records matches “${w}”, so that part was ignored.`,
+    understood: 'Understood as:', allDates: 'All dates', mentions: x => `mentions “${x}”`, noneFound: 'No matching entries found.',
+    youPaid: a => `You paid ${a}`, youRecv: a => `You received ${a}`, paidAndRecv: (a, b) => `You paid ${a} and received ${b}`,
+    total: (tot, ent, bal) => `${tot} in ${ent}.${bal ? ` Balance ${bal}.` : ''}`,
+    balLine: (i, o, b) => `Received ${i} − paid ${o} = balance ${b}.`,
+    count: (ent, tot) => `<b>${ent}</b>. ${tot} in total.`,
+    avg: (a, ent, tot) => `Average is ${a} per entry, over ${ent}. ${tot} in total.`,
+    desc: (isIn, a, p, d, tm, m) => `${isIn ? 'received' : 'paid'} ${a} ${isIn ? 'from' : 'to'} <b>${p}</b> on ${d} at ${tm} (${m})`,
+    latest: d => `Most recent: you ${d}.`, biggest: d => `Biggest: you ${d}.`,
+    mostTo: (p, a) => `You paid the most to <b>${p}</b>: ${a}.`, mostFrom: (p, a) => `You received the most from <b>${p}</b>: ${a}.`,
+    entriesN: n => `Entries (${n})`, first50: 'Showing the first 50.',
+    today: 'today', yesterday: 'yesterday', lastN: (n, u) => `last ${n} ${u}${n > 1 ? 's' : ''}`,
+    week: k => `${k} week (Mon–Sun)`, methods: {}
+  },
+  ur: {
+    app: 'راکی بک', home: 'ہوم', history: 'ریکارڈ', ask: 'چیٹ', people: 'لوگ', backup: 'بیک اپ', cur: 'درہم', other: 'English',
+    paid: 'ادا کیے', received: 'وصول کیے', balance: 'بیلنس (وصول − ادا)', byMethod: 'طریقے کے لحاظ سے',
+    entriesMonth: n => `اس مہینے کے اندراجات (${n})`, noEntriesMonth: m => `${m} میں کوئی اندراج نہیں۔<br>نیا اندراج کرنے کے لیے + دبائیں۔`,
+    noBackup: 'ابھی تک کوئی بیک اپ نہیں۔ آپ کا ریکارڈ صرف اسی فون میں ہے۔', oldBackup: 'آخری بیک اپ دو ہفتے سے زیادہ پرانا ہے۔', backUp: 'بیک اپ لیں',
+    searchPh: 'نام یا نوٹ تلاش کریں', both: 'ادا + وصول', paidOnly: 'صرف ادا', recvOnly: 'صرف وصول', anyMethod: 'کوئی بھی طریقہ',
+    from: 'اس تاریخ سے', to: 'اس تاریخ تک', noMatch: 'ان فلٹرز کے مطابق کچھ نہیں ملا۔', noEntries: 'ابھی کوئی اندراج نہیں۔ نیا اندراج کرنے کے لیے + دبائیں۔',
+    peopleHint: 'کسی نام پر ٹیپ کریں تو اس کے تمام اندراجات نظر آئیں گے۔', peopleEmpty: 'اندراج کرنے کے بعد لوگ یہاں نظر آئیں گے۔',
+    nEntries: n => n === 1 ? '1 اندراج' : `${n} اندراجات`,
+    backupHint: 'آپ کا ریکارڈ صرف اسی فون میں محفوظ ہے۔ باقاعدگی سے بیک اپ فائل محفوظ کریں (واٹس ایپ یا ای میل پر خود کو بھیج دیں) تاکہ فون گم یا ری سیٹ ہونے پر کچھ ضائع نہ ہو۔',
+    lastBackup: d => `آخری بیک اپ: ${d}`, saveBackup: 'بیک اپ فائل محفوظ کریں', csv: 'ایکسل کے لیے ایکسپورٹ (CSV)', restore: 'بیک اپ فائل سے بحال کریں',
+    methodsTitle: 'ادائیگی کے طریقے', remove: 'ہٹائیں', addMethodPh: 'نیا طریقہ شامل کریں', add: 'شامل کریں', stored: e => `اس فون میں ${e} محفوظ ہیں۔`,
+    newEntry: 'نیا اندراج', editEntry: 'اندراج میں ترمیم', iPaid: 'میں نے ادا کیے', iReceived: 'مجھے وصول ہوئے', amount: 'رقم (درہم)',
+    paidTo: 'کس کو ادا کیے', recvFrom: 'کس سے وصول ہوئے', personPh: 'شخص یا کمپنی کا نام', date: 'تاریخ', time: 'وقت', how: 'طریقہ',
+    note: 'نوٹ (اختیاری)', notePh: 'کس لیے، چیک نمبر، حوالہ…', save: 'محفوظ کریں', del: 'یہ اندراج حذف کریں',
+    badAmount: 'درست رقم درج کریں', needName: 'نام درج کریں', saved: 'محفوظ ہو گیا', deleted: 'حذف ہو گیا', cantSave: 'محفوظ نہیں ہو سکا: ',
+    confirmDel: 'کیا یہ اندراج حذف کریں؟ یہ واپس نہیں آ سکے گا۔', backupDone: 'بیک اپ فائل بن گئی', nothingExport: 'ابھی ایکسپورٹ کے لیے کچھ نہیں',
+    notBackup: 'یہ بیک اپ فائل نہیں ہے', noneInFile: 'اس فائل میں کوئی اندراج نہیں ملا',
+    confirmRestore: (n, fresh, old) => `اس فائل سے ${n} اندراجات بحال کریں؟\n${fresh} نئے، ${old} پہلے سے اس فون میں موجود ہیں (ان کی جگہ فائل والے اندراجات آ جائیں گے)۔`,
+    restored: n => `${n} اندراجات بحال ہو گئے`, already: 'یہ پہلے سے فہرست میں ہے', storageErr: 'اس فون پر اسٹوریج نہیں کھل سکی۔',
+    chatPh: 'اندراج یا سوال لکھیں', send: 'بھیجیں', tryAsking: 'سوال پوچھنے کے لیے', toAdd: 'اندراج کرنے کے لیے',
+    chatHello: 'جو لین دین ہوا وہ لکھیں، میں اندراج تیار کر دوں گا اور آپ تصدیق کر دیں۔ آپ اپنے ریکارڈ کے بارے میں سوال بھی پوچھ سکتے ہیں۔',
+    entryExamples: p => [`${p} کو 500 نقد دیے`, 'خالد سے 2000 چیک ملے', 'کل مالک مکان کو 4000 چیک دیے کرایہ'],
+    draftTitle: 'یہ اندراج محفوظ کریں؟', newName: 'نیا نام', edit: 'ترمیم', cancel: 'منسوخ', savedTick: 'محفوظ ہو گیا ✓', cancelled: 'منسوخ کر دیا',
+    whoMissing: 'نام سمجھ نہیں آیا۔ نام شامل کرنے کے لیے ترمیم دبائیں۔',
+    examples: p => [`اس مہینے ${p} کو کتنے ادا کیے؟`, 'پچھلے مہینے کتنے وصول ہوئے؟', 'اس سال نقد کتنا ادا کیا؟',
+      `${p} کو آخری بار کب ادا کیا؟`, 'سب سے زیادہ کس کو ادا کیا؟', 'اس مہینے کا بیلنس کیا ہے؟'],
+    askHint: 'یہ انٹرنیٹ کے بغیر چلتا ہے اور صرف اسی فون میں محفوظ اندراجات سے جواب دیتا ہے۔ یہ نام، طریقے، تاریخیں (آج، پچھلے ہفتے، نومبر، 2026…) اور آپ کے نوٹس کے الفاظ سمجھتا ہے۔',
+    notUnderstood: w => `معذرت، یہ سمجھ نہیں آیا، اور آپ کے ریکارڈ میں “${w}” کا کوئی ذکر نہیں۔`,
+    ignored: w => `آپ کے ریکارڈ میں “${w}” نہیں ملا، اس لیے اسے نظر انداز کیا گیا۔`,
+    understood: 'یہ سمجھا گیا:', allDates: 'تمام تاریخیں', mentions: x => `“${x}” کا ذکر`, noneFound: 'کوئی مطابقت رکھنے والا اندراج نہیں ملا۔',
+    youPaid: a => `آپ نے ${a} ادا کیے`, youRecv: a => `آپ کو ${a} وصول ہوئے`, paidAndRecv: (a, b) => `آپ نے ${a} ادا کیے اور ${b} وصول کیے`,
+    total: (tot, ent, bal) => `${tot} (${ent})۔${bal ? ` بیلنس ${bal}۔` : ''}`,
+    balLine: (i, o, b) => `وصول ${i} − ادا ${o} = بیلنس ${b}`,
+    count: (ent, tot) => `<b>${ent}</b>۔ مجموعی طور پر ${tot}۔`,
+    avg: (a, ent, tot) => `اوسط ${a} فی اندراج (${ent})۔ مجموعی طور پر ${tot}۔`,
+    desc: (isIn, a, p, d, tm, m) => `<b>${p}</b> ${isIn ? 'سے' : 'کو'} ${a} ${isIn ? 'وصول کیے' : 'ادا کیے'}، ${d}، ${tm} (${m})`,
+    latest: d => `تازہ ترین: آپ نے ${d}۔`, biggest: d => `سب سے بڑی رقم: آپ نے ${d}۔`,
+    mostTo: (p, a) => `آپ نے سب سے زیادہ <b>${p}</b> کو ادا کیے: ${a}۔`, mostFrom: (p, a) => `آپ کو سب سے زیادہ <b>${p}</b> سے وصول ہوئے: ${a}۔`,
+    entriesN: n => `اندراجات (${n})`, first50: 'پہلے 50 دکھائے جا رہے ہیں۔',
+    today: 'آج', yesterday: 'گزشتہ کل', lastN: (n, u) => `پچھلے ${n} ${({ day: 'دن', week: 'ہفتے', month: 'مہینے' })[u]}`,
+    week: k => `${k === 'last' ? 'پچھلا ہفتہ' : 'یہ ہفتہ'} (پیر تا اتوار)`,
+    methods: { 'Cash': 'نقد', 'Bank transfer': 'بینک ٹرانسفر', 'Card': 'کارڈ', 'Cheque': 'چیک', 'Other': 'دیگر' }
+  }
+};
+let lang = 'en';
+try { lang = localStorage.getItem('cashbook-lang') || ((navigator.language || '').startsWith('ur') ? 'ur' : 'en'); } catch {}
+if (!T[lang]) lang = 'en';
+const t = (k, ...a) => { const v = T[lang][k] ?? T.en[k]; return typeof v === 'function' ? v(...a) : v; };
+const mName = m => T[lang].methods[m] || m;
+const loc = () => lang === 'ur' ? 'ur-PK' : 'en-GB';
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+  document.title = t('app');
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = t(el.dataset.tp));
+  $('#lang').textContent = t('other');
+}
+
+// ---------- storage (IndexedDB, on the phone only) ----------
+let db;
+function openDB() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('cashbook', 1);
+    r.onupgradeneeded = () => {
+      r.result.createObjectStore('entries', { keyPath: 'id' });
+      r.result.createObjectStore('settings');
+    };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+function run(store, mode, fn) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, mode);
+    const req = fn(tx.objectStore(store));
+    tx.oncomplete = () => res(req && req.result);
+    tx.onerror = tx.onabort = () => rej(tx.error);
+  });
+}
+const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
+
+// ---------- state ----------
+let entries = [];
+let methods = DEFAULT_METHODS.slice();
+let lastBackup = 0;
+let tab = 'home';
+let month = ymd(new Date()).slice(0, 7);
+let filter = { q: '', type: '', method: '', from: '', to: '', person: '' };
+let editing = null;
+let askQ = '';
+
+// ---------- helpers ----------
+function ymd(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function money(fils) { return (fils / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function aed(fils, cls) { return `<span class="${cls || ''}"><i>${t('cur')}</i><bdi dir="ltr">${money(fils)}</bdi></span>`; }
+function fmtDate(s) { return new Date(s + 'T00:00').toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); }
+function fmtDay(s) { return new Date(s + 'T00:00').toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'short' }); }
+function fmtTime(s) { let [h, m] = s.split(':').map(Number); const ap = h < 12 ? 'AM' : 'PM'; h = h % 12 || 12; return `\u2066${h}:${pad(m)} ${ap}\u2069`; }
+function fmtMonth(s) { return new Date(s + '-01T00:00').toLocaleDateString(loc(), { month: 'long', year: 'numeric' }); }
+function sortEntries() { entries.sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time) || b.created - a.created); }
+function sums(list) { let i = 0, o = 0; for (const e of list) e.type === 'in' ? i += e.amount : o += e.amount; return { in: i, out: o, net: i - o }; }
+function people() {
+  const map = new Map();
+  for (const e of entries) {
+    const k = e.person.toLowerCase();
+    const p = map.get(k) || { name: e.person, in: 0, out: 0, n: 0 };
+    p[e.type] += e.amount; p.n++;
+    map.set(k, p);
+  }
+  return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); }
+// Urdu/Arabic digits and punctuation to plain ones
+function plain(s) {
+  return s.replace(/[؟،۔]/g, ' ').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.');
+}
+
+function rowHTML(e, showDate) {
+  const meta = [showDate ? fmtDay(e.date) : null, fmtTime(e.time), mName(e.method), e.note].filter(Boolean).join(' · ');
+  return `<button class="row" data-id="${e.id}"><div class="ri"><div class="rp">${esc(e.person)}</div><div class="rm">${esc(meta)}</div></div>
+    <div class="ra ${e.type}" dir="ltr">${e.type === 'in' ? '+' : '−'} ${money(e.amount)}</div></button>`;
+}
+function splitHTML(v) {
+  return `<div class="ra" dir="ltr">${v.out ? `<span class="out">− ${money(v.out)}</span>` : ''}${v.in ? `<small class="in">+ ${money(v.in)}</small>` : ''}</div>`;
+}
+
+// ---------- views ----------
+function render() {
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  $('#fab').hidden = tab === 'more' || tab === 'ask';
+  $('#main').classList.toggle('chat', tab === 'ask');
+  ({ home: renderHome, history: renderHistory, people: renderPeople, ask: renderAsk, more: renderMore })[tab]();
+}
+
+function renderHome() {
+  const list = entries.filter(e => e.date.startsWith(month));
+  const s = sums(list);
+  const byMethod = {};
+  for (const e of list) { (byMethod[e.method] ||= { in: 0, out: 0 })[e.type] += e.amount; }
+  const stale = entries.length && Date.now() - lastBackup > 14 * 864e5;
+  const rtl = lang === 'ur';
+  $('#main').innerHTML = `
+    ${stale ? `<div class="banner">${lastBackup ? t('oldBackup') : t('noBackup')}<button data-go="more">${t('backUp')}</button></div>` : ''}
+    <div class="month"><button data-month="-1" aria-label="Previous month">${rtl ? '›' : '‹'}</button><b>${fmtMonth(month)}</b><button data-month="1" aria-label="Next month">${rtl ? '‹' : '›'}</button></div>
+    <div class="stats">
+      <div class="stat"><small>${t('paid')}</small>${aed(s.out, 'out')}</div>
+      <div class="stat"><small>${t('received')}</small>${aed(s.in, 'in')}</div>
+      <div class="stat wide"><small>${t('balance')}</small>${aed(s.net, s.net < 0 ? 'out' : 'in')}</div>
+    </div>
+    ${Object.keys(byMethod).length ? `<h2>${t('byMethod')}</h2><div class="list">${Object.entries(byMethod).map(([m, v]) =>
+      `<div class="row"><div class="ri"><div class="rp">${esc(mName(m))}</div></div>${splitHTML(v)}</div>`).join('')}</div>` : ''}
+    <h2>${t('entriesMonth', list.length)}</h2>
+    ${list.length ? `<div class="list">${list.map(e => rowHTML(e, true)).join('')}</div>` : `<div class="empty">${t('noEntriesMonth', fmtMonth(month))}</div>`}`;
+}
+
+function filtered() {
+  const q = filter.q.trim().toLowerCase();
+  return entries.filter(e =>
+    (!filter.type || e.type === filter.type) &&
+    (!filter.method || e.method === filter.method) &&
+    (!filter.from || e.date >= filter.from) &&
+    (!filter.to || e.date <= filter.to) &&
+    (!filter.person || e.person.toLowerCase() === filter.person.toLowerCase()) &&
+    (!q || (e.person + ' ' + e.note + ' ' + e.method + ' ' + mName(e.method)).toLowerCase().includes(q)));
+}
+
+function renderHistory() {
+  const allMethods = [...new Set([...methods, ...entries.map(e => e.method)])];
+  $('#main').innerHTML = `
+    ${filter.person ? `<div class="pill">${esc(filter.person)}<button data-clear-person aria-label="Clear person">✕</button></div>` : ''}
+    <div class="field"><input id="q" type="search" placeholder="${t('searchPh')}" value="${esc(filter.q)}"></div>
+    <div class="field two">
+      <select id="ft" aria-label="Type"><option value="">${t('both')}</option><option value="out">${t('paidOnly')}</option><option value="in">${t('recvOnly')}</option></select>
+      <select id="fm" aria-label="Method"><option value="">${t('anyMethod')}</option>${allMethods.map(m => `<option value="${esc(m)}">${esc(mName(m))}</option>`).join('')}</select>
+    </div>
+    <div class="field two">
+      <div><label for="ff">${t('from')}</label><input id="ff" type="date" value="${filter.from}"></div>
+      <div><label for="fto">${t('to')}</label><input id="fto" type="date" value="${filter.to}"></div>
+    </div>
+    <div id="results"></div>`;
+  $('#ft').value = filter.type; $('#fm').value = filter.method;
+  renderResults();
+}
+
+function renderResults() {
+  const list = filtered();
+  const s = sums(list);
+  let html = `<div class="stats">
+    <div class="stat"><small>${t('paid')}</small>${aed(s.out, 'out')}</div>
+    <div class="stat"><small>${t('received')}</small>${aed(s.in, 'in')}</div></div>`;
+  if (!list.length) html += `<div class="empty">${entries.length ? t('noMatch') : t('noEntries')}</div>`;
+  let day = '', open = false;
+  for (const e of list) {
+    if (e.date !== day) {
+      if (open) html += '</div>';
+      day = e.date; open = true;
+      html += `<div class="day"><span>${fmtDate(day)}</span></div><div class="list">`;
+    }
+    html += rowHTML(e, false);
+  }
+  if (open) html += '</div>';
+  $('#results').innerHTML = html;
+}
+
+function renderPeople() {
+  const ps = people();
+  $('#main').innerHTML = ps.length ? `<p class="hint">${t('peopleHint')}</p><div class="list">${ps.map(p => `
+    <button class="row" data-person="${esc(p.name)}"><div class="ri"><div class="rp">${esc(p.name)}</div><div class="rm">${t('nEntries', p.n)}</div></div>
+    ${splitHTML(p)}</button>`).join('')}</div>`
+    : `<div class="empty">${t('peopleEmpty')}</div>`;
+}
+
+function renderMore() {
+  $('#main').innerHTML = `
+    <h2>${t('backup')}</h2>
+    <p class="hint">${t('backupHint')}
+    ${lastBackup ? `<br>${t('lastBackup', new Date(lastBackup).toLocaleString(loc(), { dateStyle: 'medium', timeStyle: 'short' }))}` : ''}</p>
+    <button class="btn pri" id="bk">${t('saveBackup')}</button>
+    <button class="btn" id="csv">${t('csv')}</button>
+    <button class="btn" id="imp">${t('restore')}</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <h2>${t('methodsTitle')}</h2>
+    <div class="list">${methods.map((m, i) => `<div class="mrow"><span>${esc(mName(m))}</span>${methods.length > 1 ? `<button data-rm="${i}">${t('remove')}</button>` : ''}</div>`).join('')}</div>
+    <div class="addm"><input id="newm" type="text" placeholder="${t('addMethodPh')}" maxlength="30"><button class="btn pri" id="addm">${t('add')}</button></div>
+    <p class="hint">${t('stored', t('nEntries', entries.length))}</p>`;
+}
+
+// ---------- ask (understands plain questions in English and Urdu, works offline) ----------
+const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+const STOP = new Set(('how much many did do does i i\'ve have has had what whats what\'s is was were are the a an to from in on of for my me total all and or by with via using use used ' +
+  'money amount amounts aed dirham dirhams dhs entry entries payment payments transaction transactions record records show list tell give me please so far ' +
+  'paid pay spent spend gave give sent send expense expenses outgoing received receive got get income incoming collected ' +
+  'count number biggest largest highest most top average avg last latest recent recently when balance net who whom which time times date day days week weeks month months overall altogether during since this that it there any ever was ' +
+  'میں نے مجھے ہم کو سے کا کی کے ہے ہیں تھا تھے تھی کتنا کتنی کتنے کیا کیے کیں ہوا ہوئے ہوئی رقم پیسے روپے درہم کل بتائیں بتاؤ دکھائیں دکھاؤ اور یا پر تک لیے اب اس یہ وہ بار دفعہ کون ذریعے طور').split(' '));
+// Urdu words and phrases mapped to the English words the parser knows (longest first)
+const UR_MAP = {
+  'سب سے زیادہ': 'most', 'سب سے بڑی': 'biggest', 'سب سے بڑا': 'biggest',
+  'پچھلے مہینے': 'last month', 'پچھلے ماہ': 'last month', 'گزشتہ مہینے': 'last month', 'گزشتہ ماہ': 'last month', 'پچھلا مہینہ': 'last month',
+  'اس مہینے': 'this month', 'اس ماہ': 'this month', 'یہ مہینہ': 'this month', 'رواں ماہ': 'this month',
+  'پچھلے ہفتے': 'last week', 'گزشتہ ہفتے': 'last week', 'پچھلا ہفتہ': 'last week', 'اس ہفتے': 'this week', 'یہ ہفتہ': 'this week',
+  'پچھلے سال': 'last year', 'گزشتہ سال': 'last year', 'پچھلا سال': 'last year', 'اس سال': 'this year', 'یہ سال': 'this year',
+  'آج': 'today', 'گزشتہ کل': 'yesterday', 'کل کے دن': 'yesterday',
+  'کتنی بار': 'how many', 'کتنی دفعہ': 'how many', 'کتنی ادائیگیاں': 'how many payments', 'کتنے اندراجات': 'how many',
+  'کس کو': 'who to', 'کسے': 'who to', 'کس سے': 'who from', 'کس نے': 'who from', 'کو': 'to', 'سے': 'from',
+  'ادائیگیاں': 'payments', 'ادائیگی': 'payment', 'ادا': 'paid', 'دیے': 'paid', 'دیئے': 'paid', 'دئیے': 'paid', 'دیا': 'paid', 'دی': 'paid', 'بھیجے': 'paid', 'بھیجا': 'paid', 'خرچ': 'spent',
+  'وصول': 'received', 'موصول': 'received', 'ملے': 'received', 'ملا': 'received', 'ملی': 'received', 'آمدنی': 'income',
+  'بیلنس': 'balance', 'بقایا': 'balance', 'آخری': 'last', 'کب': 'when', 'اوسط': 'average',
+  'نقد': 'cash', 'کیش': 'cash', 'چیک': 'cheque', 'کارڈ': 'card', 'بینک ٹرانسفر': 'bank transfer', 'بینک': 'bank', 'ٹرانسفر': 'transfer',
+  'جنوری': 'january', 'فروری': 'february', 'مارچ': 'march', 'اپریل': 'april', 'مئی': 'may', 'جون': 'june',
+  'جولائی': 'july', 'اگست': 'august', 'ستمبر': 'september', 'اکتوبر': 'october', 'نومبر': 'november', 'دسمبر': 'december',
+  'دنوں': 'days', 'دن': 'days', 'ہفتوں': 'weeks', 'مہینوں': 'months', 'پچھلے': 'last', 'گزشتہ': 'last'
+};
+const UR = Object.entries(UR_MAP).sort((a, b) => b[0].length - a[0].length).map(([u, e]) => [new RegExp('(^|\\s)' + u + '(?=\\s|$)', 'g'), '$1' + e]);
+
+function askParse(q) {
+  let s = ' ' + plain(q.toLowerCase()).replace(/[?.,!;:"()]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  const r = { type: '', person: '', method: '', from: '', to: '', when: '', intent: 'total', words: [], text: '' };
+  const take = re => { const m = s.match(re); if (m) s = s.replace(m[0], ' '); return m; };
+  const has = re => re.test(s);
+  const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let m;
+
+  // person: whole name first (longest wins), otherwise a distinctive word of the name
+  const ps = people().map(p => p.name).sort((a, b) => b.length - a.length);
+  for (const name of ps) if (take(new RegExp(' ' + reEsc(name.toLowerCase()) + '(?:\'s)? '))) { r.person = name; break; }
+  if (!r.person) {
+    let best = 0;
+    for (const name of ps) {
+      const n = name.toLowerCase().split(' ').filter(w => w.length >= 3 && !STOP.has(w) && s.includes(' ' + w + ' ')).length;
+      if (n > best) { best = n; r.person = name; }
+    }
+    if (r.person) for (const w of r.person.toLowerCase().split(' ')) s = s.replace(' ' + w + ' ', ' ');
+  }
+
+  // method: as saved first, then Urdu words turned into English and tried again
+  const ms = [...new Set([...methods, ...entries.map(e => e.method)])];
+  const takeMethod = () => { for (const mt of ms) if (take(new RegExp(' ' + reEsc(mt.toLowerCase()) + ' '))) { r.method = mt; return; } };
+  takeMethod();
+  if (/[\u0600-\u06FF]/.test(s)) { for (const [re, en] of UR) s = s.replace(re, en); s = ' ' + s.replace(/\s+/g, ' ').trim() + ' '; }
+  s = s.replace(/ check /g, ' cheque ').replace(/ cheques /g, ' cheque ').replace(/ transfers /g, ' transfer ');
+  if (!r.method) takeMethod();
+  if (!r.method) for (const mt of ms) {
+    const w = mt.toLowerCase().split(' ').find(w => w.length >= 4 && w !== 'other' && s.includes(' ' + w + ' '));
+    if (w) { r.method = mt; s = s.replace(' ' + w + ' ', ' '); break; }
+  }
+
+  // dates
+  const now = new Date(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const day = n => new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + n);
+  const set = (a, b, label) => { r.from = ymd(a); r.to = ymd(b); r.when = label; };
+  const mre = MONTHS.map(x => x + '|' + x.slice(0, 3)).join('|');
+  if (take(/ today /)) set(d0, d0, t('today'));
+  else if (take(/ yesterday /)) set(day(-1), day(-1), t('yesterday'));
+  else if (m = take(/ (?:last|past) (\d+) (day|week|month)s? /)) {
+    const n = +m[1];
+    const a = m[2] === 'day' ? day(-n + 1) : m[2] === 'week' ? day(-7 * n + 1) : new Date(d0.getFullYear(), d0.getMonth() - n, d0.getDate() + 1);
+    set(a, d0, t('lastN', n, m[2]));
+  }
+  else if (m = take(/ (this|last) (week|month|year) /)) {
+    const k = m[1] === 'last' ? -1 : 0, y = d0.getFullYear(), mo = d0.getMonth();
+    if (m[2] === 'week') { const mon = day(-((d0.getDay() + 6) % 7) + 7 * k); set(mon, new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6), t('week', m[1])); }
+    else if (m[2] === 'month') { const a = new Date(y, mo + k, 1); set(a, new Date(y, mo + k + 1, 0), fmtMonth(ymd(a).slice(0, 7))); }
+    else set(new Date(y + k, 0, 1), new Date(y + k, 11, 31), String(y + k));
+  }
+  else if (m = take(new RegExp(` (${mre}) (?:(20\\d\\d) )?`))) {
+    const mo = MONTHS.findIndex(x => x.startsWith(m[1].slice(0, 3)));
+    const y = m[2] ? +m[2] : (mo > d0.getMonth() ? d0.getFullYear() - 1 : d0.getFullYear());
+    set(new Date(y, mo, 1), new Date(y, mo + 1, 0), fmtMonth(`${y}-${pad(mo + 1)}`));
+  }
+  else if (m = take(/ (20\d\d) /)) set(new Date(+m[1], 0, 1), new Date(+m[1], 11, 31), m[1]);
+
+  // paid or received
+  const out = has(/ (paid|pay|payments?|spent|spend|gave|give|sent|send|expenses?|outgoing) /), inn = has(/ (received|receive|got|income|incoming|collected) /);
+  if (out !== inn) r.type = out ? 'out' : 'in';
+  else if (!out && r.person) { if (has(/ from /)) r.type = 'in'; else if (has(/ to /)) r.type = 'out'; }
+
+  // what kind of answer
+  if (has(/ (balance|net) /)) { r.intent = 'balance'; r.type = ''; }
+  else if (has(/ (how many|count|number of) /)) r.intent = 'count';
+  else if (has(/ (biggest|largest|highest|most|top) /)) r.intent = has(/ (who|whom) /) && !r.person ? 'people' : 'biggest';
+  else if (has(/ (average|avg) /)) r.intent = 'average';
+  else if (has(/ (last|latest|recent|recently|when) /)) r.intent = 'latest';
+  else if (has(/ (who|whom) /) && !r.person) r.intent = 'people';
+
+  r.words = s.trim().split(' ').filter(w => w && !STOP.has(w) && !/^\d+$/.test(w));
+  return r;
+}
+
+// ---------- chat: type an entry or a question ----------
+let chatLog = [], drafts = [], draftIdx = null;
+const URWORDS = new Set(Object.keys(UR_MAP).flatMap(k => k.split(' ')));
+const QWORD = / (how|what|whats|what's|when|who|whom|which|total|balance|net|biggest|largest|highest|most|average|avg|count|list|show) |[?؟]|کتن|کب |کس |کسے |بیلنس|بقایا|سب سے|اوسط/;
+const BREAK = new Set(['for', 'by', 'via', 'on', 'at', 'in', 'with', 'using', 'through', 'to', 'from']);
+
+// Turns a sentence like "paid Ahmed 500 cash for wiring" into a draft entry; null when it is not an entry.
+function entryParse(q) {
+  if (QWORD.test(' ' + q.toLowerCase() + ' ')) return null;
+  let s = ' ' + plain(q.toLowerCase()).replace(/[!;"()]/g, ' ').replace(/,(?!\d)/g, ' ').replace(/\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  const take = re => { const m = s.match(re); if (m) s = s.replace(m[0], ' | '); return m; };
+  const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const orig = str => { const i = q.toLowerCase().indexOf(str); return i >= 0 ? q.substr(i, str.length) : str; };
+  let m, person = '', method = '';
+
+  // someone already in the records
+  const ps = people().map(p => p.name).sort((a, b) => b.length - a.length);
+  for (const name of ps) if (take(new RegExp(' ' + reEsc(name.toLowerCase()) + ' '))) { person = name; break; }
+  if (!person) {
+    let best = 0;
+    for (const name of ps) {
+      const n = name.toLowerCase().split(' ').filter(w => w.length >= 3 && !STOP.has(w) && !URWORDS.has(w) && s.includes(' ' + w + ' ')).length;
+      if (n > best) { best = n; person = name; }
+    }
+    if (person) for (const w of person.toLowerCase().split(' ')) s = s.replace(' ' + w + ' ', ' | ');
+  }
+  // a new name written the Urdu way: "<name> کو" or "<name> سے"
+  if (!person && /[؀-ۿ]/.test(s)) {
+    const tk = s.trim().split(' ');
+    for (let i = 1; i < tk.length && !person; i++) if (tk[i] === 'کو' || tk[i] === 'سے') {
+      let j = i - 1; const run = [];
+      while (j >= 0 && run.length < 4 && tk[j] !== '|' && !STOP.has(tk[j]) && !URWORDS.has(tk[j]) && !/^\d/.test(tk[j])) run.unshift(tk[j--]);
+      if (run.length) { person = orig(run.join(' ')); for (let k = j + 1; k < i; k++) tk[k] = '|'; s = ' ' + tk.join(' ') + ' '; }
+    }
+  }
+
+  // method
+  const ms = [...new Set([...methods, ...entries.map(e => e.method)])];
+  const takeMethod = () => { for (const mt of ms) if (take(new RegExp(' ' + reEsc(mt.toLowerCase()) + ' '))) { method = mt; return; } };
+  takeMethod();
+  const yesterdayUr = / (گزشتہ کل|کل) /.test(s);
+  if (/[؀-ۿ]/.test(s)) { s = s.replace(/ (گزشتہ کل|کل) /, ' yesterday '); for (const [re, en] of UR) s = s.replace(re, en); s = ' ' + s.replace(/\s+/g, ' ').trim() + ' '; }
+  s = s.replace(/ check /g, ' cheque ');
+  if (!method) takeMethod();
+  if (!method) for (const mt of ms) {
+    const w = mt.toLowerCase().split(' ').find(w => w.length >= 4 && w !== 'other' && s.includes(' ' + w + ' '));
+    if (w) { method = mt; s = s.replace(' ' + w + ' ', ' | '); break; }
+  }
+
+  // time and date
+  const now = new Date();
+  let d = new Date(now.getFullYear(), now.getMonth(), now.getDate()), time = `${pad(now.getHours())}:${pad(now.getMinutes())}`, yearGiven = true;
+  if (m = take(/ (?:at )?(\d{1,2})(?::(\d\d))? ?(am|pm) /)) time = `${pad(+m[1] % 12 + (m[3] === 'pm' ? 12 : 0))}:${m[2] || '00'}`;
+  else if (m = take(/ (?:at )?([01]?\d|2[0-3]):([0-5]\d) /)) time = `${pad(+m[1])}:${m[2]}`;
+  const mre = MONTHS.map(x => x + '|' + x.slice(0, 3)).join('|');
+  const dm = (day, mon, y) => { yearGiven = !!y; d = new Date(y ? +y : now.getFullYear(), MONTHS.findIndex(x => x.startsWith(mon.slice(0, 3))), day); };
+  if (take(/ today /)) {}
+  else if (take(/ yesterday /)) d.setDate(d.getDate() - 1);
+  else if (m = take(/ (\d{1,2}) days? ago /)) d.setDate(d.getDate() - +m[1]);
+  else if (m = take(/ (20\d\d)-(\d\d)-(\d\d) /)) d = new Date(+m[1], m[2] - 1, +m[3]);
+  else if (m = take(/ (?:on )?(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))? /)) { yearGiven = !!m[3]; d = new Date(m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : now.getFullYear(), m[2] - 1, +m[1]); }
+  else if (m = take(new RegExp(` (?:on )?(\\d{1,2})(?:st|nd|rd|th)? (${mre})(?: (20\\d\\d))? `))) dm(+m[1], m[2], m[3]);
+  else if (m = take(new RegExp(` (?:on )?(${mre}) (\\d{1,2})(?:st|nd|rd|th)?(?: (20\\d\\d))? `))) dm(+m[2], m[1], m[3]);
+  if (isNaN(d)) d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (!yearGiven && d > now) d.setFullYear(d.getFullYear() - 1);
+
+  // amount
+  const cur = '(?:aed|dhs|dh|dirhams?|درہم)';
+  m = take(new RegExp(` (?:${cur} )?(\\d[\\d,]*(?:\\.\\d+)?)(?:\\/-)?(?: ${cur})? `));
+  const amount = m ? Math.round(parseFloat(m[1].replace(/,/g, '')) * 100) : 0;
+  if (!(amount > 0)) return null;
+
+  // paid or received
+  const out = / (paid|pay|payment|spent|gave|give|sent|send) /.test(s), inn = / (received|receive|got|collected|income) /.test(s);
+  const type = inn && !out ? 'in' : out ? 'out' : / from /.test(s) ? 'in' : 'out';
+
+  // a new name written the English way: "to <name>", "from <name>", or the first free words
+  const tk = s.trim().split(' ');
+  if (!person) {
+    let i = tk.indexOf(type === 'in' ? 'from' : 'to');
+    if (i < 0) i = tk.indexOf(type === 'in' ? 'to' : 'from');
+    const run = [];
+    if (i >= 0) for (let j = i + 1; j < tk.length && run.length < 4 && tk[j] !== '|' && !BREAK.has(tk[j]) && !/^\d/.test(tk[j]); j++) run.push(j);
+    if (!run.length) {
+      let j = tk.findIndex(w => w !== '|' && !STOP.has(w) && !/^\d/.test(w));
+      const f = tk.indexOf('for');
+      if (j >= 0 && (f < 0 || j < f)) for (; j < tk.length && run.length < 4 && tk[j] !== '|' && !STOP.has(tk[j]) && !/^\d/.test(tk[j]); j++) run.push(j);
+    }
+    if (run.length) {
+      person = orig(run.map(j => tk[j]).join(' '));
+      if (person === person.toLowerCase()) person = person.replace(/(^|\s)[a-z]/g, c => c.toUpperCase());
+      run.forEach(j => tk[j] = '|');
+    }
+  }
+  const f = tk.indexOf('for');
+  let note = (f >= 0 ? tk.slice(f + 1).filter(w => w !== '|') : tk.filter(w => w !== '|' && !STOP.has(w))).join(' ');
+  note = orig(note);
+  const known = people().find(p => p.name.toLowerCase() === person.toLowerCase());
+  return { type, amount, person: known ? known.name : person, isNew: !known, date: ymd(d), time, method: method || methods[0], note, state: 'open' };
+}
+
+function draftHTML(i) {
+  const d = drafts[i];
+  const meta = [fmtDate(d.date), fmtTime(d.time), mName(d.method), d.note].filter(Boolean).join(' · ');
+  const foot = d.state === 'saved' ? `<div class="dstate in">${t('savedTick')}</div>` : d.state === 'cancelled' ? `<div class="dstate">${t('cancelled')}</div>`
+    : `${d.person ? '' : `<p class="hint">${t('whoMissing')}</p>`}<div class="dbtn">${d.person ? `<button class="btn pri" data-dsave="${i}">${t('save')}</button>` : ''}<button class="btn" data-dedit="${i}">${t('edit')}</button><button class="btn" data-dcancel="${i}">${t('cancel')}</button></div>`;
+  return `<div class="card draft"><div class="rm">${d.state === 'open' ? t('draftTitle') + ' · ' : ''}${t(d.type === 'in' ? 'recvFrom' : 'paidTo')}</div>
+    <div class="dname">${d.person ? esc(d.person) : '—'}${d.isNew && d.person && d.state === 'open' ? ` <small>(${t('newName')})</small>` : ''}</div>
+    <div class="damt ${d.type}">${t('cur')} <bdi dir="ltr">${money(d.amount)}</bdi></div>
+    <div class="dmeta">${esc(meta)}</div>${foot}</div>`;
+}
+
+function renderAsk() {
+  $('#main').innerHTML = `<div id="chatlog"></div><form id="askf" class="addm"><input id="askq" type="text" enterkeyhint="send" autocomplete="off" placeholder="${t('chatPh')}"><button class="btn pri">${t('send')}</button></form>`;
+  renderLog();
+}
+function renderLog() {
+  const el = $('#chatlog');
+  if (!el) return;
+  if (!chatLog.length) {
+    const anyone = (entries.find(e => e.type === 'out') || entries[0] || { person: lang === 'ur' ? 'احمد' : 'Ahmed' }).person;
+    const ex = list => list.map(x => `<button class="ex" data-ex>${esc(x)}</button>`).join('');
+    el.innerHTML = `<p class="hint">${t('chatHello')}</p><h2>${t('toAdd')}</h2>${ex(t('entryExamples', anyone))}<h2>${t('tryAsking')}</h2>${ex(t('examples', anyone))}<p class="hint">${t('askHint')}</p>`;
+    return;
+  }
+  el.innerHTML = chatLog.map(x => x.me != null ? `<div class="me">${esc(x.me)}</div>` : `<div class="bot">${x.draft != null ? draftHTML(x.draft) : x.html}</div>`).join('');
+  const mine = el.querySelectorAll('.me'), last = mine[mine.length - 1];
+  el.scrollTop = last ? last.offsetTop - el.offsetTop - 6 : el.scrollHeight;
+}
+function chatSend(text) {
+  text = text.trim();
+  if (!text) return;
+  chatLog.push({ me: text });
+  const d = entryParse(text);
+  if (d) { drafts.push(d); chatLog.push({ draft: drafts.length - 1 }); }
+  else chatLog.push({ html: answerHTML(text) });
+  const box = $('#askq'); if (box) box.value = '';
+  renderLog();
+}
+async function saveDraft(i) {
+  const d = drafts[i];
+  const e = { id: crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2),
+    type: d.type, amount: d.amount, person: d.person, date: d.date, time: d.time, method: d.method, note: d.note, created: Date.now() };
+  try { await run('entries', 'readwrite', s => s.put(e)); }
+  catch (err) { toast(t('cantSave') + err); return; }
+  entries.push(e); sortEntries(); d.state = 'saved'; renderLog(); toast(t('saved'));
+}
+
+function answerHTML(q) {
+  const r = askParse(q);
+  let list = entries.filter(e => (!r.type || e.type === r.type) && (!r.person || e.person === r.person) &&
+    (!r.method || e.method === r.method) && (!r.from || e.date >= r.from) && (!r.to || e.date <= r.to));
+  if (r.words.length) {
+    const hit = list.filter(e => r.words.every(w => (e.note + ' ' + e.person).toLowerCase().includes(w)));
+    if (hit.length) { list = hit; r.text = r.words.join(' '); }
+    else if (!r.type && !r.person && !r.method && !r.from && r.intent === 'total') return `<div class="card ans">${t('notUnderstood', esc(r.words.join(' ')))}</div>`;
+    else r.ignored = r.words.join(' ');
+  }
+  const tags = [r.type === 'out' ? t('paidOnly') : r.type === 'in' ? t('recvOnly') : t('both'), r.person, r.method && mName(r.method), r.when || t('allDates'), r.text && t('mentions', r.text)]
+    .filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
+  const s = sums(list), n = list.length;
+  const A = (v, cls) => `<b${cls ? ` class="${cls}"` : ''}>${t('cur')} <bdi dir="ltr">${money(v)}</bdi></b>`;
+  const ent = t('nEntries', n);
+  const desc = e => t('desc', e.type === 'in', A(e.amount), esc(e.person), fmtDate(e.date), `<bdi dir="ltr">${fmtTime(e.time)}</bdi>`, esc(mName(e.method)));
+  const one = r.type || (n && !s.in ? 'out' : n && !s.out ? 'in' : '');
+  const totals = one === 'out' ? t('youPaid', A(s.out)) : one === 'in' ? t('youRecv', A(s.in)) : t('paidAndRecv', A(s.out), A(s.in));
+  const bal = A(s.net, s.net < 0 ? 'out' : 'in');
+  let text, rows = list, extra = '';
+  if (!n) text = t('noneFound');
+  else if (r.intent === 'balance') text = t('balLine', A(s.in), A(s.out), bal);
+  else if (r.intent === 'count') text = t('count', ent, totals);
+  else if (r.intent === 'average') text = t('avg', A(Math.round((s.in + s.out) / n)), ent, totals);
+  else if (r.intent === 'latest') text = t('latest', desc(list[0]));
+  else if (r.intent === 'biggest') { rows = [...list].sort((a, b) => b.amount - a.amount); text = t('biggest', desc(rows[0])); }
+  else if (r.intent === 'people') {
+    const k = r.type || 'out', map = new Map();
+    for (const e of list) if (e.type === k) map.set(e.person, (map.get(e.person) || 0) + e.amount);
+    const top = [...map.entries()].sort((a, b) => b[1] - a[1]);
+    if (!top.length) text = t('noneFound');
+    else {
+      text = t(k === 'in' ? 'mostFrom' : 'mostTo', esc(top[0][0]), A(top[0][1]));
+      extra = `<h2>${t(k === 'in' ? 'recvFrom' : 'paidTo')}</h2><div class="list">${top.slice(0, 20).map(([p, v]) =>
+        `<button class="row" data-person="${esc(p)}"><div class="ri"><div class="rp">${esc(p)}</div></div><div class="ra ${k}" dir="ltr">${money(v)}</div></button>`).join('')}</div>`;
+      rows = [];
+    }
+  }
+  else text = t('total', totals, ent, one ? '' : bal);
+  return `<div class="tags">${t('understood')} ${tags}</div>${r.ignored ? `<div class="banner">${t('ignored', esc(r.ignored))}</div>` : ''}<div class="card ans">${text}</div>${extra}
+    ${rows.length ? `<h2>${t('entriesN', rows.length)}</h2><div class="list">${rows.slice(0, 50).map(e => rowHTML(e, true)).join('')}</div>${rows.length > 50 ? `<p class="hint">${t('first50')}</p>` : ''}` : ''}`;
+}
+
+// ---------- entry form ----------
+function openForm(e, draft) {
+  editing = e || null;
+  draftIdx = draft == null ? null : draft;
+  const v = e || (draft != null ? drafts[draft] : null);
+  const now = new Date();
+  const f = $('#form');
+  f.type.value = v ? v.type : 'out';
+  $('#f-amount').value = v ? (v.amount / 100).toFixed(2) : '';
+  $('#f-person').value = v ? v.person : (tab === 'history' ? filter.person : '');
+  $('#f-date').value = v ? v.date : ymd(now);
+  $('#f-time').value = v ? v.time : `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  $('#f-note').value = v ? v.note : '';
+  const ms = v && !methods.includes(v.method) ? [...methods, v.method] : methods;
+  const sel = v ? v.method : ms[0];
+  $('#f-methods').innerHTML = ms.map(m => `<label><input type="radio" name="method" value="${esc(m)}" ${m === sel ? 'checked' : ''}><span>${esc(mName(m))}</span></label>`).join('');
+  $('#people-list').innerHTML = people().map(p => `<option value="${esc(p.name)}">`).join('');
+  $('#dtitle').textContent = t(e ? 'editEntry' : 'newEntry');
+  $('#del').hidden = !e;
+  syncPersonLabel();
+  $('#dlg').showModal();
+  if (!v) $('#f-amount').focus();
+}
+function syncPersonLabel() { $('#l-person').textContent = t($('#form').type.value === 'in' ? 'recvFrom' : 'paidTo'); }
+
+$('#form').addEventListener('change', syncPersonLabel);
+$('#close').onclick = () => $('#dlg').close();
+$('#form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = $('#form');
+  const raw = plain($('#f-amount').value).replace(/,/g, '').trim();
+  const amount = Math.round(parseFloat(raw) * 100);
+  if (!/^\d*\.?\d*$/.test(raw) || !(amount > 0)) { toast(t('badAmount')); $('#f-amount').focus(); return; }
+  let person = $('#f-person').value.trim().replace(/\s+/g, ' ');
+  if (!person) { toast(t('needName')); return; }
+  const known = people().find(p => p.name.toLowerCase() === person.toLowerCase());
+  if (known) person = known.name;   // keep one spelling per person
+  const e = {
+    id: editing ? editing.id : (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)),
+    type: f.type.value, amount, person,
+    date: $('#f-date').value, time: $('#f-time').value,
+    method: f.method.value, note: $('#f-note').value.trim(),
+    created: editing ? editing.created : Date.now()
+  };
+  try { await run('entries', 'readwrite', s => s.put(e)); }
+  catch (err) { toast(t('cantSave') + err); return; }
+  entries = entries.filter(x => x.id !== e.id); entries.push(e); sortEntries();
+  if (draftIdx != null) { Object.assign(drafts[draftIdx], e, { state: 'saved' }); draftIdx = null; }
+  if (tab === 'home') month = e.date.slice(0, 7);
+  $('#dlg').close(); render(); toast(t('saved'));
+});
+$('#del').onclick = async () => {
+  if (!editing || !confirm(t('confirmDel'))) return;
+  await run('entries', 'readwrite', s => s.delete(editing.id));
+  entries = entries.filter(x => x.id !== editing.id);
+  $('#dlg').close(); render(); toast(t('deleted'));
+};
+
+// ---------- backup / export ----------
+async function giveFile(name, text, mime) {
+  const file = new File([text], name, { type: mime });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: name }); return true; }
+    catch (err) { if (err.name === 'AbortError') return false; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  return true;
+}
+async function doBackup() {
+  const ok = await giveFile(`rockybook-backup-${ymd(new Date())}.json`,
+    JSON.stringify({ app: 'cashbook', version: 1, exported: new Date().toISOString(), methods, entries }, null, 1), 'application/json');
+  if (ok) { lastBackup = Date.now(); await saveSetting('lastBackup', lastBackup); render(); toast(t('backupDone')); }
+}
+function doCSV() {
+  const q = v => { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };
+  const lines = ['Date,Time,Type,Person,Amount (AED),Method,Note'];
+  for (const e of [...entries].reverse())
+    lines.push([e.date, e.time, e.type === 'in' ? 'Received' : 'Paid', q(e.person), (e.amount / 100).toFixed(2), q(e.method), q(e.note)].join(','));
+  giveFile(`rockybook-${ymd(new Date())}.csv`, '\ufeff' + lines.join('\r\n'), 'text/csv');
+}
+async function doImport(file) {
+  let data;
+  try { data = JSON.parse(await file.text()); } catch { toast(t('notBackup')); return; }
+  const list = Array.isArray(data) ? data : data && data.entries;
+  if (!Array.isArray(list)) { toast(t('notBackup')); return; }
+  const good = list.filter(e => e && e.id && (e.type === 'in' || e.type === 'out') && Number.isInteger(e.amount) && e.amount > 0 &&
+    typeof e.person === 'string' && e.person && /^\d{4}-\d\d-\d\d$/.test(e.date) && /^\d\d:\d\d$/.test(e.time))
+    .map(e => ({ id: String(e.id), type: e.type, amount: e.amount, person: e.person, date: e.date, time: e.time,
+      method: String(e.method || 'Other'), note: String(e.note || ''), created: Number(e.created) || Date.now() }));
+  if (!good.length) { toast(t('noneInFile')); return; }
+  const have = new Set(entries.map(e => e.id));
+  const fresh = good.filter(e => !have.has(e.id)).length;
+  if (!confirm(t('confirmRestore', good.length, fresh, good.length - fresh))) return;
+  await run('entries', 'readwrite', s => { good.forEach(e => s.put(e)); });
+  if (data.methods && Array.isArray(data.methods)) {
+    methods = [...new Set([...methods, ...data.methods.map(String)])];
+    await saveSetting('methods', methods);
+  }
+  entries = await run('entries', 'readonly', s => s.getAll()); sortEntries();
+  render(); toast(t('restored', good.length));
+}
+
+// ---------- events ----------
+$('#lang').onclick = () => {
+  lang = lang === 'ur' ? 'en' : 'ur';
+  try { localStorage.setItem('cashbook-lang', lang); } catch {}
+  applyLang(); if (db) render();
+};
+$('#nav').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; tab = b.dataset.tab; if (tab !== 'history') filter.person = ''; render(); $('#main').scrollTop = 0; };
+$('#fab').onclick = () => openForm();
+$('#main').addEventListener('click', async ev => {
+  const el = ev.target;
+  const row = el.closest('[data-id]');
+  if (row) return openForm(entries.find(e => e.id === row.dataset.id));
+  const pr = el.closest('[data-person]');
+  if (pr) { filter = { q: '', type: '', method: '', from: '', to: '', person: pr.dataset.person }; tab = 'history'; render(); $('#main').scrollTop = 0; return; }
+  if (el.closest('[data-month]')) { const d = new Date(month + '-01T00:00'); d.setMonth(d.getMonth() + +el.closest('[data-month]').dataset.month); month = ymd(d).slice(0, 7); return render(); }
+  if (el.closest('[data-ex]')) return chatSend(el.closest('[data-ex]').textContent);
+  if (el.dataset.dsave) return saveDraft(+el.dataset.dsave);
+  if (el.dataset.dedit) return openForm(null, +el.dataset.dedit);
+  if (el.dataset.dcancel) { drafts[+el.dataset.dcancel].state = 'cancelled'; return renderLog(); }
+  if (el.closest('[data-go]')) { tab = 'more'; return render(); }
+  if (el.closest('[data-clear-person]')) { filter.person = ''; return render(); }
+  if (el.id === 'bk') return doBackup();
+  if (el.id === 'csv') return entries.length ? doCSV() : toast(t('nothingExport'));
+  if (el.id === 'imp') return $('#file').click();
+  if (el.id === 'addm') {
+    const v = $('#newm').value.trim();
+    if (!v) return;
+    if (methods.some(m => m.toLowerCase() === v.toLowerCase() || mName(m) === v)) return toast(t('already'));
+    methods.push(v); await saveSetting('methods', methods); return render();
+  }
+  if (el.dataset.rm) { methods.splice(+el.dataset.rm, 1); await saveSetting('methods', methods); return render(); }
+});
+$('#main').addEventListener('input', ev => {
+  const m = { q: 'q', ft: 'type', fm: 'method', ff: 'from', fto: 'to' }[ev.target.id];
+  if (m) { filter[m] = ev.target.value; renderResults(); }
+});
+$('#main').addEventListener('submit', ev => {
+  if (ev.target.id !== 'askf') return;
+  ev.preventDefault(); chatSend($('#askq').value);
+});
+$('#main').addEventListener('change', ev => {
+  if (ev.target.id === 'file' && ev.target.files[0]) doImport(ev.target.files[0]);
+});
+
+// ---------- start ----------
+applyLang();
+(async () => {
+  try {
+    db = await openDB();
+    entries = await run('entries', 'readonly', s => s.getAll());
+    methods = (await run('settings', 'readonly', s => s.get('methods'))) || methods;
+    lastBackup = (await run('settings', 'readonly', s => s.get('lastBackup'))) || 0;
+    sortEntries();
+  } catch (err) {
+    $('#main').innerHTML = `<div class="empty">${t('storageErr')}<br>${esc(err)}</div>`;
+    return;
+  }
+  render();
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
