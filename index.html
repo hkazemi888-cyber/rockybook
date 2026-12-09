@@ -36,7 +36,8 @@ main.calcv{display:flex;flex-direction:column;justify-content:flex-end;padding-b
 .cdisp small{color:var(--muted);font-size:16px;display:block;min-height:22px}
 #cout{font-size:42px;font-weight:650;line-height:1.2;overflow-x:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.ckeys button{height:62px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:24px;font-weight:600}
+.cadd{margin:14px 0 0}.calc #cbar{margin-top:6px}
+.ckeys button{height:56px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:24px;font-weight:600}
 .ckeys button:active{filter:brightness(.9)}
 .ckeys .w2{grid-column:span 2}.ckeys .fn{color:var(--out)}.ckeys .op{color:var(--accent);font-size:28px}
 .ckeys .eq{background:#0f766e;border-color:#0f766e;color:#fff;font-size:28px}
@@ -239,7 +240,7 @@ const DEFAULT_METHODS = ['Cash', 'Bank transfer', 'Card', 'Cheque', 'Other'];
 // ---------- languages ----------
 const T = {
   en: {
-    app: 'Rocky Book', home: 'Home', history: 'History', ask: 'Chat', people: 'People', backup: 'Backup', settings: 'Settings', calc: 'Calculator', language: 'Language', eAmount: 'Correct the amount (AED)', toRecv: 'Change to Received', toPaid: 'Change to Paid', pickSide: 'Tap Paid or Received to save', moreDetails: 'More details (date, method, note)', cur: 'AED',
+    app: 'Rocky Book', home: 'Home', history: 'History', ask: 'Chat', people: 'People', backup: 'Backup', settings: 'Settings', calc: 'Calculator', language: 'Language', eAmount: 'Correct the amount (AED)', toRecv: 'Change to Received', toPaid: 'Change to Paid', pickSide: 'Tap Paid or Received to save', calcAdd: 'Add the result to an account:', calcNeed: 'Work out an amount first', calcPick: 'Choose the account. It is saved as Cash, now.', calcNote: 'Note (optional)', moreDetails: 'More details (date, method, note)', cur: 'AED',
     paid: 'Paid', received: 'Received', balance: 'Balance', byMethod: 'By method',
     entriesMonth: n => `Entries this month (${n})`, noEntriesMonth: m => `No entries in ${m}.<br>Tap + to add one.`,
     noBackup: 'No backup yet. Your records exist only on this phone.', oldBackup: 'Last backup was over 2 weeks ago.', backUp: 'Back up',
@@ -313,7 +314,7 @@ const T = {
     week: k => `${k} week (Mon–Sun)`, methods: {}
   },
   ur: {
-    app: 'راکی بک', home: 'ہوم', history: 'ریکارڈ', ask: 'چیٹ', people: 'لوگ', backup: 'بیک اپ', settings: 'سیٹنگز', calc: 'کیلکولیٹر', language: 'زبان', eAmount: 'رقم درست کریں (درہم)', toRecv: 'وصول میں بدلیں', toPaid: 'ادا میں بدلیں', pickSide: 'محفوظ کرنے کے لیے ادا یا وصول پر ٹیپ کریں', moreDetails: 'مزید تفصیل (تاریخ، طریقہ، نوٹ)', cur: 'درہم',
+    app: 'راکی بک', home: 'ہوم', history: 'ریکارڈ', ask: 'چیٹ', people: 'لوگ', backup: 'بیک اپ', settings: 'سیٹنگز', calc: 'کیلکولیٹر', language: 'زبان', eAmount: 'رقم درست کریں (درہم)', toRecv: 'وصول میں بدلیں', toPaid: 'ادا میں بدلیں', pickSide: 'محفوظ کرنے کے لیے ادا یا وصول پر ٹیپ کریں', calcAdd: 'نتیجہ کسی کھاتے میں شامل کریں:', calcNeed: 'پہلے رقم کا حساب کریں', calcPick: 'کھاتہ چنیں۔ یہ ابھی، نقد کے طور پر محفوظ ہوگا۔', calcNote: 'نوٹ (اختیاری)', moreDetails: 'مزید تفصیل (تاریخ، طریقہ، نوٹ)', cur: 'درہم',
     paid: 'ادا کیے', received: 'وصول کیے', balance: 'بیلنس', byMethod: 'طریقے کے لحاظ سے',
     entriesMonth: n => `اس مہینے کے اندراجات (${n})`, noEntriesMonth: m => `${m} میں کوئی اندراج نہیں۔<br>نیا اندراج کرنے کے لیے + دبائیں۔`,
     noBackup: 'ابھی تک کوئی بیک اپ نہیں۔ آپ کا ریکارڈ صرف اسی فون میں ہے۔', oldBackup: 'آخری بیک اپ دو ہفتے سے زیادہ پرانا ہے۔', backUp: 'بیک اپ لیں',
@@ -388,7 +389,7 @@ const T = {
     methods: { 'Cash': 'نقد', 'Bank transfer': 'بینک ٹرانسفر', 'Card': 'کارڈ', 'Cheque': 'چیک', 'Other': 'دیگر' }
   },
   fa: {
-    app: 'راکی بوک', home: 'خانه', history: 'سوابق', ask: 'گفتگو', people: 'افراد', backup: 'پشتیبان', settings: 'تنظیمات', calc: 'ماشین حساب', language: 'زبان', eAmount: 'اصلاح مبلغ (درهم)', toRecv: 'تغییر به دریافتی', toPaid: 'تغییر به پرداختی', pickSide: 'برای ذخیره، پرداخت یا دریافت را بزنید', moreDetails: 'جزئیات بیشتر (تاریخ، روش، یادداشت)', cur: 'درهم',
+    app: 'راکی بوک', home: 'خانه', history: 'سوابق', ask: 'گفتگو', people: 'افراد', backup: 'پشتیبان', settings: 'تنظیمات', calc: 'ماشین حساب', language: 'زبان', eAmount: 'اصلاح مبلغ (درهم)', toRecv: 'تغییر به دریافتی', toPaid: 'تغییر به پرداختی', pickSide: 'برای ذخیره، پرداخت یا دریافت را بزنید', calcAdd: 'افزودن نتیجه به یک حساب:', calcNeed: 'اول مبلغ را حساب کنید', calcPick: 'حساب را انتخاب کنید. همین حالا به‌صورت نقد ذخیره می‌شود.', calcNote: 'یادداشت (اختیاری)', moreDetails: 'جزئیات بیشتر (تاریخ، روش، یادداشت)', cur: 'درهم',
     paid: 'پرداختی', received: 'دریافتی', balance: 'تراز', byMethod: 'بر اساس روش',
     entriesMonth: n => `ثبت‌های این ماه (${n})`, noEntriesMonth: m => `در ${m} هیچ ثبتی نیست.<br>برای افزودن، + را بزنید.`,
     noBackup: 'هنوز پشتیبانی گرفته نشده. سوابق شما فقط روی همین گوشی است.', oldBackup: 'از آخرین پشتیبان بیش از دو هفته گذشته است.', backUp: 'پشتیبان بگیر',
@@ -503,7 +504,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '20';
+const VERSION = '21';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -1288,6 +1289,7 @@ function answerHTML(q, scope) {
 
 // ---------- calculator ----------
 let calc = { cur: '0', acc: null, op: null, fresh: true };
+const ARROW_OUT = '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>', ARROW_IN = '<svg viewBox="0 0 24 24"><path d="M17 7L7 17M15 17H7V9"/></svg>';
 const cfmt = n => !isFinite(n) ? 'Error' : String(parseFloat(n.toFixed(6)));
 const cshow = v => { if (v === 'Error') return v; const [i, d] = v.split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (d != null ? '.' + d : ''); };
 function calcKey(k) {
@@ -1309,8 +1311,37 @@ function renderCalc() {
   $('#main').innerHTML = `<div class="calc" dir="ltr"><div class="cdisp"><small id="cexp">${calc.op ? cshow(cfmt(calc.acc)) + ' ' + sym[calc.op] : '&nbsp;'}</small><div id="cout">${cshow(calc.cur)}</div></div>
     <div class="ckeys">${key('C', 'C', 'fn w2')}${key('B', '⌫', 'fn')}${key('/', '÷', 'op')}
     ${key('7')}${key('8')}${key('9')}${key('*', '×', 'op')}${key('4')}${key('5')}${key('6')}${key('-', '−', 'op')}
-    ${key('1')}${key('2')}${key('3')}${key('+', '+', 'op')}${key('0', '0', 'w2')}${key('.')}${key('=', '=', 'eq')}</div></div>`;
+    ${key('1')}${key('2')}${key('3')}${key('+', '+', 'op')}${key('0', '0', 'w2')}${key('.')}${key('=', '=', 'eq')}</div>
+    <p class="hint cadd" dir="auto">${t('calcAdd')}</p><div id="cbar" dir="${lang === 'en' ? 'ltr' : 'rtl'}"><button class="btn sideb in" data-cadd="in">${ARROW_IN}${t('received')}</button><button class="btn sideb out" data-cadd="out">${ARROW_OUT}${t('paid')}</button></div></div>`;
 }
+// save the calculator's result into an account as paid or received
+let calcPend = null;
+function calcAdd(type) {
+  if (calc.op) calcKey('=');
+  renderCalc();
+  const amount = Math.round(parseFloat(calc.cur) * 100);
+  if (!(amount > 0)) return toast(t('calcNeed'));
+  if (!canWrite()) return;
+  calcPend = { type, amount };
+  const names = allNames();
+  sheet(`${t(type === 'in' ? 'received' : 'paid')} · ${t('cur')} ${money(amount)}`, `<p class="hint">${t('calcPick')}</p>
+    <div class="field"><input id="ca-note" type="text" maxlength="120" autocomplete="off" placeholder="${t('calcNote')}"></div>
+    <div class="list" id="ca-list">${names.map(n => `<button class="row" data-cacct="${esc(n)}"><span class="av">${esc(n.trim()[0].toUpperCase())}</span><div class="ri"><div class="rp">${esc(n)}</div></div></button>`).join('')}</div>
+    <div class="addm" style="margin-top:14px"><input id="ca-new" type="text" maxlength="80" autocomplete="off" placeholder="${t('acctName')}"><button class="btn pri" id="ca-newgo">${t('add')}</button></div>`);
+}
+$('#adlg').addEventListener('click', async ev => {
+  const row = ev.target.closest('[data-cacct]'), go = ev.target.id === 'ca-newgo';
+  if (!calcPend || (!row && !go)) return;
+  let person = row ? row.dataset.cacct : $('#ca-new').value.trim().replace(/\s+/g, ' ');
+  if (!person) { toast(t('needName')); return $('#ca-new').focus(); }
+  const known = allNames().find(n => n.toLowerCase() === person.toLowerCase());
+  if (known) person = known;
+  const now = new Date(), pend = calcPend; calcPend = null;
+  const e = await addEntry({ type: pend.type, amount: pend.amount, person, date: ymd(now), time: `${pad(now.getHours())}:${pad(now.getMinutes())}`, method: methods[0], note: $('#ca-note').value.trim() });
+  if (!e) return;
+  calc = { cur: '0', acc: null, op: null, fresh: true };
+  $('#adlg').close(); chatAcct = person; cPeriod = 'all'; cAsk = false; sel.clear(); tab = 'ask'; render(); toast(t('saved'));
+});
 
 // ---------- quick edit: correct the amount or delete ----------
 function openEdit(e) {
@@ -1500,6 +1531,8 @@ $('#main').addEventListener('click', async ev => {
   }
   const lb = el.closest('[data-lang]');
   if (lb) return setLang(lb.dataset.lang);
+  const ca = el.closest('[data-cadd]');
+  if (ca) return calcAdd(ca.dataset.cadd);
   const ck = el.closest('[data-k]');
   if (ck) { calcKey(ck.dataset.k); return renderCalc(); }
   if (el.closest('#bpaid')) return chatSend($('#askq').value, 'out');
