@@ -111,6 +111,16 @@ main.chat .addm{margin:8px 0 0}
 .sharebar{margin:0 0 12px}
 .dstate{margin-top:10px;font-weight:650;color:var(--muted)}
 .dstate.in{color:var(--in)}
+#lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+.lockbox{width:100%;max-width:340px;text-align:center}
+.lockbox h1{font-size:24px;margin:0 0 6px;color:var(--accent)}
+.lockbox p{color:var(--muted);margin:0 0 16px}
+.lockbox .devid{margin-bottom:14px}
+.lockbox input{margin-bottom:12px}
+#pinin{text-align:center;font-size:28px;letter-spacing:.4em}
+#pinmsg{min-height:24px;color:var(--out);font-weight:600;margin:4px 0}
+.linkbtn{background:none;border:0;color:var(--accent);text-decoration:underline;padding:10px}
+input[type=password]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:46px}
 .devcard{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .devcard small{color:var(--muted);font-size:12.5px}
 .devcard .btn{width:auto;margin:0;padding:10px 18px}
@@ -164,6 +174,7 @@ main.chat .addm{margin:8px 0 0}
     </div>
   </form>
 </dialog>
+<div id="lock" hidden></div>
 <div id="toast"></div>
 
 <script>
@@ -197,6 +208,13 @@ const T = {
     restored: n => `Restored ${n} entries`, already: 'Already in the list', storageErr: 'Could not open storage on this phone.',
     share: 'Share', copyStmt: 'Copy', stmtCopied: 'Account copied', stmtTitle: p => `Account: ${p}`, asOf: d => `As of ${d}`,
     period: (a, b) => `${a || '…'} to ${b || '…'}`, totalPaid: 'Total paid', totalRecv: 'Total received', balShort: 'Balance (received − paid)',
+    pinTitle: 'PIN lock', pinOffHint: 'Set a 4 to 6 digit PIN so nobody else can open Rocky Book on this phone.',
+    newPin: 'New PIN', confirmPin: 'Repeat PIN', setPin: 'Turn on PIN lock', pinOnHint: 'PIN lock is on. Enter your PIN to turn it off.',
+    curPin: 'Current PIN', pinOff: 'Turn off PIN lock', pinBad: 'PIN must be 4 to 6 digits', pinMismatch: 'The two PINs do not match',
+    pinSet: 'PIN lock is on', pinRemoved: 'PIN lock is off', wrongPin: 'Wrong PIN', enterPin: 'Enter your PIN', unlock: 'Unlock',
+    forgot: 'Forgot PIN?', back: 'Back', resetPh: 'Paste PIN reset code', resetBtn: 'Remove PIN', badReset: 'That reset code is not valid for this phone',
+    forgotHint: 'Send this device number to the seller and ask for a PIN reset code. Enter it below to remove the PIN. Your records stay safe.',
+    tryLater: n => `Too many wrong tries. Wait ${n} seconds.`,
     actTitle: 'Activation', activated: 'Activated ✓', activate: 'Activate', devNo: 'Device number', copy: 'Copy', copied: 'Copied',
     trialLeft: n => n === 1 ? 'Free trial: 1 day left.' : `Free trial: ${n} days left.`,
     trialEnded: 'The free trial has ended. Activate to add new entries.',
@@ -248,6 +266,13 @@ const T = {
     restored: n => `${n} اندراجات بحال ہو گئے`, already: 'یہ پہلے سے فہرست میں ہے', storageErr: 'اس فون پر اسٹوریج نہیں کھل سکی۔',
     share: 'شیئر کریں', copyStmt: 'کاپی کریں', stmtCopied: 'کھاتہ کاپی ہو گیا', stmtTitle: p => `کھاتہ: ${p}`, asOf: d => `${d} تک`,
     period: (a, b) => `${a || '…'} سے ${b || '…'} تک`, totalPaid: 'کل ادا', totalRecv: 'کل وصول', balShort: 'بیلنس (وصول − ادا)',
+    pinTitle: 'پن لاک', pinOffHint: '4 سے 6 ہندسوں کا پن لگائیں تاکہ اس فون پر کوئی اور راکی بک نہ کھول سکے۔',
+    newPin: 'نیا پن', confirmPin: 'پن دوبارہ لکھیں', setPin: 'پن لاک آن کریں', pinOnHint: 'پن لاک آن ہے۔ بند کرنے کے لیے اپنا پن درج کریں۔',
+    curPin: 'موجودہ پن', pinOff: 'پن لاک بند کریں', pinBad: 'پن 4 سے 6 ہندسوں کا ہونا چاہیے', pinMismatch: 'دونوں پن ایک جیسے نہیں ہیں',
+    pinSet: 'پن لاک آن ہو گیا', pinRemoved: 'پن لاک بند ہو گیا', wrongPin: 'غلط پن', enterPin: 'اپنا پن درج کریں', unlock: 'کھولیں',
+    forgot: 'پن بھول گئے؟', back: 'واپس', resetPh: 'پن ری سیٹ کوڈ یہاں پیسٹ کریں', resetBtn: 'پن ہٹائیں', badReset: 'یہ ری سیٹ کوڈ اس فون کے لیے درست نہیں',
+    forgotHint: 'یہ ڈیوائس نمبر فروخت کنندہ کو بھیجیں اور پن ری سیٹ کوڈ مانگیں۔ پن ہٹانے کے لیے وہ کوڈ نیچے درج کریں۔ آپ کا ریکارڈ محفوظ رہے گا۔',
+    tryLater: n => `بہت زیادہ غلط کوششیں۔ ${n} سیکنڈ انتظار کریں۔`,
     actTitle: 'ایکٹیویشن', activated: 'ایکٹیویٹ ہو چکا ✓', activate: 'ایکٹیویٹ کریں', devNo: 'ڈیوائس نمبر', copy: 'کاپی', copied: 'کاپی ہو گیا',
     trialLeft: n => n === 1 ? 'مفت آزمائش: 1 دن باقی ہے۔' : `مفت آزمائش: ${n} دن باقی ہیں۔`,
     trialEnded: 'مفت آزمائش ختم ہو گئی ہے۔ نئے اندراج کے لیے ایکٹیویٹ کریں۔',
@@ -323,10 +348,10 @@ const TRIAL_DAYS = 7;
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
-async function verifyCode(code) {
+async function verifyCode(code, prefix = 'rockybook:') {
   try {
     const key = await crypto.subtle.importKey('raw', b64d(PUB), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
-    return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, b64d(code.replace(/\s+/g, '')), new TextEncoder().encode('rockybook:' + deviceId));
+    return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, b64d(code.replace(/\s+/g, '')), new TextEncoder().encode(prefix + deviceId));
   } catch { return false; }
 }
 const trialLeft = () => Math.ceil((firstRun + TRIAL_DAYS * 864e5 - Date.now()) / 864e5);
@@ -340,6 +365,43 @@ function canWrite() {
 function trialBanner() {
   return licensed ? '' : `<div class="banner">${locked() ? t('trialEnded') : t('trialLeft', trialLeft())}<button data-go="more">${t('activate')}</button></div>`;
 }
+
+// ---------- PIN lock (a screen lock; the PIN itself is never stored, only a salted hash) ----------
+let pin = null, unlocked = true, hiddenAt = 0, pinFails = 0, pinWait = 0;
+async function pinHash(p, salt) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: Uint8Array.from(salt), iterations: 100000, hash: 'SHA-256' }, k, 256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+const pinOk = async p => !!pin && (await pinHash(p, pin.salt)) === pin.hash;
+function showLock(forgot) {
+  unlocked = false;
+  if ($('#dlg').open) $('#dlg').close();
+  $('#main').innerHTML = '';
+  const el = $('#lock');
+  el.hidden = false;
+  el.innerHTML = forgot
+    ? `<div class="lockbox"><h1>${t('forgot')}</h1><p>${t('forgotHint')}</p><div class="devid" dir="ltr">${devFmt()}</div>
+       <input id="resetin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr" placeholder="${t('resetPh')}">
+       <button class="btn pri" id="resetgo">${t('resetBtn')}</button><div id="pinmsg"></div><button class="linkbtn" id="lockback">${t('back')}</button></div>`
+    : `<div class="lockbox"><h1>${t('app')}</h1><p>${t('enterPin')}</p>
+       <form id="pinf"><input id="pinin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" dir="ltr"><button class="btn pri">${t('unlock')}</button></form>
+       <div id="pinmsg"></div><button class="linkbtn" id="forgot">${t('forgot')}</button></div>`;
+  const box = $('#pinin'); if (box) box.focus();
+}
+function openApp() { unlocked = true; $('#lock').hidden = true; $('#lock').innerHTML = ''; render(); }
+async function tryUnlock() {
+  const left = Math.ceil((pinWait - Date.now()) / 1000);
+  if (left > 0) { $('#pinmsg').textContent = t('tryLater', left); return; }
+  const p = plain($('#pinin').value).trim();
+  if (!p) return;
+  if (await pinOk(p)) { pinFails = 0; await saveSetting('pinFails', 0); return openApp(); }
+  pinFails++; $('#pinin').value = '';
+  if (pinFails >= 5) { pinWait = Date.now() + 60000; await saveSetting('pinWait', pinWait); }
+  await saveSetting('pinFails', pinFails);
+  $('#pinmsg').textContent = pinFails >= 5 ? t('tryLater', 60) : t('wrongPin');
+}
+async function clearPin() { pin = null; pinFails = 0; pinWait = 0; await saveSetting('pin', null); await saveSetting('pinFails', 0); await saveSetting('pinWait', 0); }
 
 // ---------- state ----------
 let entries = [];
@@ -518,6 +580,12 @@ function renderMore() {
     <h2>${t('methodsTitle')}</h2>
     <div class="list">${methods.map((m, i) => `<div class="mrow"><span>${esc(mName(m))}</span>${methods.length > 1 ? `<button data-rm="${i}">${t('remove')}</button>` : ''}</div>`).join('')}</div>
     <div class="addm"><input id="newm" type="text" placeholder="${t('addMethodPh')}" maxlength="30"><button class="btn pri" id="addm">${t('add')}</button></div>
+    <h2>${t('pinTitle')}</h2>
+    ${pin ? `<p class="hint">${t('pinOnHint')}</p>
+      <div class="addm"><input id="pincur" type="password" inputmode="numeric" maxlength="6" autocomplete="off" dir="ltr" placeholder="${t('curPin')}"><button class="btn" id="pinoff">${t('pinOff')}</button></div>`
+    : `<p class="hint">${t('pinOffHint')}</p>
+      <div class="field two"><input id="pin1" type="password" inputmode="numeric" maxlength="6" autocomplete="off" dir="ltr" placeholder="${t('newPin')}"><input id="pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" dir="ltr" placeholder="${t('confirmPin')}"></div>
+      <button class="btn" id="pinset">${t('setPin')}</button>`}
     <p class="hint">${t('stored', t('nEntries', entries.length))}</p>
     ${licensed ? act : ''}`;
 }
@@ -927,8 +995,25 @@ async function doImport(file) {
 $('#lang').onclick = () => {
   lang = lang === 'ur' ? 'en' : 'ur';
   try { localStorage.setItem('cashbook-lang', lang); } catch {}
-  applyLang(); if (db) render();
+  applyLang(); if (db && unlocked) render();
 };
+$('#lock').addEventListener('submit', ev => { ev.preventDefault(); tryUnlock(); });
+$('#lock').addEventListener('click', async ev => {
+  const id = ev.target.id;
+  if (id === 'forgot') return showLock(true);
+  if (id === 'lockback') return showLock(false);
+  if (id === 'resetgo') {
+    const code = $('#resetin').value.trim();
+    if (!code) return;
+    if (!(await verifyCode(code, 'rockybook-pinreset:'))) { $('#pinmsg').textContent = t('badReset'); return; }
+    await clearPin(); openApp(); toast(t('pinRemoved'));
+  }
+});
+// lock again after the app has been in the background for a minute
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) hiddenAt = Date.now();
+  else if (pin && unlocked && hiddenAt && Date.now() - hiddenAt > 60000) showLock(false);
+});
 $('#nav').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; tab = b.dataset.tab; if (tab !== 'history') filter.person = ''; render(); $('#main').scrollTop = 0; };
 $('#fab').onclick = () => openForm();
 $('#main').addEventListener('click', async ev => {
@@ -950,6 +1035,18 @@ $('#main').addEventListener('click', async ev => {
     if (!code) return;
     if (!(await verifyCode(code))) return toast(t('badCode'));
     licensed = true; await saveSetting('license', code); render(); return toast(t('actDone'));
+  }
+  if (el.id === 'pinset') {
+    const a = plain($('#pin1').value).trim(), b = plain($('#pin2').value).trim();
+    if (!/^\d{4,6}$/.test(a)) return toast(t('pinBad'));
+    if (a !== b) return toast(t('pinMismatch'));
+    const salt = [...crypto.getRandomValues(new Uint8Array(16))];
+    pin = { salt, hash: await pinHash(a, salt) };
+    await saveSetting('pin', pin); render(); return toast(t('pinSet'));
+  }
+  if (el.id === 'pinoff') {
+    if (!(await pinOk(plain($('#pincur').value).trim()))) return toast(t('wrongPin'));
+    await clearPin(); render(); return toast(t('pinRemoved'));
   }
   if (el.id === 'shareP') return shareStatement(false);
   if (el.id === 'copyP') return shareStatement(true);
@@ -994,12 +1091,15 @@ applyLang();
     if (!firstRun) { firstRun = Date.now(); await saveSetting('firstRun', firstRun); }
     const lic = await run('settings', 'readonly', s => s.get('license'));
     licensed = !!lic && await verifyCode(lic);
+    pin = (await run('settings', 'readonly', s => s.get('pin'))) || null;
+    pinFails = (await run('settings', 'readonly', s => s.get('pinFails'))) || 0;
+    pinWait = (await run('settings', 'readonly', s => s.get('pinWait'))) || 0;
     sortEntries();
   } catch (err) {
     $('#main').innerHTML = `<div class="empty">${t('storageErr')}<br>${esc(err)}</div>`;
     return;
   }
-  render();
+  if (pin) showLock(false); else render();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

@@ -11,7 +11,7 @@ main{max-width:520px;margin:0 auto;padding:18px 16px 40px}
 h1{font-size:20px;margin:6px 0 4px}
 p{color:#64716d;font-size:14px;margin:0 0 16px}
 label{display:block;font-size:13px;color:#64716d;font-weight:600;margin:14px 0 5px}
-input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #d5dcd9;border-radius:10px;background:#fff}
+input,textarea,select{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #d5dcd9;border-radius:10px;background:#fff}
 textarea{height:120px;font-family:ui-monospace,monospace;font-size:14px;word-break:break-all}
 button{width:100%;font:inherit;font-weight:650;padding:13px;border-radius:12px;border:0;background:#0f766e;color:#fff;margin-top:14px}
 button.sec{background:#fff;color:#16201d;border:1px solid #d5dcd9}
@@ -27,9 +27,11 @@ button.sec{background:#fff;color:#16201d;border:1px solid #d5dcd9}
 <input id="pw" type="password" autocomplete="current-password">
 <label for="dev">Customer's device number</label>
 <input id="dev" type="text" placeholder="ABCD-EFGH" autocapitalize="characters" autocomplete="off">
-<button id="go">Make activation code</button>
+<label for="kind">Kind of code</label>
+<select id="kind"><option value="rockybook:">Activation code (unlocks the app)</option><option value="rockybook-pinreset:">PIN reset code (customer forgot their PIN)</option></select>
+<button id="go">Make code</button>
 <div id="msg"></div>
-<label for="out">Activation code</label>
+<label for="out">Code to send</label>
 <textarea id="out" readonly></textarea>
 <button id="copy" class="sec">Copy code</button>
 </main>
@@ -53,9 +55,9 @@ $('go').onclick = async () => {
     try { pk = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d64(KEY.iv) }, aes, d64(KEY.ct)); }
     catch { return say('Wrong maker password.', 'bad'); }
     const key = await crypto.subtle.importKey('pkcs8', pk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
-    const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode('rockybook:' + dev));
+    const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode($('kind').value + dev));
     $('out').value = e64(sig);
-    say('Code ready for ' + dev.slice(0, 4) + '-' + dev.slice(4) + '. It works only on that phone.', 'ok');
+    say(($('kind').value === 'rockybook:' ? 'Activation code' : 'PIN reset code') + ' ready for ' + dev.slice(0, 4) + '-' + dev.slice(4) + '. It works only on that phone.', 'ok');
   } catch (err) { say('Something went wrong: ' + err, 'bad'); }
 };
 $('copy').onclick = async () => {
