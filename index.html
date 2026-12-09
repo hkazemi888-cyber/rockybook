@@ -108,6 +108,7 @@ main.chat .addm{margin:8px 0 0}
 .dmeta{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
 .dbtn{display:flex;gap:8px;margin-top:12px}
 .dbtn .btn{margin:0;padding:11px 6px}
+.sharebar{margin:0 0 12px}
 .dstate{margin-top:10px;font-weight:650;color:var(--muted)}
 .dstate.in{color:var(--in)}
 .devcard{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -194,6 +195,8 @@ const T = {
     notBackup: 'That is not a backup file', noneInFile: 'No entries found in that file',
     confirmRestore: (n, fresh, old) => `Restore ${n} entries from this file?\n${fresh} new, ${old} already on this phone (these will be overwritten by the file's version).`,
     restored: n => `Restored ${n} entries`, already: 'Already in the list', storageErr: 'Could not open storage on this phone.',
+    share: 'Share', copyStmt: 'Copy', stmtCopied: 'Account copied', stmtTitle: p => `Account: ${p}`, asOf: d => `As of ${d}`,
+    period: (a, b) => `${a || '…'} to ${b || '…'}`, totalPaid: 'Total paid', totalRecv: 'Total received', balShort: 'Balance (received − paid)',
     actTitle: 'Activation', activated: 'Activated ✓', activate: 'Activate', devNo: 'Device number', copy: 'Copy', copied: 'Copied',
     trialLeft: n => n === 1 ? 'Free trial: 1 day left.' : `Free trial: ${n} days left.`,
     trialEnded: 'The free trial has ended. Activate to add new entries.',
@@ -243,6 +246,8 @@ const T = {
     notBackup: 'یہ بیک اپ فائل نہیں ہے', noneInFile: 'اس فائل میں کوئی اندراج نہیں ملا',
     confirmRestore: (n, fresh, old) => `اس فائل سے ${n} اندراجات بحال کریں؟\n${fresh} نئے، ${old} پہلے سے اس فون میں موجود ہیں (ان کی جگہ فائل والے اندراجات آ جائیں گے)۔`,
     restored: n => `${n} اندراجات بحال ہو گئے`, already: 'یہ پہلے سے فہرست میں ہے', storageErr: 'اس فون پر اسٹوریج نہیں کھل سکی۔',
+    share: 'شیئر کریں', copyStmt: 'کاپی کریں', stmtCopied: 'کھاتہ کاپی ہو گیا', stmtTitle: p => `کھاتہ: ${p}`, asOf: d => `${d} تک`,
+    period: (a, b) => `${a || '…'} سے ${b || '…'} تک`, totalPaid: 'کل ادا', totalRecv: 'کل وصول', balShort: 'بیلنس (وصول − ادا)',
     actTitle: 'ایکٹیویشن', activated: 'ایکٹیویٹ ہو چکا ✓', activate: 'ایکٹیویٹ کریں', devNo: 'ڈیوائس نمبر', copy: 'کاپی', copied: 'کاپی ہو گیا',
     trialLeft: n => n === 1 ? 'مفت آزمائش: 1 دن باقی ہے۔' : `مفت آزمائش: ${n} دن باقی ہیں۔`,
     trialEnded: 'مفت آزمائش ختم ہو گئی ہے۔ نئے اندراج کے لیے ایکٹیویٹ کریں۔',
@@ -425,7 +430,8 @@ function filtered() {
 function renderHistory() {
   const allMethods = [...new Set([...methods, ...entries.map(e => e.method)])];
   $('#main').innerHTML = `
-    ${filter.person ? `<div class="pill">${esc(filter.person)}<button data-clear-person aria-label="Clear person">✕</button></div>` : ''}
+    ${filter.person ? `<div class="pill">${esc(filter.person)}<button data-clear-person aria-label="Clear person">✕</button></div>
+    <div class="dbtn sharebar"><button class="btn pri" id="shareP">${t('share')}</button><button class="btn" id="copyP">${t('copyStmt')}</button></div>` : ''}
     <div class="field"><input id="q" type="search" placeholder="${t('searchPh')}" value="${esc(filter.q)}"></div>
     <div class="field two">
       <select id="ft" aria-label="Type"><option value="">${t('both')}</option><option value="out">${t('paidOnly')}</option><option value="in">${t('recvOnly')}</option></select>
@@ -438,6 +444,33 @@ function renderHistory() {
     <div id="results"></div>`;
   $('#ft').value = filter.type; $('#fm').value = filter.method;
   renderResults();
+}
+
+// A person's account as plain text, for WhatsApp or any other app
+function statementText() {
+  const list = [...filtered()].reverse(), s = sums(list);
+  const dt = x => new Date(x + 'T00:00').toLocaleDateString(loc(), { day: 'numeric', month: 'short', year: 'numeric' });
+  const lines = [`*${t('app')}*`, `*${t('stmtTitle', filter.person)}*`,
+    filter.from || filter.to ? t('period', filter.from && dt(filter.from), filter.to && dt(filter.to)) : t('asOf', dt(ymd(new Date()))), ''];
+  for (const e of list) lines.push([dt(e.date), `${t(e.type === 'in' ? 'received' : 'paid')} ${t('cur')} ${money(e.amount)}`, mName(e.method), e.note].filter(Boolean).join(' · '));
+  lines.push('', `${t('totalPaid')}: ${t('cur')} ${money(s.out)}`, `${t('totalRecv')}: ${t('cur')} ${money(s.in)}`, `*${t('balShort')}: ${t('cur')} ${money(s.net)}*`);
+  return lines.join('\n');
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+}
+async function shareStatement(copyOnly) {
+  if (!filtered().length) return toast(t('nothingExport'));
+  const text = statementText();
+  if (!copyOnly && navigator.share) {
+    try { await navigator.share({ text }); return; }
+    catch (err) { if (err.name === 'AbortError') return; }
+  }
+  await copyText(text); toast(t('stmtCopied'));
 }
 
 function renderResults() {
@@ -918,6 +951,8 @@ $('#main').addEventListener('click', async ev => {
     if (!(await verifyCode(code))) return toast(t('badCode'));
     licensed = true; await saveSetting('license', code); render(); return toast(t('actDone'));
   }
+  if (el.id === 'shareP') return shareStatement(false);
+  if (el.id === 'copyP') return shareStatement(true);
   if (el.id === 'bk') return doBackup();
   if (el.id === 'csv') return entries.length ? doCSV() : toast(t('nothingExport'));
   if (el.id === 'imp') return $('#file').click();
