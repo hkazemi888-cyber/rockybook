@@ -139,8 +139,11 @@ details.msum summary{font-size:13px;text-transform:uppercase;letter-spacing:.05e
 .chead .btn{padding:9px 11px;font-size:14.5px}
 #hscroll{flex:1;overflow-y:auto;min-height:0}
 #hconv .linkbtn{display:block;margin:0 auto}
-#cbar{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-#cbar .seg span{padding:9px 10px}
+#askf{margin-top:8px}#askf input{width:100%}
+#cbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.sideb{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;color:#fff;font-size:17px;padding:14px 8px}
+.sideb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sideb.in{background:#15803d;border-color:#15803d}.sideb.out{background:#b91c1c;border-color:#b91c1c}
 .cbal{position:sticky;top:0;z-index:1;background:var(--bg);padding:6px 2px 8px;font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
 .cbal span{font-weight:700}
 .cbal i{font-style:normal;font-weight:500;font-size:11.5px;margin-inline-end:3px}
@@ -236,7 +239,7 @@ const DEFAULT_METHODS = ['Cash', 'Bank transfer', 'Card', 'Cheque', 'Other'];
 // ---------- languages ----------
 const T = {
   en: {
-    app: 'Rocky Book', home: 'Home', history: 'History', ask: 'Chat', people: 'People', backup: 'Backup', settings: 'Settings', calc: 'Calculator', language: 'Language', eAmount: 'Correct the amount (AED)', moreDetails: 'More details (date, method, note)', cur: 'AED',
+    app: 'Rocky Book', home: 'Home', history: 'History', ask: 'Chat', people: 'People', backup: 'Backup', settings: 'Settings', calc: 'Calculator', language: 'Language', eAmount: 'Correct the amount (AED)', toRecv: 'Change to Received', toPaid: 'Change to Paid', pickSide: 'Tap Paid or Received to save', moreDetails: 'More details (date, method, note)', cur: 'AED',
     paid: 'Paid', received: 'Received', balance: 'Balance', byMethod: 'By method',
     entriesMonth: n => `Entries this month (${n})`, noEntriesMonth: m => `No entries in ${m}.<br>Tap + to add one.`,
     noBackup: 'No backup yet. Your records exist only on this phone.', oldBackup: 'Last backup was over 2 weeks ago.', backUp: 'Back up',
@@ -310,7 +313,7 @@ const T = {
     week: k => `${k} week (Mon–Sun)`, methods: {}
   },
   ur: {
-    app: 'راکی بک', home: 'ہوم', history: 'ریکارڈ', ask: 'چیٹ', people: 'لوگ', backup: 'بیک اپ', settings: 'سیٹنگز', calc: 'کیلکولیٹر', language: 'زبان', eAmount: 'رقم درست کریں (درہم)', moreDetails: 'مزید تفصیل (تاریخ، طریقہ، نوٹ)', cur: 'درہم',
+    app: 'راکی بک', home: 'ہوم', history: 'ریکارڈ', ask: 'چیٹ', people: 'لوگ', backup: 'بیک اپ', settings: 'سیٹنگز', calc: 'کیلکولیٹر', language: 'زبان', eAmount: 'رقم درست کریں (درہم)', toRecv: 'وصول میں بدلیں', toPaid: 'ادا میں بدلیں', pickSide: 'محفوظ کرنے کے لیے ادا یا وصول پر ٹیپ کریں', moreDetails: 'مزید تفصیل (تاریخ، طریقہ، نوٹ)', cur: 'درہم',
     paid: 'ادا کیے', received: 'وصول کیے', balance: 'بیلنس', byMethod: 'طریقے کے لحاظ سے',
     entriesMonth: n => `اس مہینے کے اندراجات (${n})`, noEntriesMonth: m => `${m} میں کوئی اندراج نہیں۔<br>نیا اندراج کرنے کے لیے + دبائیں۔`,
     noBackup: 'ابھی تک کوئی بیک اپ نہیں۔ آپ کا ریکارڈ صرف اسی فون میں ہے۔', oldBackup: 'آخری بیک اپ دو ہفتے سے زیادہ پرانا ہے۔', backUp: 'بیک اپ لیں',
@@ -385,7 +388,7 @@ const T = {
     methods: { 'Cash': 'نقد', 'Bank transfer': 'بینک ٹرانسفر', 'Card': 'کارڈ', 'Cheque': 'چیک', 'Other': 'دیگر' }
   },
   fa: {
-    app: 'راکی بوک', home: 'خانه', history: 'سوابق', ask: 'گفتگو', people: 'افراد', backup: 'پشتیبان', settings: 'تنظیمات', calc: 'ماشین حساب', language: 'زبان', eAmount: 'اصلاح مبلغ (درهم)', moreDetails: 'جزئیات بیشتر (تاریخ، روش، یادداشت)', cur: 'درهم',
+    app: 'راکی بوک', home: 'خانه', history: 'سوابق', ask: 'گفتگو', people: 'افراد', backup: 'پشتیبان', settings: 'تنظیمات', calc: 'ماشین حساب', language: 'زبان', eAmount: 'اصلاح مبلغ (درهم)', toRecv: 'تغییر به دریافتی', toPaid: 'تغییر به پرداختی', pickSide: 'برای ذخیره، پرداخت یا دریافت را بزنید', moreDetails: 'جزئیات بیشتر (تاریخ، روش، یادداشت)', cur: 'درهم',
     paid: 'پرداختی', received: 'دریافتی', balance: 'تراز', byMethod: 'بر اساس روش',
     entriesMonth: n => `ثبت‌های این ماه (${n})`, noEntriesMonth: m => `در ${m} هیچ ثبتی نیست.<br>برای افزودن، + را بزنید.`,
     noBackup: 'هنوز پشتیبانی گرفته نشده. سوابق شما فقط روی همین گوشی است.', oldBackup: 'از آخرین پشتیبان بیش از دو هفته گذشته است.', backUp: 'پشتیبان بگیر',
@@ -500,7 +503,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '19';
+const VERSION = '20';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -1147,7 +1150,7 @@ function draftHTML(i) {
     <div class="dmeta">${esc(meta)}</div>${foot}</div>`;
 }
 
-let chatAcct = '', chatType = 'out', cPeriod = 'all', lpFired = false;
+let chatAcct = '', cPeriod = 'all', lpFired = false;
 const sel = new Set();
 function chatShown() {
   const r = periodRange(cPeriod);
@@ -1182,8 +1185,9 @@ function renderFoot() {
     el.innerHTML = `<div id="selbar"><span>${t('nSel', sel.size)} · <bdi dir="ltr">${signed(s.net)}</bdi></span><button class="btn pri" id="selwa">${t(acctOf(chatAcct) && acctOf(chatAcct).wa ? 'whatsapp' : 'share')}</button><button class="btn" id="selx">${t('cancel')}</button></div>`;
     return;
   }
-  el.innerHTML = `<div id="cbar"><div class="seg"><label><input type="radio" name="ctype" value="out"${chatType === 'out' ? ' checked' : ''}><span class="o">${t('iPaid')}</span></label><label><input type="radio" name="ctype" value="in"${chatType === 'in' ? ' checked' : ''}><span class="i">${t('iReceived')}</span></label></div></div>
-    <form id="askf" class="addm"><input id="askq" type="text" enterkeyhint="send" autocomplete="off" placeholder="${t('chatPhAcct')}"><button class="btn pri">${t('send')}</button></form>`;
+  const up = '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>', down = '<svg viewBox="0 0 24 24"><path d="M17 7L7 17M15 17H7V9"/></svg>';
+  el.innerHTML = `<form id="askf"><input id="askq" type="text" inputmode="text" enterkeyhint="done" autocomplete="off" placeholder="${t('chatPhAcct')}"></form>
+    <div id="cbar"><button class="btn sideb in" id="brecv" type="button">${down}${t('received')}</button><button class="btn sideb out" id="bpaid" type="button">${up}${t('paid')}</button></div>`;
 }
 function renderLog() {
   const el = $('#chatlog');
@@ -1209,14 +1213,15 @@ function chatWa() {
   sendTo(chatAcct, acctText(chatAcct, list, picked ? t('selEntries') : cPeriod === 'all' ? '' : t(PERIODS[cPeriod])));
   if (picked) { sel.clear(); renderAsk(); }
 }
-async function chatSend(text) {
+async function chatSend(text, type) {
   text = text.trim();
-  if (!text || !chatAcct) return;
+  if (!chatAcct) return;
+  if (!text) { toast(t('needAmount')); const b = $('#askq'); if (b) b.focus(); return; }
   const box = $('#askq');
   const d = entryParse(text, chatAcct);
   if (!d) return toast(t('needAmount'));
   if (!canWrite()) return;
-  d.type = chatType;
+  d.type = type;
   const e = await addEntry(d);
   if (!e) return;
   if (box) box.value = '';
@@ -1315,13 +1320,13 @@ function openEdit(e) {
   sheet(esc(e.person), `<p class="hint">${t(e.type === 'in' ? 'received' : 'paid')} · ${fmtDate(e.date)} · ${esc(mName(e.method))}${e.note ? ' · ' + esc(e.note) : ''}</p>
     <div class="field"><label for="e-amt">${t('eAmount')}</label><input id="e-amt" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${(e.amount / 100).toFixed(2)}"></div>
     <button class="btn pri" id="e-save">${t('save')}</button><button class="btn" id="e-wa">${t(wa ? 'sendWa' : 'share')}</button>
-    <button class="btn" id="e-more">${t('moreDetails')}</button><button class="btn danger" id="e-del" style="margin-top:22px">${t('del')}</button>`);
+    <button class="btn" id="e-flip">${t(e.type === 'in' ? 'toPaid' : 'toRecv')}</button><button class="btn" id="e-more">${t('moreDetails')}</button><button class="btn danger" id="e-del" style="margin-top:22px">${t('del')}</button>`);
   $('#e-amt').focus(); $('#e-amt').select();
 }
 $('#adlg').addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'e-amt') { ev.preventDefault(); $('#e-save').click(); } });
 $('#adlg').addEventListener('click', async ev => {
   const id = ev.target.id;
-  if (!editing || !/^e-(save|wa|more|del)$/.test(id)) return;
+  if (!editing || !/^e-(save|wa|more|del|flip)$/.test(id)) return;
   if (id === 'e-wa') return sendTo(editing.person, acctText(editing.person, [editing], ''));
   if (id === 'e-more') { const e = editing; $('#adlg').close(); return openForm(e); }
   if (!canWrite()) return $('#adlg').close();
@@ -1335,6 +1340,7 @@ $('#adlg').addEventListener('click', async ev => {
   const amount = Math.round(parseFloat(raw) * 100);
   if (!/^\d*\.?\d*$/.test(raw) || !(amount > 0)) { toast(t('badAmount')); return $('#e-amt').focus(); }
   const e = { ...editing, amount };
+  if (id === 'e-flip') e.type = e.type === 'in' ? 'out' : 'in';
   try { await run('entries', 'readwrite', s => s.put(e)); } catch (err) { return toast(t('cantSave') + err); }
   entries = entries.filter(x => x.id !== e.id); entries.push(e); sortEntries();
   $('#adlg').close(); render(); toast(t('saved'));
@@ -1496,6 +1502,8 @@ $('#main').addEventListener('click', async ev => {
   if (lb) return setLang(lb.dataset.lang);
   const ck = el.closest('[data-k]');
   if (ck) { calcKey(ck.dataset.k); return renderCalc(); }
+  if (el.closest('#bpaid')) return chatSend($('#askq').value, 'out');
+  if (el.closest('#brecv')) return chatSend($('#askq').value, 'in');
   if (el.id === 'newacct') return openNewAcct();
   const ac = el.closest('[data-acct]');
   if (ac) { chatAcct = ac.dataset.acct; cPeriod = 'all'; cAsk = false; sel.clear(); tab = 'ask'; return render(); }
@@ -1573,12 +1581,11 @@ $('#main').addEventListener('submit', ev => {
   if (ev.target.id === 'haskf') { ev.preventDefault(); const q = $('#hask').value.trim(); if (!q) return; hLog.push(qaHTML(q, filter.person)); render(); return toLastQ($('#hscroll')); }
   if (ev.target.id === 'caskf') { ev.preventDefault(); return chatAsk($('#caq').value); }
   if (ev.target.id !== 'askf') return;
-  ev.preventDefault(); chatSend($('#askq').value);
+  ev.preventDefault(); toast(t('pickSide'));
 });
 $('#main').addEventListener('change', ev => {
   if (ev.target.id === 'file' && ev.target.files[0]) doImport(ev.target.files[0]);
   if (ev.target.id === 'fp') { filter.person = ev.target.value; render(); }
-  if (ev.target.name === 'ctype') chatType = ev.target.value;
 });
 
 // ---------- start ----------
