@@ -537,7 +537,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '31';
+const VERSION = '32';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -668,7 +668,7 @@ const saveAccounts = () => saveSetting('accounts', accounts);
 // opening balance, in the same sign as the balance: negative = they owe me, positive = I owe them
 const openOf = n => { const a = acctOf(n); return a && a.open ? a.open : 0; };
 const acctNet = n => entries.reduce((x, e) => e.person.toLowerCase() === String(n).toLowerCase() ? x + (e.type === 'in' ? e.amount : -e.amount) : x, openOf(n));
-const balHTML = (f, cur) => f ? `<span class="${f < 0 ? 'out' : 'in'}">${t(f < 0 ? 'owesYouL' : 'youOweL')} <i>${esc(curL(cur))}</i><bdi dir="ltr">${money(Math.abs(f))}</bdi></span>` : `<span>${t('settled')}</span>`;
+const balHTML = (f, cur) => f ? `<span class="${f < 0 ? 'in' : 'out'}">${t(f < 0 ? 'owesYouL' : 'youOweL')} <i>${esc(curL(cur))}</i><bdi dir="ltr">${money(Math.abs(f))}</bdi></span>` : `<span>${t('settled')}</span>`;
 const balStmt = (name, f) => f ? t(f < 0 ? 'stmtOwes' : 'stmtOwed', name, `${curL(curOf(name))} ${money(Math.abs(f))}`) : t('settled');
 const openFields = (id, cur) => `<div class="field"><label for="${id}-open">${t('startAmt')}</label><input id="${id}-open" type="text" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="0.00" value="${cur ? (Math.abs(cur) / 100).toFixed(2) : ''}">
     <div class="seg" style="margin-top:8px"><label><input type="radio" name="${id}-side" value="they"${cur > 0 ? '' : ' checked'}><span class="o">${t('theyOwe')}</span></label><label><input type="radio" name="${id}-side" value="me"${cur > 0 ? ' checked' : ''}><span class="i">${t('iOwe')}</span></label></div></div>`;
@@ -820,7 +820,7 @@ function renderHome() {
   const rows = [...empties, ...accts.values()].map(a => {
     const e = a.last, prev = e ? [t(e.type === 'in' ? 'received' : 'paid') + ' ' + money(e.amount), mName(e.method), e.note].filter(Boolean).join(' · ') : t('noEntriesYet');
     return `<button class="row" data-acct="${esc(a.name)}"><span class="av">${esc([...a.name.trim()][0] || '?').toUpperCase()}</span><div class="ri"><div class="rp">${esc(a.name)}</div><div class="rm">${esc(prev)}</div></div>
-      <div class="ra"><span class="when">${e ? esc(e.date === today ? fmtTime(e.time) : fmtDay(e.date)) : ''}</span>${(n => n ? `<span class="${n < 0 ? 'out' : 'in'}"><em>${t(n < 0 ? 'owesYouL' : 'youOweL')}${multiCur ? ' ' + esc(curL(curOf(a.name))) : ''}</em> <bdi dir="ltr">${money(Math.abs(n))}</bdi></span>` : `<span class="zero">${t('settled')}</span>`)(a.net + openOf(a.name))}</div></button>`;
+      <div class="ra"><span class="when">${e ? esc(e.date === today ? fmtTime(e.time) : fmtDay(e.date)) : ''}</span>${(n => n ? `<span class="${n < 0 ? 'in' : 'out'}"><em>${t(n < 0 ? 'owesYouL' : 'youOweL')}${multiCur ? ' ' + esc(curL(curOf(a.name))) : ''}</em> <bdi dir="ltr">${money(Math.abs(n))}</bdi></span>` : `<span class="zero">${t('settled')}</span>`)(a.net + openOf(a.name))}</div></button>`;
   }).join('');
   $('#main').innerHTML = `
     ${langPicked ? '' : langBtns()}
