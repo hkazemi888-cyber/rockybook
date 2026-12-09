@@ -30,7 +30,8 @@ button{cursor:pointer}
 header{background:#0f766e;color:#fff;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;font-size:19px;font-weight:650;display:flex;align-items:center;justify-content:space-between}
 header span{white-space:nowrap}
 .langs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.langs .btn{padding:11px 4px}
-.calc{max-width:420px;margin:0 auto}
+main.calcv{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:18px}
+.calc{max-width:420px;width:100%;margin:0 auto}
 .cdisp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;text-align:right}
 .cdisp small{color:var(--muted);font-size:16px;display:block;min-height:22px}
 #cout{font-size:42px;font-weight:650;line-height:1.2;overflow-x:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -499,7 +500,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '18';
+const VERSION = '19';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -715,6 +716,7 @@ function render() {
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === (tab === 'ask' ? 'home' : tab)));
   $('#fab').hidden = tab !== 'home';
   $('#main').classList.toggle('chat', tab === 'ask' || tab === 'history');
+  $('#main').classList.toggle('calcv', tab === 'calc');
   ({ home: renderHome, history: renderHistory, people: renderPeople, ask: renderAsk, more: renderMore, calc: renderCalc })[tab]();
 }
 
