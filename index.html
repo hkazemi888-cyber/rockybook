@@ -425,6 +425,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
+const VERSION = '13';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -668,7 +669,7 @@ function renderMore() {
       <div class="field two"><input id="pin1" type="password" inputmode="numeric" maxlength="6" autocomplete="off" dir="ltr" placeholder="${t('newPin')}"><input id="pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" dir="ltr" placeholder="${t('confirmPin')}"></div>
       <button class="btn" id="pinset">${t('setPin')}</button>`}
     <p class="hint">${t('stored', t('nEntries', entries.length))}</p>
-    ${licensed ? act : ''}`;
+    ${licensed ? act : ''}<p class="hint" id="ver" dir="ltr">Rocky Book v${VERSION}</p>`;
 }
 
 // ---------- ask (understands plain questions in English and Urdu, works offline) ----------
@@ -1262,7 +1263,14 @@ applyLang();
   }
   if (pin) showLock(false); else render();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) {
+    // when a newer version has been fetched, switch to it straight away (unless a form is open)
+    const had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !$('#dlg').open && !($('#askq') && $('#askq').value)) location.reload(); });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+    }).catch(() => {});
+  }
 })();
 </script>
 </body>
