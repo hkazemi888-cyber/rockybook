@@ -103,6 +103,13 @@ html[dir=rtl] .ans{line-height:1.9}
 main.chat{display:flex;flex-direction:column;overflow:hidden;padding-bottom:10px}
 #chatlog{flex:1;overflow-y:auto;min-height:0}
 main.chat .addm{margin:8px 0 0}
+.av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:18px}
+.ra .when{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-bottom:2px}
+.hometop{display:flex;gap:8px;margin-bottom:10px}
+.hometop input{flex:1;min-width:0}
+.hometop .btn{margin:0;width:auto;white-space:nowrap;padding:0 14px}
+details.msum{margin-top:6px}
+details.msum summary{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:650;padding:12px 4px;cursor:pointer}
 #cbar{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 #cbar .seg span{padding:9px 10px}
 .cbal{position:sticky;top:0;z-index:1;background:var(--bg);padding:6px 2px 8px;font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
@@ -236,6 +243,7 @@ const T = {
     acctNone: 'No account (type a full sentence)', acctNew: '+ New account', acctNamePh: 'New account name', chatPhAcct: 'Amount, method, note',
     needAmount: 'Type the amount, for example: 200 cash', bal: 'Balance',
     acctHint: 'Choose I paid or I received, then type the amount, for example "200 cash cable". It is saved straight away. Tap a saved entry to change or delete it.',
+    searchAcct: 'Search name', monthSum: 'Monthly summary', homeEmpty: 'No accounts yet. Tap “+ New account” to start.',
     chatPh: 'Type an entry or a question', send: 'Send', tryAsking: 'To ask a question', toAdd: 'To add an entry',
     chatHello: 'Type what happened and I will prepare the entry for you to confirm. You can also ask questions about your records.',
     entryExamples: p => [`Paid ${p} 500 cash for wiring`, 'Received 2000 from Khalid by cheque', 'Paid landlord 4000 cheque yesterday for rent'],
@@ -297,6 +305,7 @@ const T = {
     acctNone: 'کوئی کھاتہ نہیں (پورا جملہ لکھیں)', acctNew: '+ نیا کھاتہ', acctNamePh: 'نئے کھاتے کا نام', chatPhAcct: 'رقم، طریقہ، نوٹ',
     needAmount: 'رقم لکھیں، مثلاً: 200 نقد', bal: 'بیلنس',
     acctHint: '"میں نے ادا کیے" یا "مجھے وصول ہوئے" چنیں، پھر رقم لکھیں، مثلاً "200 نقد کیبل"۔ اندراج فوراً محفوظ ہو جاتا ہے۔ بدلنے یا حذف کرنے کے لیے اندراج پر ٹیپ کریں۔',
+    searchAcct: 'نام تلاش کریں', monthSum: 'ماہانہ خلاصہ', homeEmpty: 'ابھی کوئی کھاتہ نہیں۔ شروع کرنے کے لیے “+ نیا کھاتہ” دبائیں۔',
     chatPh: 'اندراج یا سوال لکھیں', send: 'بھیجیں', tryAsking: 'سوال پوچھنے کے لیے', toAdd: 'اندراج کرنے کے لیے',
     chatHello: 'جو لین دین ہوا وہ لکھیں، میں اندراج تیار کر دوں گا اور آپ تصدیق کر دیں۔ آپ اپنے ریکارڈ کے بارے میں سوال بھی پوچھ سکتے ہیں۔',
     entryExamples: p => [`${p} کو 500 نقد دیے`, 'خالد سے 2000 چیک ملے', 'کل مالک مکان کو 4000 چیک دیے کرایہ'],
@@ -359,6 +368,7 @@ const T = {
     acctNone: 'بدون حساب (جمله کامل بنویسید)', acctNew: '+ حساب جدید', acctNamePh: 'نام حساب جدید', chatPhAcct: 'مبلغ، روش، یادداشت',
     needAmount: 'مبلغ را بنویسید، مثلاً: 200 نقد', bal: 'تراز',
     acctHint: '«پرداخت کردم» یا «دریافت کردم» را انتخاب کنید، سپس مبلغ را بنویسید، مثلاً «200 نقد کابل». بلافاصله ذخیره می‌شود. برای تغییر یا حذف، روی ثبت بزنید.',
+    searchAcct: 'جستجوی نام', monthSum: 'خلاصه ماهانه', homeEmpty: 'هنوز حسابی نیست. برای شروع «+ حساب جدید» را بزنید.',
     chatPh: 'یک ثبت یا سؤال بنویسید', send: 'ارسال', tryAsking: 'برای پرسیدن سؤال', toAdd: 'برای افزودن ثبت',
     chatHello: 'بنویسید چه اتفاقی افتاد تا ثبت را آماده کنم و شما تأیید کنید. همچنین می‌توانید درباره سوابق خود سؤال بپرسید.',
     entryExamples: p => [`به ${p} 500 نقد دادم`, 'از خالد 2000 چک گرفتم', 'دیروز به صاحبخانه 4000 چک دادم برای اجاره'],
@@ -425,7 +435,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '13';
+const VERSION = '14';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -537,6 +547,7 @@ function render() {
   ({ home: renderHome, history: renderHistory, people: renderPeople, ask: renderAsk, more: renderMore })[tab]();
 }
 
+let homeOpen = localStorage['rb-msum'] === '1';
 function renderHome() {
   const list = entries.filter(e => e.date.startsWith(month));
   const s = sums(list);
@@ -544,9 +555,20 @@ function renderHome() {
   for (const e of list) { (byMethod[e.method] ||= { in: 0, out: 0 })[e.type] += e.amount; }
   const stale = entries.length && Date.now() - lastBackup > 14 * 864e5;
   const rtl = lang !== 'en';
+  // accounts, most recent first, like a chat list
+  const accts = new Map(), today = ymd(new Date());
+  for (const e of entries) { const k = e.person.toLowerCase(); let a = accts.get(k); if (!a) accts.set(k, a = { name: e.person, last: e, net: 0 }); a.net += e.type === 'in' ? e.amount : -e.amount; }
+  const rows = [...accts.values()].map(a => {
+    const e = a.last, prev = [t(e.type === 'in' ? 'received' : 'paid') + ' ' + money(e.amount), mName(e.method), e.note].filter(Boolean).join(' · ');
+    return `<button class="row" data-acct="${esc(a.name)}"><span class="av">${esc([...a.name.trim()][0] || '?').toUpperCase()}</span><div class="ri"><div class="rp">${esc(a.name)}</div><div class="rm">${esc(prev)}</div></div>
+      <div class="ra"><span class="when">${esc(e.date === today ? fmtTime(e.time) : fmtDay(e.date))}</span><span class="${a.net < 0 ? 'out' : 'in'}" dir="ltr">${money(a.net)}</span></div></button>`;
+  }).join('');
   $('#main').innerHTML = `
     ${trialBanner()}
     ${stale ? `<div class="banner">${lastBackup ? t('oldBackup') : t('noBackup')}<button data-go="more">${t('backUp')}</button></div>` : ''}
+    <div class="hometop"><input id="hq" type="search" autocomplete="off" placeholder="${t('searchAcct')}"><button class="btn pri" id="newacct">${t('acctNew')}</button></div>
+    ${rows ? `<div class="list" id="accts">${rows}</div>` : `<div class="empty">${t('homeEmpty')}</div>`}
+    <details class="msum"${homeOpen ? ' open' : ''}><summary>${t('monthSum')}</summary>
     <div class="month"><button data-month="-1" aria-label="Previous month">${rtl ? '›' : '‹'}</button><b>${fmtMonth(month)}</b><button data-month="1" aria-label="Next month">${rtl ? '‹' : '›'}</button></div>
     <div class="stats">
       <div class="stat"><small>${t('paid')}</small>${aed(s.out, 'out')}</div>
@@ -556,9 +578,9 @@ function renderHome() {
     ${Object.keys(byMethod).length ? `<h2>${t('byMethod')}</h2><div class="list">${Object.entries(byMethod).map(([m, v]) =>
       `<div class="row"><div class="ri"><div class="rp">${esc(mName(m))}</div></div>${splitHTML(v)}</div>`).join('')}</div>` : ''}
     <h2>${t('entriesMonth', list.length)}</h2>
-    ${list.length ? `<div class="list">${list.map(e => rowHTML(e, true)).join('')}</div>` : `<div class="empty">${t('noEntriesMonth', fmtMonth(month))}</div>`}`;
+    ${list.length ? `<div class="list">${list.map(e => rowHTML(e, true)).join('')}</div>` : `<div class="empty">${t('noEntriesMonth', fmtMonth(month))}</div>`}</details>`;
+  $('.msum').ontoggle = ev => { homeOpen = ev.target.open; localStorage['rb-msum'] = homeOpen ? '1' : '0'; };
 }
-
 function filtered() {
   const q = filter.q.trim().toLowerCase();
   return entries.filter(e =>
@@ -1180,6 +1202,8 @@ $('#main').addEventListener('click', async ev => {
   const el = ev.target;
   const row = el.closest('[data-id]');
   if (row) return openForm(entries.find(e => e.id === row.dataset.id));
+  const ac = el.closest('[data-acct]');
+  if (ac || el.id === 'newacct') { chatNew = !ac; chatAcct = ac ? ac.dataset.acct : ''; tab = 'ask'; render(); const f = $(chatNew ? '#cnew' : '#askq'); if (chatNew && f) f.focus(); return; }
   const pr = el.closest('[data-person]');
   if (pr) { filter = { q: '', type: '', method: '', from: '', to: '', person: pr.dataset.person }; tab = 'history'; render(); $('#main').scrollTop = 0; return; }
   if (el.closest('[data-month]')) { const d = new Date(month + '-01T00:00'); d.setMonth(d.getMonth() + +el.closest('[data-month]').dataset.month); month = ymd(d).slice(0, 7); return render(); }
@@ -1224,6 +1248,7 @@ $('#main').addEventListener('click', async ev => {
 $('#main').addEventListener('input', ev => {
   const m = { q: 'q', ft: 'type', fm: 'method', ff: 'from', fto: 'to' }[ev.target.id];
   if (m) { filter[m] = ev.target.value; renderResults(); }
+  if (ev.target.id === 'hq') { const q = ev.target.value.trim().toLowerCase(); document.querySelectorAll('#accts .row').forEach(r => { r.hidden = !!q && !r.dataset.acct.toLowerCase().includes(q); }); }
 });
 $('#main').addEventListener('submit', ev => {
   if (ev.target.id !== 'askf') return;
