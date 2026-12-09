@@ -530,7 +530,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '28';
+const VERSION = '29';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -1383,10 +1383,11 @@ function calcKey(k) {
   else if (k === 'B') { if (!c.fresh) c.cur = c.cur.slice(0, -1) || '0'; }
   else {
     const x = parseFloat(c.cur), shown = cshow(c.cur);
-    if (k === '=') c.tape = (c.op ? c.tape : '') + shown + ' =';
+    if (k === '=' && c.op && c.fresh) c.tape = c.tape.replace(/ \S+ $/, '') + ' =';   // a sign with no number after it is ignored
+    else if (k === '=') c.tape = (c.op ? c.tape : '') + shown + ' =';
     else if (c.op && c.fresh) c.tape = c.tape.replace(/\S+ $/, CSYM[k] + ' ');
     else c.tape = (c.op ? c.tape : '') + shown + ' ' + CSYM[k] + ' ';
-    if (c.op && (!c.fresh || k === '=')) { const a = c.acc; c.acc = c.op === '+' ? a + x : c.op === '-' ? a - x : c.op === '*' ? a * x : x === 0 ? NaN : a / x; c.cur = cfmt(c.acc); }
+    if (c.op && !c.fresh) { const a = c.acc; c.acc = c.op === '+' ? a + x : c.op === '-' ? a - x : c.op === '*' ? a * x : x === 0 ? NaN : a / x; c.cur = cfmt(c.acc); }
     else if (!c.op) c.acc = x;
     c.op = k === '=' ? null : k; c.fresh = true; if (c.cur === 'Error') c.done = false;
   }
