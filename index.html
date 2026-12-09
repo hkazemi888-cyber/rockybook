@@ -157,6 +157,9 @@ details.msum summary{font-size:13px;text-transform:uppercase;letter-spacing:.05e
 .sideb.in{background:#15803d;border-color:#15803d}.sideb.out{background:#b91c1c;border-color:#b91c1c}
 .cbal{position:sticky;top:0;z-index:1;background:var(--bg);padding:6px 2px 8px;font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
 .cbal span{font-weight:700}
+.openb{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:center;align-items:center;width:100%;margin:2px 0 10px;padding:9px 12px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--muted);font-size:13.5px}
+.openb i{font-style:normal;font-size:11.5px;margin-inline-end:3px}
+.ra em{font-style:normal;font-weight:500;font-size:12px}.ra .zero{color:var(--muted);font-weight:600}
 .cbal i{font-style:normal;font-weight:500;font-size:11.5px;margin-inline-end:3px}
 .bub{display:block;width:fit-content;max-width:82%;margin:8px 0;text-align:start;background:var(--card);border:1px solid var(--in);border-radius:14px;padding:8px 12px;color:var(--text);font:inherit}
 .bub.out{margin-inline-start:auto;border-color:var(--out)}
@@ -263,7 +266,7 @@ const DEFAULT_METHODS = ['Cash', 'Bank transfer', 'Card', 'Cheque', 'Other'];
 // ---------- languages ----------
 const T = {
   en: {
-    app: 'Rocky Book', home: 'Home', history: 'History', ask: 'Chat', people: 'People', backup: 'Backup', settings: 'Settings', calc: 'Calculator', language: 'Language', eAmount: 'Correct the amount (AED)', toRecv: 'Change to Received', toPaid: 'Change to Paid', pickSide: 'Tap Paid or Received to save', calcAdd: 'After =, add the result to an account:', calcEq: 'Press = first to finish the calculation', calcNeed: 'Work out an amount first', calcPick: 'Choose the account. It is saved as Cash, now.', calcNote: 'Note (optional)', on: 'On', off: 'Off', bkTitle: 'Backup and restore', bkLast: 'Last backup', bkNever: 'Never backed up', secAccount: 'Account and safety', secPrefs: 'Preferences', nAccts: n => n === 1 ? '1 account' : `${n} accounts`, moreDetails: 'More details (date, method, note)', cur: 'AED',
+    app: 'Rocky Book', home: 'Home', history: 'History', ask: 'Chat', people: 'People', backup: 'Backup', settings: 'Settings', calc: 'Calculator', language: 'Language', eAmount: 'Correct the amount (AED)', toRecv: 'Change to Received', toPaid: 'Change to Paid', pickSide: 'Tap Paid or Received to save', calcAdd: 'After =, add the result to an account:', calcEq: 'Press = first to finish the calculation', calcNeed: 'Work out an amount first', calcPick: 'Choose the account. It is saved as Cash, now.', calcNote: 'Note (optional)', on: 'On', off: 'Off', owesYouL: 'Owes you', youOweL: 'You owe', settled: 'Settled', openBal: 'Opening balance', startAmt: 'Starting amount (optional)', theyOwe: 'They owe me', iOwe: 'I owe them', stmtOwes: (n, a) => `${n} owes ${a}`, stmtOwed: (n, a) => `Owed to ${n}: ${a}`, bkTitle: 'Backup and restore', bkLast: 'Last backup', bkNever: 'Never backed up', secAccount: 'Account and safety', secPrefs: 'Preferences', nAccts: n => n === 1 ? '1 account' : `${n} accounts`, moreDetails: 'More details (date, method, note)', cur: 'AED',
     paid: 'Paid', received: 'Received', balance: 'Balance', byMethod: 'By method',
     entriesMonth: n => `Entries this month (${n})`, noEntriesMonth: m => `No entries in ${m}.<br>Tap + to add one.`,
     noBackup: 'No backup yet. Your records exist only on this phone.', oldBackup: 'Last backup was over 2 weeks ago.', backUp: 'Back up',
@@ -337,7 +340,7 @@ const T = {
     week: k => `${k} week (Mon–Sun)`, methods: {}
   },
   ur: {
-    app: 'راکی بک', home: 'ہوم', history: 'ریکارڈ', ask: 'چیٹ', people: 'لوگ', backup: 'بیک اپ', settings: 'سیٹنگز', calc: 'کیلکولیٹر', language: 'زبان', eAmount: 'رقم درست کریں (درہم)', toRecv: 'وصول میں بدلیں', toPaid: 'ادا میں بدلیں', pickSide: 'محفوظ کرنے کے لیے ادا یا وصول پر ٹیپ کریں', calcAdd: '= کے بعد نتیجہ کسی کھاتے میں شامل کریں:', calcEq: 'پہلے = دبا کر حساب مکمل کریں', calcNeed: 'پہلے رقم کا حساب کریں', calcPick: 'کھاتہ چنیں۔ یہ ابھی، نقد کے طور پر محفوظ ہوگا۔', calcNote: 'نوٹ (اختیاری)', on: 'آن', off: 'آف', bkTitle: 'بیک اپ اور بحالی', bkLast: 'آخری بیک اپ', bkNever: 'ابھی تک بیک اپ نہیں', secAccount: 'اکاؤنٹ اور حفاظت', secPrefs: 'ترجیحات', nAccts: n => `${n} کھاتے`, moreDetails: 'مزید تفصیل (تاریخ، طریقہ، نوٹ)', cur: 'درہم',
+    app: 'راکی بک', home: 'ہوم', history: 'ریکارڈ', ask: 'چیٹ', people: 'لوگ', backup: 'بیک اپ', settings: 'سیٹنگز', calc: 'کیلکولیٹر', language: 'زبان', eAmount: 'رقم درست کریں (درہم)', toRecv: 'وصول میں بدلیں', toPaid: 'ادا میں بدلیں', pickSide: 'محفوظ کرنے کے لیے ادا یا وصول پر ٹیپ کریں', calcAdd: '= کے بعد نتیجہ کسی کھاتے میں شامل کریں:', calcEq: 'پہلے = دبا کر حساب مکمل کریں', calcNeed: 'پہلے رقم کا حساب کریں', calcPick: 'کھاتہ چنیں۔ یہ ابھی، نقد کے طور پر محفوظ ہوگا۔', calcNote: 'نوٹ (اختیاری)', on: 'آن', off: 'آف', owesYouL: 'ان کے ذمے', youOweL: 'آپ کے ذمے', settled: 'حساب برابر', openBal: 'ابتدائی بیلنس', startAmt: 'ابتدائی رقم (اختیاری)', theyOwe: 'ان کے ذمے ہے', iOwe: 'میرے ذمے ہے', stmtOwes: (n, a) => `${n} کے ذمے ${a}`, stmtOwed: (n, a) => `${n} کو واجب الادا ${a}`, bkTitle: 'بیک اپ اور بحالی', bkLast: 'آخری بیک اپ', bkNever: 'ابھی تک بیک اپ نہیں', secAccount: 'اکاؤنٹ اور حفاظت', secPrefs: 'ترجیحات', nAccts: n => `${n} کھاتے`, moreDetails: 'مزید تفصیل (تاریخ، طریقہ، نوٹ)', cur: 'درہم',
     paid: 'ادا کیے', received: 'وصول کیے', balance: 'بیلنس', byMethod: 'طریقے کے لحاظ سے',
     entriesMonth: n => `اس مہینے کے اندراجات (${n})`, noEntriesMonth: m => `${m} میں کوئی اندراج نہیں۔<br>نیا اندراج کرنے کے لیے + دبائیں۔`,
     noBackup: 'ابھی تک کوئی بیک اپ نہیں۔ آپ کا ریکارڈ صرف اسی فون میں ہے۔', oldBackup: 'آخری بیک اپ دو ہفتے سے زیادہ پرانا ہے۔', backUp: 'بیک اپ لیں',
@@ -412,7 +415,7 @@ const T = {
     methods: { 'Cash': 'نقد', 'Bank transfer': 'بینک ٹرانسفر', 'Card': 'کارڈ', 'Cheque': 'چیک', 'Other': 'دیگر' }
   },
   fa: {
-    app: 'راکی بوک', home: 'خانه', history: 'سوابق', ask: 'گفتگو', people: 'افراد', backup: 'پشتیبان', settings: 'تنظیمات', calc: 'ماشین حساب', language: 'زبان', eAmount: 'اصلاح مبلغ (درهم)', toRecv: 'تغییر به دریافتی', toPaid: 'تغییر به پرداختی', pickSide: 'برای ذخیره، پرداخت یا دریافت را بزنید', calcAdd: 'بعد از =، نتیجه را به یک حساب اضافه کنید:', calcEq: 'اول = را بزنید تا محاسبه تمام شود', calcNeed: 'اول مبلغ را حساب کنید', calcPick: 'حساب را انتخاب کنید. همین حالا به‌صورت نقد ذخیره می‌شود.', calcNote: 'یادداشت (اختیاری)', on: 'روشن', off: 'خاموش', bkTitle: 'پشتیبان‌گیری و بازیابی', bkLast: 'آخرین پشتیبان', bkNever: 'هنوز پشتیبان گرفته نشده', secAccount: 'حساب و امنیت', secPrefs: 'ترجیحات', nAccts: n => `${n} حساب`, moreDetails: 'جزئیات بیشتر (تاریخ، روش، یادداشت)', cur: 'درهم',
+    app: 'راکی بوک', home: 'خانه', history: 'سوابق', ask: 'گفتگو', people: 'افراد', backup: 'پشتیبان', settings: 'تنظیمات', calc: 'ماشین حساب', language: 'زبان', eAmount: 'اصلاح مبلغ (درهم)', toRecv: 'تغییر به دریافتی', toPaid: 'تغییر به پرداختی', pickSide: 'برای ذخیره، پرداخت یا دریافت را بزنید', calcAdd: 'بعد از =، نتیجه را به یک حساب اضافه کنید:', calcEq: 'اول = را بزنید تا محاسبه تمام شود', calcNeed: 'اول مبلغ را حساب کنید', calcPick: 'حساب را انتخاب کنید. همین حالا به‌صورت نقد ذخیره می‌شود.', calcNote: 'یادداشت (اختیاری)', on: 'روشن', off: 'خاموش', owesYouL: 'بدهکار به شما', youOweL: 'شما بدهکارید', settled: 'تسویه', openBal: 'مانده اولیه', startAmt: 'مبلغ شروع (اختیاری)', theyOwe: 'او به من بدهکار است', iOwe: 'من به او بدهکارم', stmtOwes: (n, a) => `${n} بدهکار است: ${a}`, stmtOwed: (n, a) => `طلب ${n}: ${a}`, bkTitle: 'پشتیبان‌گیری و بازیابی', bkLast: 'آخرین پشتیبان', bkNever: 'هنوز پشتیبان گرفته نشده', secAccount: 'حساب و امنیت', secPrefs: 'ترجیحات', nAccts: n => `${n} حساب`, moreDetails: 'جزئیات بیشتر (تاریخ، روش، یادداشت)', cur: 'درهم',
     paid: 'پرداختی', received: 'دریافتی', balance: 'تراز', byMethod: 'بر اساس روش',
     entriesMonth: n => `ثبت‌های این ماه (${n})`, noEntriesMonth: m => `در ${m} هیچ ثبتی نیست.<br>برای افزودن، + را بزنید.`,
     noBackup: 'هنوز پشتیبانی گرفته نشده. سوابق شما فقط روی همین گوشی است.', oldBackup: 'از آخرین پشتیبان بیش از دو هفته گذشته است.', backUp: 'پشتیبان بگیر',
@@ -527,7 +530,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '26';
+const VERSION = '27';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -637,6 +640,21 @@ function splitHTML(v) {
 let accounts = [];
 const acctOf = n => accounts.find(a => a.name.toLowerCase() === String(n).toLowerCase());
 const saveAccounts = () => saveSetting('accounts', accounts);
+// opening balance, in the same sign as the balance: negative = they owe me, positive = I owe them
+const openOf = n => { const a = acctOf(n); return a && a.open ? a.open : 0; };
+const acctNet = n => entries.reduce((x, e) => e.person.toLowerCase() === String(n).toLowerCase() ? x + (e.type === 'in' ? e.amount : -e.amount) : x, openOf(n));
+const balHTML = f => f ? `<span class="${f < 0 ? 'out' : 'in'}">${t(f < 0 ? 'owesYouL' : 'youOweL')} <i>${t('cur')}</i><bdi dir="ltr">${money(Math.abs(f))}</bdi></span>` : `<span>${t('settled')}</span>`;
+const balStmt = (name, f) => f ? t(f < 0 ? 'stmtOwes' : 'stmtOwed', name, `${t('cur')} ${money(Math.abs(f))}`) : t('settled');
+const openFields = (id, cur) => `<div class="field"><label for="${id}-open">${t('startAmt')}</label><input id="${id}-open" type="text" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="0.00" value="${cur ? (Math.abs(cur) / 100).toFixed(2) : ''}">
+    <div class="seg" style="margin-top:8px"><label><input type="radio" name="${id}-side" value="they"${cur > 0 ? '' : ' checked'}><span class="o">${t('theyOwe')}</span></label><label><input type="radio" name="${id}-side" value="me"${cur > 0 ? ' checked' : ''}><span class="i">${t('iOwe')}</span></label></div></div>`;
+// reads the starting amount boxes: a signed amount, or null when what was typed is not a number
+function readOpen(id) {
+  const raw = plain($(`#${id}-open`).value).replace(/,/g, '').trim();
+  if (!raw) return 0;
+  const amt = Math.round(parseFloat(raw) * 100);
+  if (!/^\d*\.?\d*$/.test(raw) || !(amt >= 0)) return null;
+  return document.querySelector(`input[name=${id}-side]:checked`).value === 'they' ? -amt : amt;
+}
 const acctEntries = n => entries.filter(e => e.person.toLowerCase() === n.toLowerCase());
 function allNames() {
   const names = people().map(p => p.name), have = new Set(names.map(n => n.toLowerCase()));
@@ -667,10 +685,12 @@ function acctText(name, list, label) {
   const s = sums(list), all = sums(acctEntries(name));
   const dt = x => new Date(x + 'T00:00').toLocaleDateString(loc(), { day: 'numeric', month: 'short', year: 'numeric' });
   const lines = [`*${t('app')}*`, `*${t('stmtTitle', name)}*`, label || t('asOf', dt(ymd(new Date()))), ''];
+  const a0 = acctOf(name);
+  if (a0 && a0.open) lines.push(`${a0.openDate ? dt(a0.openDate) + ' · ' : ''}${t('openBal')}: ${balStmt(name, a0.open)}`);
   for (const e of list) lines.push([dt(e.date), `${t(e.type === 'in' ? 'received' : 'paid')} ${t('cur')} ${money(e.amount)}`, mName(e.method), e.note].filter(Boolean).join(' · '));
   lines.push('');
   if (list.length > 1) lines.push(`${t('totalPaid')}: ${t('cur')} ${money(s.out)}`, `${t('totalRecv')}: ${t('cur')} ${money(s.in)}`);
-  lines.push(`*${t('acctBal')}: ${t('cur')} ${signed(all.net)}*`);
+  lines.push(`*${t('acctBal')}: ${balStmt(name, all.net + openOf(name))}*`);
   return lines.join('\n');
 }
 async function shareText(text) {
@@ -693,13 +713,15 @@ function openNewAcct() {
   if (!canWrite()) return;
   sheet(t('newAcct'), `<div class="field"><label for="an-name">${t('acctName')}</label><input id="an-name" type="text" maxlength="80" autocomplete="off"></div>
     <div class="field"><label for="an-wa">${t('waLabel')}</label><input id="an-wa" type="tel" dir="ltr" autocomplete="off" placeholder="+971 50 123 4567"></div>
+    ${openFields('an', 0)}
     <button class="btn pri" id="an-add">${t('add')}</button>`);
   $('#an-name').focus();
 }
 function openAcctSettings() {
   const a = acctOf(chatAcct);
   sheet(esc(chatAcct), `<div class="field"><label for="as-wa">${t('waLabel')}</label><input id="as-wa" type="tel" dir="ltr" autocomplete="off" placeholder="+971 50 123 4567" value="${a && a.wa ? '+' + a.wa : ''}"></div>
-    <button class="btn pri" id="as-save">${t('saveNum')}</button><button class="btn danger" id="as-del" style="margin-top:28px">${t('delAcct')}</button>`);
+    ${openFields('as', a ? a.open || 0 : 0)}
+    <button class="btn pri" id="as-save">${t('save')}</button><button class="btn danger" id="as-del" style="margin-top:28px">${t('delAcct')}</button>`);
 }
 function openDelAcct() {
   const n = acctEntries(chatAcct).length;
@@ -716,15 +738,21 @@ $('#adlg').addEventListener('click', async ev => {
     if (!name) { toast(t('needName')); return $('#an-name').focus(); }
     if (wa === null) { toast(t('badWa')); return $('#an-wa').focus(); }
     if (allNames().some(n => n.toLowerCase() === name.toLowerCase())) return toast(t('acctExists'));
-    accounts.push({ name, wa, created: Date.now() }); await saveAccounts();
+    const open = readOpen('an');
+    if (open === null) { toast(t('badAmount')); return $('#an-open').focus(); }
+    accounts.push({ name, wa, created: Date.now(), open, openDate: ymd(new Date()) }); await saveAccounts();
     $('#adlg').close(); render(); return toast(t('acctAdded'));
   }
   if (el.id === 'as-save') {
     const wa = normWa($('#as-wa').value);
     if (wa === null) { toast(t('badWa')); return $('#as-wa').focus(); }
     let a = acctOf(chatAcct);
+    const open = readOpen('as');
+    if (open === null) { toast(t('badAmount')); return $('#as-open').focus(); }
+    if (open && !canWrite()) return;
     if (!a) accounts.push(a = { name: chatAcct, wa: '', created: Date.now() });
-    a.wa = wa; await saveAccounts(); $('#adlg').close(); render(); return toast(t('numSaved'));
+    if ((a.open || 0) !== open) { a.open = open; a.openDate = ymd(new Date()); }
+    a.wa = wa; await saveAccounts(); $('#adlg').close(); render(); return toast(t('saved'));
   }
   if (el.id === 'as-del') { if (canWrite()) openDelAcct(); return; }
   if (el.id === 'ad-go') {
@@ -762,7 +790,7 @@ function renderHome() {
   const rows = [...empties, ...accts.values()].map(a => {
     const e = a.last, prev = e ? [t(e.type === 'in' ? 'received' : 'paid') + ' ' + money(e.amount), mName(e.method), e.note].filter(Boolean).join(' · ') : t('noEntriesYet');
     return `<button class="row" data-acct="${esc(a.name)}"><span class="av">${esc([...a.name.trim()][0] || '?').toUpperCase()}</span><div class="ri"><div class="rp">${esc(a.name)}</div><div class="rm">${esc(prev)}</div></div>
-      <div class="ra"><span class="when">${e ? esc(e.date === today ? fmtTime(e.time) : fmtDay(e.date)) : ''}</span><span class="${a.net < 0 ? 'out' : 'in'}" dir="ltr">${signed(a.net)}</span></div></button>`;
+      <div class="ra"><span class="when">${e ? esc(e.date === today ? fmtTime(e.time) : fmtDay(e.date)) : ''}</span>${(n => n ? `<span class="${n < 0 ? 'out' : 'in'}"><em>${t(n < 0 ? 'owesYouL' : 'youOweL')}</em> <bdi dir="ltr">${money(Math.abs(n))}</bdi></span>` : `<span class="zero">${t('settled')}</span>`)(a.net + openOf(a.name))}</div></button>`;
   }).join('');
   $('#main').innerHTML = `
     ${langPicked ? '' : langBtns()}
@@ -1247,7 +1275,8 @@ function renderLog() {
   const log = chatLog.filter(x => x.acct === chatAcct);
   const talk = log.map(x => x.me != null ? `<div class="me">${esc(x.me)}</div>` : `<div class="bot">${x.html}</div>`).join('');
   const list = chatShown(), s = sums(list), any = acctEntries(chatAcct).length;
-  el.innerHTML = `<div class="cbal"><div>${t('paid')} ${aed(s.out, 'out')}</div><div>${t('received')} ${aed(s.in, 'in')}</div><div>${t('bal')} ${aedBal(s.net)}</div></div>`
+  el.innerHTML = `<div class="cbal"><div>${t('paid')} ${aed(s.out, 'out')}</div><div>${t('received')} ${aed(s.in, 'in')}</div><div>${balHTML(acctNet(chatAcct))}</div></div>`
+    + (openOf(chatAcct) ? `<button class="openb" id="openb">${t('openBal')}${acctOf(chatAcct).openDate ? ' · ' + fmtDay(acctOf(chatAcct).openDate) : ''}<b>${balHTML(openOf(chatAcct))}</b></button>` : '')
     + (list.length ? '' : `<p class="hint">${any ? t('nonePeriod') : t('acctHint')}</p>`)
     + list.map(e => `<button class="bub ${e.type}${sel.has(e.id) ? ' sel' : ''}" data-id="${e.id}"><small>${t(e.type === 'in' ? 'received' : 'paid')}</small><b dir="ltr">${e.type === 'in' ? '+' : '−'} ${money(e.amount)}</b><small>${esc([fmtDay(e.date), fmtTime(e.time), mName(e.method), e.note].filter(Boolean).join(' · '))}</small></button>`).join('')
     + (list.length && !talk ? `<p class="hint" style="margin-top:10px">${t('holdHint')}</p>` : '') + talk;
@@ -1553,7 +1582,8 @@ async function doImport(file) {
   if (Array.isArray(data.accounts)) {
     for (const a of data.accounts) if (a && typeof a.name === 'string' && a.name.trim()) {
       const mine = acctOf(a.name), wa = normWa(a.wa || '') || '';
-      if (!mine) accounts.push({ name: a.name.trim(), wa, created: Number(a.created) || Date.now() }); else if (!mine.wa) mine.wa = wa;
+      const op = Math.round(Number(a.open)) || 0, od = typeof a.openDate === 'string' ? a.openDate.slice(0, 10) : '';
+      if (!mine) accounts.push({ name: a.name.trim(), wa, created: Number(a.created) || Date.now(), open: op, openDate: od }); else { if (!mine.wa) mine.wa = wa; if (!mine.open && op) { mine.open = op; mine.openDate = od; } }
     }
     await saveAccounts();
   }
@@ -1605,6 +1635,7 @@ $('#main').addEventListener('click', async ev => {
   if (ca) return calcAdd(ca.dataset.cadd);
   if (el.closest('#bpaid')) return chatSend($('#askq').value, 'out');
   if (el.closest('#brecv')) return chatSend($('#askq').value, 'in');
+  if (el.closest('#openb')) return openAcctSettings();
   if (el.id === 'newacct') return openNewAcct();
   const ac = el.closest('[data-acct]');
   if (ac) { chatAcct = ac.dataset.acct; cPeriod = 'all'; cAsk = false; sel.clear(); tab = 'ask'; return render(); }
