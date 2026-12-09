@@ -103,6 +103,16 @@ html[dir=rtl] .ans{line-height:1.9}
 main.chat{display:flex;flex-direction:column;overflow:hidden;padding-bottom:10px}
 #chatlog{flex:1;overflow-y:auto;min-height:0}
 main.chat .addm{margin:8px 0 0}
+#cbar{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+#cbar .seg span{padding:9px 10px}
+.cbal{position:sticky;top:0;z-index:1;background:var(--bg);padding:6px 2px 8px;font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+.cbal span{font-weight:700}
+.cbal i{font-style:normal;font-weight:500;font-size:11.5px;margin-inline-end:3px}
+.bub{display:block;width:fit-content;max-width:82%;margin:8px 0;text-align:start;background:var(--card);border:1px solid var(--in);border-radius:14px;padding:8px 12px;color:var(--text);font:inherit}
+.bub.out{margin-inline-start:auto;border-color:var(--out)}
+.bub b{display:block;font-size:19px;font-variant-numeric:tabular-nums;color:var(--in)}
+.bub.out b{color:var(--out)}
+.bub small{display:block;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
 .draft{border-color:var(--accent)}
 .dname{font-weight:650;font-size:17px;overflow-wrap:anywhere}
 .dname small{font-weight:500;color:var(--muted)}
@@ -223,6 +233,9 @@ const T = {
     actHint: 'To activate, send this device number to the seller. Then enter the activation code you receive.',
     codePh: 'Paste activation code', badCode: 'That code is not valid for this phone', actDone: 'Activated. Thank you!',
     lockedMsg: 'Free trial ended. Activate to add or change entries.',
+    acctNone: 'No account (type a full sentence)', acctNew: '+ New account', acctNamePh: 'New account name', chatPhAcct: 'Amount, method, note',
+    needAmount: 'Type the amount, for example: 200 cash', bal: 'Balance',
+    acctHint: 'Choose I paid or I received, then type the amount, for example "200 cash cable". It is saved straight away. Tap a saved entry to change or delete it.',
     chatPh: 'Type an entry or a question', send: 'Send', tryAsking: 'To ask a question', toAdd: 'To add an entry',
     chatHello: 'Type what happened and I will prepare the entry for you to confirm. You can also ask questions about your records.',
     entryExamples: p => [`Paid ${p} 500 cash for wiring`, 'Received 2000 from Khalid by cheque', 'Paid landlord 4000 cheque yesterday for rent'],
@@ -281,6 +294,9 @@ const T = {
     actHint: 'ایکٹیویٹ کرنے کے لیے یہ ڈیوائس نمبر فروخت کنندہ کو بھیجیں۔ پھر جو ایکٹیویشن کوڈ ملے وہ یہاں درج کریں۔',
     codePh: 'ایکٹیویشن کوڈ یہاں پیسٹ کریں', badCode: 'یہ کوڈ اس فون کے لیے درست نہیں', actDone: 'ایکٹیویٹ ہو گیا۔ شکریہ!',
     lockedMsg: 'مفت آزمائش ختم ہو گئی۔ اندراج شامل یا تبدیل کرنے کے لیے ایکٹیویٹ کریں۔',
+    acctNone: 'کوئی کھاتہ نہیں (پورا جملہ لکھیں)', acctNew: '+ نیا کھاتہ', acctNamePh: 'نئے کھاتے کا نام', chatPhAcct: 'رقم، طریقہ، نوٹ',
+    needAmount: 'رقم لکھیں، مثلاً: 200 نقد', bal: 'بیلنس',
+    acctHint: '"میں نے ادا کیے" یا "مجھے وصول ہوئے" چنیں، پھر رقم لکھیں، مثلاً "200 نقد کیبل"۔ اندراج فوراً محفوظ ہو جاتا ہے۔ بدلنے یا حذف کرنے کے لیے اندراج پر ٹیپ کریں۔',
     chatPh: 'اندراج یا سوال لکھیں', send: 'بھیجیں', tryAsking: 'سوال پوچھنے کے لیے', toAdd: 'اندراج کرنے کے لیے',
     chatHello: 'جو لین دین ہوا وہ لکھیں، میں اندراج تیار کر دوں گا اور آپ تصدیق کر دیں۔ آپ اپنے ریکارڈ کے بارے میں سوال بھی پوچھ سکتے ہیں۔',
     entryExamples: p => [`${p} کو 500 نقد دیے`, 'خالد سے 2000 چیک ملے', 'کل مالک مکان کو 4000 چیک دیے کرایہ'],
@@ -340,6 +356,9 @@ const T = {
     actHint: 'برای فعال‌سازی، این شماره دستگاه را برای فروشنده بفرستید. سپس کد فعال‌سازی دریافتی را وارد کنید.',
     codePh: 'کد فعال‌سازی را اینجا بچسبانید', badCode: 'این کد برای این گوشی معتبر نیست', actDone: 'فعال شد. سپاسگزاریم!',
     lockedMsg: 'دوره آزمایشی تمام شد. برای افزودن یا تغییر ثبت‌ها فعال‌سازی کنید.',
+    acctNone: 'بدون حساب (جمله کامل بنویسید)', acctNew: '+ حساب جدید', acctNamePh: 'نام حساب جدید', chatPhAcct: 'مبلغ، روش، یادداشت',
+    needAmount: 'مبلغ را بنویسید، مثلاً: 200 نقد', bal: 'تراز',
+    acctHint: '«پرداخت کردم» یا «دریافت کردم» را انتخاب کنید، سپس مبلغ را بنویسید، مثلاً «200 نقد کابل». بلافاصله ذخیره می‌شود. برای تغییر یا حذف، روی ثبت بزنید.',
     chatPh: 'یک ثبت یا سؤال بنویسید', send: 'ارسال', tryAsking: 'برای پرسیدن سؤال', toAdd: 'برای افزودن ثبت',
     chatHello: 'بنویسید چه اتفاقی افتاد تا ثبت را آماده کنم و شما تأیید کنید. همچنین می‌توانید درباره سوابق خود سؤال بپرسید.',
     entryExamples: p => [`به ${p} 500 نقد دادم`, 'از خالد 2000 چک گرفتم', 'دیروز به صاحبخانه 4000 چک دادم برای اجاره'],
@@ -793,18 +812,21 @@ const QWORD = / (how|what|whats|what's|when|who|whom|which|total|balance|net|big
 const BREAK = new Set(['for', 'by', 'via', 'on', 'at', 'in', 'with', 'using', 'through', 'to', 'from']);
 
 // Turns a sentence like "paid Ahmed 500 cash for wiring" into a draft entry; null when it is not an entry.
-function entryParse(q) {
+function isQuestion(q) {
   const qp = ' ' + plain(q.toLowerCase()).replace(/\s+/g, ' ') + ' ';
-  if (QWORD.test(' ' + q.toLowerCase() + ' ') || (isFa(qp) && QWORD_FA.test(qp))) return null;
+  return QWORD.test(' ' + q.toLowerCase() + ' ') || (isFa(qp) && QWORD_FA.test(qp));
+}
+function entryParse(q, fixed) {
+  if (isQuestion(q)) return null;
   let s = ' ' + plain(q.toLowerCase()).replace(/[!;"()]/g, ' ').replace(/,(?!\d)/g, ' ').replace(/\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
   const take = re => { const m = s.match(re); if (m) s = s.replace(m[0], ' | '); return m; };
   const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const orig = str => { const i = q.toLowerCase().indexOf(str); return i >= 0 ? q.substr(i, str.length) : str; };
-  let m, person = '', method = '';
+  let m, person = fixed || '', method = '';
 
   // someone already in the records
   const ps = people().map(p => p.name).sort((a, b) => b.length - a.length);
-  for (const name of ps) if (take(new RegExp(' ' + reEsc(name.toLowerCase()) + ' '))) { person = name; break; }
+  if (!fixed) for (const name of ps) if (take(new RegExp(' ' + reEsc(name.toLowerCase()) + ' '))) { person = name; break; }
   if (!person) {
     let best = 0;
     for (const name of ps) {
@@ -898,43 +920,85 @@ function draftHTML(i) {
     <div class="dmeta">${esc(meta)}</div>${foot}</div>`;
 }
 
+let chatAcct = '', chatType = 'out', chatNew = false;
 function renderAsk() {
-  $('#main').innerHTML = `<div id="chatlog"></div><form id="askf" class="addm"><input id="askq" type="text" enterkeyhint="send" autocomplete="off" placeholder="${t('chatPh')}"><button class="btn pri">${t('send')}</button></form>`;
+  const ps = people();
+  if (chatAcct && !ps.some(p => p.name === chatAcct)) chatAcct = '';
+  const on = chatAcct || chatNew;
+  $('#main').innerHTML = `<div id="chatlog"></div><div id="cbar">
+    <select id="cacct"><option value="">${t('acctNone')}</option>${ps.map(p => `<option value="${esc(p.name)}"${p.name === chatAcct ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}<option value="\u0001"${chatNew ? ' selected' : ''}>${t('acctNew')}</option></select>
+    ${chatNew ? `<input id="cnew" type="text" autocomplete="off" placeholder="${t('acctNamePh')}">` : ''}
+    ${on ? `<div class="seg"><label><input type="radio" name="ctype" value="out"${chatType === 'out' ? ' checked' : ''}><span class="o">${t('iPaid')}</span></label><label><input type="radio" name="ctype" value="in"${chatType === 'in' ? ' checked' : ''}><span class="i">${t('iReceived')}</span></label></div>` : ''}
+    </div><form id="askf" class="addm"><input id="askq" type="text" enterkeyhint="send" autocomplete="off" placeholder="${t(on ? 'chatPhAcct' : 'chatPh')}"><button class="btn pri">${t('send')}</button></form>`;
   renderLog();
 }
 function renderLog() {
   const el = $('#chatlog');
   if (!el) return;
-  if (!chatLog.length) {
+  const log = chatLog.filter(x => (x.acct || '') === chatAcct);
+  const talk = log.map(x => x.me != null ? `<div class="me">${esc(x.me)}</div>` : `<div class="bot">${x.draft != null ? draftHTML(x.draft) : x.html}</div>`).join('');
+  if (chatAcct) {
+    const list = entries.filter(e => e.person.toLowerCase() === chatAcct.toLowerCase()).reverse(), s = sums(list);
+    el.innerHTML = `<div class="cbal"><div>${t('paid')} ${aed(s.out, 'out')}</div><div>${t('received')} ${aed(s.in, 'in')}</div><div>${t('bal')} ${aed(s.net, s.net < 0 ? 'out' : 'in')}</div></div>`
+      + list.map(e => `<button class="bub ${e.type}" data-id="${e.id}"><small>${t(e.type === 'in' ? 'received' : 'paid')}</small><b dir="ltr">${e.type === 'in' ? '+' : '−'} ${money(e.amount)}</b><small>${esc([fmtDay(e.date), fmtTime(e.time), mName(e.method), e.note].filter(Boolean).join(' · '))}</small></button>`).join('') + talk;
+    el.scrollTop = el.scrollHeight;
+    return;
+  }
+  if (chatNew) { el.innerHTML = `<p class="hint">${t('acctHint')}</p>`; return; }
+  if (!log.length) {
     const anyone = (entries.find(e => e.type === 'out') || entries[0] || { person: lang === 'en' ? 'Ahmed' : 'احمد' }).person;
     const ex = list => list.map(x => `<button class="ex" data-ex>${esc(x)}</button>`).join('');
     el.innerHTML = `<p class="hint">${t('chatHello')}</p><h2>${t('toAdd')}</h2>${ex(t('entryExamples', anyone))}<h2>${t('tryAsking')}</h2>${ex(t('examples', anyone))}<p class="hint">${t('askHint')}</p>`;
     return;
   }
-  el.innerHTML = chatLog.map(x => x.me != null ? `<div class="me">${esc(x.me)}</div>` : `<div class="bot">${x.draft != null ? draftHTML(x.draft) : x.html}</div>`).join('');
+  el.innerHTML = talk;
   const mine = el.querySelectorAll('.me'), last = mine[mine.length - 1];
   el.scrollTop = last ? last.offsetTop - el.offsetTop - 6 : el.scrollHeight;
 }
-function chatSend(text) {
+async function chatSend(text) {
   text = text.trim();
   if (!text) return;
+  const box = $('#askq');
+  if (chatAcct || chatNew) {
+    const typed = chatAcct || ($('#cnew') ? $('#cnew').value.trim() : '');
+    if (!typed) { toast(t('needName')); $('#cnew') && $('#cnew').focus(); return; }
+    const known = people().find(p => p.name.toLowerCase() === typed.toLowerCase());
+    const d = entryParse(text, known ? known.name : typed);
+    if (!d) {
+      if (!isQuestion(text)) return toast(t('needAmount'));
+      chatLog.push({ me: text, acct: chatAcct }, { html: answerHTML(text), acct: chatAcct });
+      if (box) box.value = '';
+      return renderLog();
+    }
+    if (!canWrite()) return;
+    d.type = chatType;
+    if (!(await addEntry(d))) return;
+    const wasNew = chatNew;
+    chatAcct = d.person; chatNew = false;
+    if (box) box.value = '';
+    if (wasNew) { renderAsk(); $('#askq').focus(); } else renderLog();
+    return;
+  }
   chatLog.push({ me: text });
   const d = entryParse(text);
   if (d) { drafts.push(d); chatLog.push({ draft: drafts.length - 1 }); }
   else chatLog.push({ html: answerHTML(text) });
-  const box = $('#askq'); if (box) box.value = '';
+  if (box) box.value = '';
   renderLog();
+}
+async function addEntry(d) {
+  const e = { id: crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2),
+    type: d.type, amount: d.amount, person: d.person, date: d.date, time: d.time, method: d.method, note: d.note, created: Date.now() };
+  try { await run('entries', 'readwrite', s => s.put(e)); }
+  catch (err) { toast(t('cantSave') + err); return null; }
+  entries.push(e); sortEntries(); return e;
 }
 async function saveDraft(i) {
   if (!canWrite()) return;
   const d = drafts[i];
-  const e = { id: crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2),
-    type: d.type, amount: d.amount, person: d.person, date: d.date, time: d.time, method: d.method, note: d.note, created: Date.now() };
-  try { await run('entries', 'readwrite', s => s.put(e)); }
-  catch (err) { toast(t('cantSave') + err); return; }
-  entries.push(e); sortEntries(); d.state = 'saved'; renderLog(); toast(t('saved'));
+  if (!(await addEntry(d))) return;
+  d.state = 'saved'; renderLog(); toast(t('saved'));
 }
-
 function answerHTML(q) {
   const r = askParse(q);
   let list = entries.filter(e => (!r.type || e.type === r.type) && (!r.person || e.person === r.person) &&
@@ -1166,6 +1230,8 @@ $('#main').addEventListener('submit', ev => {
 });
 $('#main').addEventListener('change', ev => {
   if (ev.target.id === 'file' && ev.target.files[0]) doImport(ev.target.files[0]);
+  if (ev.target.id === 'cacct') { const v = ev.target.value; chatNew = v === '\u0001'; chatAcct = chatNew ? '' : v; renderAsk(); const f = $(chatNew ? '#cnew' : '#askq'); if (v) f.focus(); }
+  if (ev.target.name === 'ctype') chatType = ev.target.value;
 });
 
 // ---------- start ----------
