@@ -24,11 +24,13 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   -webkit-tap-highlight-color:transparent;display:flex;flex-direction:column}
-html[lang=ur] body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",system-ui,sans-serif;line-height:1.7}
+html[dir=rtl] body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",system-ui,sans-serif;line-height:1.7}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 header{background:#0f766e;color:#fff;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;font-size:19px;font-weight:650;display:flex;align-items:center;justify-content:space-between}
-#lang{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:18px;padding:5px 14px;font-size:14px;font-weight:600;min-height:36px}
+#lang option{color:#16201d;background:#fff}
+header span{white-space:nowrap}
+#lang{-webkit-appearance:none;appearance:none;text-align:center;width:auto;flex:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:18px;padding:5px 14px;font-size:14px;font-weight:600;min-height:36px}
 main{flex:1;overflow-y:auto;padding:14px 14px 96px;max-width:640px;width:100%;margin:0 auto}
 nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;background:none;border:0;padding:9px 0 8px;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -38,7 +40,7 @@ nav button.on{color:var(--accent);font-weight:600}
   background:#0f766e;color:#fff;font-size:32px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:18px 4px 8px;font-weight:650}
-html[lang=ur] h2{letter-spacing:0;font-size:14px}
+html[dir=rtl] h2{letter-spacing:0;font-size:14px}
 .month{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .month b{font-size:17px}
 .month button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
@@ -92,7 +94,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .amt{font-size:26px!important;font-weight:700;font-variant-numeric:tabular-nums}
 html[dir=rtl] .amt{text-align:right}
 .ans{font-size:17px;line-height:1.45}
-html[lang=ur] .ans{line-height:1.9}
+html[dir=rtl] .ans{line-height:1.9}
 .ans b{font-variant-numeric:tabular-nums}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 10px;align-items:center;font-size:13px;color:var(--muted)}
 .tags span{background:var(--accent-soft);color:var(--accent);border-radius:14px;padding:3px 10px;font-weight:600}
@@ -138,7 +140,7 @@ input[type=password]{width:100%;padding:11px 12px;border:1px solid var(--line);b
 </style>
 </head>
 <body>
-<header><span data-t="app">Rocky Book</span><button id="lang" type="button"></button></header>
+<header><span data-t="app">Rocky Book</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="ur">اردو</option><option value="fa">فارسی</option></select></header>
 <main id="main"></main>
 <button id="fab" aria-label="Add entry">+</button>
 <nav id="nav">
@@ -187,7 +189,7 @@ const DEFAULT_METHODS = ['Cash', 'Bank transfer', 'Card', 'Cheque', 'Other'];
 // ---------- languages ----------
 const T = {
   en: {
-    app: 'Rocky Book', home: 'Home', history: 'History', ask: 'Chat', people: 'People', backup: 'Backup', cur: 'AED', other: 'اردو',
+    app: 'Rocky Book', home: 'Home', history: 'History', ask: 'Chat', people: 'People', backup: 'Backup', cur: 'AED',
     paid: 'Paid', received: 'Received', balance: 'Balance (received − paid)', byMethod: 'By method',
     entriesMonth: n => `Entries this month (${n})`, noEntriesMonth: m => `No entries in ${m}.<br>Tap + to add one.`,
     noBackup: 'No backup yet. Your records exist only on this phone.', oldBackup: 'Last backup was over 2 weeks ago.', backUp: 'Back up',
@@ -245,7 +247,7 @@ const T = {
     week: k => `${k} week (Mon–Sun)`, methods: {}
   },
   ur: {
-    app: 'راکی بک', home: 'ہوم', history: 'ریکارڈ', ask: 'چیٹ', people: 'لوگ', backup: 'بیک اپ', cur: 'درہم', other: 'English',
+    app: 'راکی بک', home: 'ہوم', history: 'ریکارڈ', ask: 'چیٹ', people: 'لوگ', backup: 'بیک اپ', cur: 'درہم',
     paid: 'ادا کیے', received: 'وصول کیے', balance: 'بیلنس (وصول − ادا)', byMethod: 'طریقے کے لحاظ سے',
     entriesMonth: n => `اس مہینے کے اندراجات (${n})`, noEntriesMonth: m => `${m} میں کوئی اندراج نہیں۔<br>نیا اندراج کرنے کے لیے + دبائیں۔`,
     noBackup: 'ابھی تک کوئی بیک اپ نہیں۔ آپ کا ریکارڈ صرف اسی فون میں ہے۔', oldBackup: 'آخری بیک اپ دو ہفتے سے زیادہ پرانا ہے۔', backUp: 'بیک اپ لیں',
@@ -302,21 +304,80 @@ const T = {
     today: 'آج', yesterday: 'گزشتہ کل', lastN: (n, u) => `پچھلے ${n} ${({ day: 'دن', week: 'ہفتے', month: 'مہینے' })[u]}`,
     week: k => `${k === 'last' ? 'پچھلا ہفتہ' : 'یہ ہفتہ'} (پیر تا اتوار)`,
     methods: { 'Cash': 'نقد', 'Bank transfer': 'بینک ٹرانسفر', 'Card': 'کارڈ', 'Cheque': 'چیک', 'Other': 'دیگر' }
+  },
+  fa: {
+    app: 'راکی بوک', home: 'خانه', history: 'سوابق', ask: 'گفتگو', people: 'افراد', backup: 'پشتیبان', cur: 'درهم',
+    paid: 'پرداختی', received: 'دریافتی', balance: 'تراز (دریافتی − پرداختی)', byMethod: 'بر اساس روش',
+    entriesMonth: n => `ثبت‌های این ماه (${n})`, noEntriesMonth: m => `در ${m} هیچ ثبتی نیست.<br>برای افزودن، + را بزنید.`,
+    noBackup: 'هنوز پشتیبانی گرفته نشده. سوابق شما فقط روی همین گوشی است.', oldBackup: 'از آخرین پشتیبان بیش از دو هفته گذشته است.', backUp: 'پشتیبان بگیر',
+    searchPh: 'جستجوی نام یا یادداشت', both: 'پرداختی + دریافتی', paidOnly: 'فقط پرداختی', recvOnly: 'فقط دریافتی', anyMethod: 'هر روشی',
+    from: 'از تاریخ', to: 'تا تاریخ', noMatch: 'چیزی با این فیلترها پیدا نشد.', noEntries: 'هنوز ثبتی نیست. برای افزودن، + را بزنید.',
+    peopleHint: 'روی هر نام بزنید تا همه ثبت‌های آن شخص را ببینید.', peopleEmpty: 'پس از افزودن ثبت، افراد اینجا نمایش داده می‌شوند.',
+    nEntries: n => `${n} ثبت`,
+    backupHint: 'سوابق شما فقط روی همین گوشی ذخیره می‌شود. مرتب فایل پشتیبان بگیرید (آن را در واتس‌اپ یا ایمیل برای خودتان بفرستید) تا اگر گوشی گم یا ریست شد چیزی از دست نرود.',
+    lastBackup: d => `آخرین پشتیبان: ${d}`, saveBackup: 'ذخیره فایل پشتیبان', csv: 'خروجی برای اکسل (CSV)', restore: 'بازیابی از فایل پشتیبان',
+    methodsTitle: 'روش‌های پرداخت', remove: 'حذف', addMethodPh: 'افزودن روش', add: 'افزودن', stored: e => `${e} روی این گوشی ذخیره شده است.`,
+    newEntry: 'ثبت جدید', editEntry: 'ویرایش ثبت', iPaid: 'پرداخت کردم', iReceived: 'دریافت کردم', amount: 'مبلغ (درهم)',
+    paidTo: 'پرداخت به', recvFrom: 'دریافت از', personPh: 'نام شخص یا شرکت', date: 'تاریخ', time: 'ساعت', how: 'روش',
+    note: 'یادداشت (اختیاری)', notePh: 'بابت چه، شماره چک، مرجع…', save: 'ذخیره', del: 'حذف این ثبت',
+    badAmount: 'مبلغ معتبر وارد کنید', needName: 'نام را وارد کنید', saved: 'ذخیره شد', deleted: 'حذف شد', cantSave: 'ذخیره نشد: ',
+    confirmDel: 'این ثبت حذف شود؟ قابل بازگشت نیست.', backupDone: 'فایل پشتیبان ساخته شد', nothingExport: 'هنوز چیزی برای خروجی نیست',
+    notBackup: 'این فایل پشتیبان نیست', noneInFile: 'در این فایل ثبتی پیدا نشد',
+    confirmRestore: (n, fresh, old) => `${n} ثبت از این فایل بازیابی شود؟\n${fresh} جدید، ${old} از قبل روی این گوشی هست (با نسخه فایل جایگزین می‌شوند).`,
+    restored: n => `${n} ثبت بازیابی شد`, already: 'از قبل در فهرست هست', storageErr: 'حافظه این گوشی باز نشد.',
+    share: 'اشتراک‌گذاری', copyStmt: 'کپی', stmtCopied: 'حساب کپی شد', stmtTitle: p => `حساب: ${p}`, asOf: d => `تا تاریخ ${d}`,
+    period: (a, b) => `از ${a || '…'} تا ${b || '…'}`, totalPaid: 'جمع پرداختی', totalRecv: 'جمع دریافتی', balShort: 'تراز (دریافتی − پرداختی)',
+    pinTitle: 'قفل پین', pinOffHint: 'یک پین 4 تا 6 رقمی بگذارید تا کس دیگری نتواند راکی بوک را روی این گوشی باز کند.',
+    newPin: 'پین جدید', confirmPin: 'تکرار پین', setPin: 'روشن کردن قفل پین', pinOnHint: 'قفل پین روشن است. برای خاموش کردن، پین خود را وارد کنید.',
+    curPin: 'پین فعلی', pinOff: 'خاموش کردن قفل پین', pinBad: 'پین باید 4 تا 6 رقم باشد', pinMismatch: 'دو پین یکسان نیستند',
+    pinSet: 'قفل پین روشن شد', pinRemoved: 'قفل پین خاموش شد', wrongPin: 'پین اشتباه است', enterPin: 'پین خود را وارد کنید', unlock: 'باز کردن',
+    forgot: 'پین را فراموش کرده‌اید؟', back: 'بازگشت', resetPh: 'کد بازنشانی پین را اینجا بچسبانید', resetBtn: 'حذف پین', badReset: 'این کد بازنشانی برای این گوشی معتبر نیست',
+    forgotHint: 'این شماره دستگاه را برای فروشنده بفرستید و کد بازنشانی پین بخواهید. برای حذف پین، کد را در زیر وارد کنید. سوابق شما محفوظ می‌ماند.',
+    tryLater: n => `تلاش‌های اشتباه زیاد بود. ${n} ثانیه صبر کنید.`,
+    actTitle: 'فعال‌سازی', activated: 'فعال شده ✓', activate: 'فعال‌سازی', devNo: 'شماره دستگاه', copy: 'کپی', copied: 'کپی شد',
+    trialLeft: n => `دوره آزمایشی رایگان: ${n} روز مانده است.`,
+    trialEnded: 'دوره آزمایشی رایگان تمام شده است. برای افزودن ثبت جدید، فعال‌سازی کنید.',
+    actHint: 'برای فعال‌سازی، این شماره دستگاه را برای فروشنده بفرستید. سپس کد فعال‌سازی دریافتی را وارد کنید.',
+    codePh: 'کد فعال‌سازی را اینجا بچسبانید', badCode: 'این کد برای این گوشی معتبر نیست', actDone: 'فعال شد. سپاسگزاریم!',
+    lockedMsg: 'دوره آزمایشی تمام شد. برای افزودن یا تغییر ثبت‌ها فعال‌سازی کنید.',
+    chatPh: 'یک ثبت یا سؤال بنویسید', send: 'ارسال', tryAsking: 'برای پرسیدن سؤال', toAdd: 'برای افزودن ثبت',
+    chatHello: 'بنویسید چه اتفاقی افتاد تا ثبت را آماده کنم و شما تأیید کنید. همچنین می‌توانید درباره سوابق خود سؤال بپرسید.',
+    entryExamples: p => [`به ${p} 500 نقد دادم`, 'از خالد 2000 چک گرفتم', 'دیروز به صاحبخانه 4000 چک دادم برای اجاره'],
+    draftTitle: 'این ثبت ذخیره شود؟', newName: 'نام جدید', edit: 'ویرایش', cancel: 'لغو', savedTick: 'ذخیره شد ✓', cancelled: 'لغو شد',
+    whoMissing: 'نام طرف مشخص نشد. برای افزودن نام، ویرایش را بزنید.',
+    examples: p => [`این ماه به ${p} چقدر پرداخت کردم؟`, 'ماه گذشته چقدر دریافت کردم؟', 'امسال نقدی چقدر پرداخت کردم؟',
+      `آخرین بار کی به ${p} پرداخت کردم؟`, 'به چه کسی بیشترین پرداخت را داشتم؟', 'موجودی این ماه چقدر است؟'],
+    askHint: 'بدون اینترنت کار می‌کند و فقط از ثبت‌های ذخیره‌شده روی همین گوشی پاسخ می‌دهد. نام‌ها، روش‌ها، تاریخ‌ها (امروز، هفته گذشته، نوامبر، 2026…) و کلمات یادداشت‌های شما را می‌فهمد.',
+    notUnderstood: w => `متأسفم، متوجه نشدم و در سوابق شما چیزی درباره «${w}» نیست.`,
+    ignored: w => `در سوابق شما چیزی با «${w}» مطابقت ندارد، پس نادیده گرفته شد.`,
+    understood: 'این‌طور فهمیده شد:', allDates: 'همه تاریخ‌ها', mentions: x => `شامل «${x}»`, noneFound: 'ثبتی مطابق پیدا نشد.',
+    youPaid: a => `شما ${a} پرداخت کردید`, youRecv: a => `شما ${a} دریافت کردید`, paidAndRecv: (a, b) => `شما ${a} پرداخت و ${b} دریافت کردید`,
+    total: (tot, ent, bal) => `${tot} (${ent}).${bal ? ` تراز ${bal}.` : ''}`,
+    balLine: (i, o, b) => `دریافتی ${i} − پرداختی ${o} = تراز ${b}`,
+    count: (ent, tot) => `<b>${ent}</b>. در مجموع ${tot}.`,
+    avg: (a, ent, tot) => `میانگین ${a} برای هر ثبت (${ent}). در مجموع ${tot}.`,
+    desc: (isIn, a, p, d, tm, m) => `${a} ${isIn ? 'از' : 'به'} <b>${p}</b> ${isIn ? 'دریافت کردید' : 'پرداخت کردید'}، ${d}، ${tm} (${m})`,
+    latest: d => `آخرین مورد: شما ${d}.`, biggest: d => `بزرگ‌ترین مورد: شما ${d}.`,
+    mostTo: (p, a) => `بیشترین پرداخت شما به <b>${p}</b> بوده است: ${a}.`, mostFrom: (p, a) => `بیشترین دریافت شما از <b>${p}</b> بوده است: ${a}.`,
+    entriesN: n => `ثبت‌ها (${n})`, first50: '50 مورد اول نمایش داده می‌شود.',
+    today: 'امروز', yesterday: 'دیروز', lastN: (n, u) => `${n} ${({ day: 'روز', week: 'هفته', month: 'ماه' })[u]} گذشته`,
+    week: k => `${k === 'last' ? 'هفته گذشته' : 'این هفته'} (دوشنبه تا یکشنبه)`,
+    methods: { 'Cash': 'نقد', 'Bank transfer': 'حواله بانکی', 'Card': 'کارت', 'Cheque': 'چک', 'Other': 'سایر' }
   }
 };
 let lang = 'en';
-try { lang = localStorage.getItem('cashbook-lang') || ((navigator.language || '').startsWith('ur') ? 'ur' : 'en'); } catch {}
+try { lang = localStorage.getItem('cashbook-lang') || ({ ur: 'ur', fa: 'fa' })[(navigator.language || '').slice(0, 2)] || 'en'; } catch {}
 if (!T[lang]) lang = 'en';
 const t = (k, ...a) => { const v = T[lang][k] ?? T.en[k]; return typeof v === 'function' ? v(...a) : v; };
 const mName = m => T[lang].methods[m] || m;
-const loc = () => lang === 'ur' ? 'ur-PK' : 'en-GB';
+const loc = () => ({ ur: 'ur-PK', fa: 'fa-IR-u-ca-gregory-nu-latn' })[lang] || 'en-GB';
 function applyLang() {
   document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
   document.title = t('app');
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = t(el.dataset.tp));
-  $('#lang').textContent = t('other');
+  $('#lang').value = lang;
 }
 
 // ---------- storage (IndexedDB, on the phone only) ----------
@@ -436,7 +497,7 @@ function people() {
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); }
 // Urdu/Arabic digits and punctuation to plain ones
 function plain(s) {
-  return s.replace(/[؟،۔]/g, ' ').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.');
+  return s.replace(/\u200c/g, '').replace(/[؟،۔]/g, ' ').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.');
 }
 
 function rowHTML(e, showDate) {
@@ -462,7 +523,7 @@ function renderHome() {
   const byMethod = {};
   for (const e of list) { (byMethod[e.method] ||= { in: 0, out: 0 })[e.type] += e.amount; }
   const stale = entries.length && Date.now() - lastBackup > 14 * 864e5;
-  const rtl = lang === 'ur';
+  const rtl = lang !== 'en';
   $('#main').innerHTML = `
     ${trialBanner()}
     ${stale ? `<div class="banner">${lastBackup ? t('oldBackup') : t('noBackup')}<button data-go="more">${t('backUp')}</button></div>` : ''}
@@ -617,6 +678,39 @@ const UR_MAP = {
 };
 const UR = Object.entries(UR_MAP).sort((a, b) => b[0].length - a[0].length).map(([u, e]) => [new RegExp('(^|\\s)' + u + '(?=\\s|$)', 'g'), '$1' + e]);
 
+// Persian (Farsi) words and phrases mapped to the English words the parser knows
+const FA_MAP = {
+  'بیشترین': 'most', 'بزرگترین': 'biggest',
+  'ماه گذشته': 'last month', 'ماه قبل': 'last month', 'ماه پیش': 'last month', 'این ماه': 'this month',
+  'هفته گذشته': 'last week', 'هفته قبل': 'last week', 'هفته پیش': 'last week', 'این هفته': 'this week',
+  'سال گذشته': 'last year', 'سال قبل': 'last year', 'سال پیش': 'last year', 'پارسال': 'last year', 'امسال': 'this year', 'این سال': 'this year',
+  'امروز': 'today', 'دیروز': 'yesterday',
+  'چند بار': 'how many', 'چند تا': 'how many', 'تعداد': 'count',
+  'به چه کسی': 'who to', 'از چه کسی': 'who from', 'چه کسی': 'who', 'به کی': 'who to', 'از کی': 'who from', 'کی': 'when', 'چه زمانی': 'when',
+  'به': 'to', 'از': 'from', 'برای': 'for', 'بابت': 'for',
+  'پرداختم': 'paid', 'پرداخت': 'paid', 'پرداختی': 'paid', 'دادم': 'paid', 'داد': 'paid', 'فرستادم': 'paid', 'خرج': 'spent', 'هزینه': 'spent',
+  'دریافت': 'received', 'دریافتی': 'received', 'گرفتم': 'received', 'گرفت': 'received',
+  'موجودی': 'balance', 'تراز': 'balance', 'مانده': 'balance', 'آخرین': 'last', 'میانگین': 'average', 'متوسط': 'average',
+  'نقدی': 'cash', 'نقد': 'cash', 'چک': 'cheque', 'کارت به کارت': 'bank transfer', 'کارت': 'card', 'حواله بانکی': 'bank transfer', 'حواله': 'bank', 'بانکی': 'bank', 'بانک': 'bank',
+  'ژانویه': 'january', 'فوریه': 'february', 'مارس': 'march', 'آوریل': 'april', 'مه': 'may', 'ژوئن': 'june', 'ژوئیه': 'july', 'جولای': 'july',
+  'اوت': 'august', 'آگوست': 'august', 'سپتامبر': 'september', 'اکتبر': 'october', 'نوامبر': 'november', 'دسامبر': 'december'
+};
+const FA = Object.entries(FA_MAP).sort((a, b) => b[0].length - a[0].length).map(([u, e]) => [new RegExp('(^|\\s)' + u + '(?=\\s|$)', 'g'), '$1' + e]);
+'من را رو در با که و این آن است بود شد شده کردم کرد کردید داشتم دارم هست تا هم مبلغ پول تومان چقدر چه چند بگو نشان بده ماه هفته سال روز همه مورد ثبت'.split(' ').forEach(w => STOP.add(w));
+const FA_HINT = / (به|را|کردم|دادم|گرفتم|چقدر|است|برای|از) /;
+const QWORD_FA = / (چقدر|چند|کی|چه|موجودی|تراز|مانده|بیشترین|بزرگترین|میانگین|مجموع|آخرین) /;
+const isFa = s => /[؀-ۿ]/.test(s) && (lang === 'fa' || FA_HINT.test(s));
+// Urdu or Persian sentence to the English words the parsers understand
+function toEnglishWords(s, entryMode) {
+  if (!/[؀-ۿ]/.test(s)) return s;
+  if (isFa(s)) {
+    s = s.replace(/(\d+) روز (گذشته|اخیر)/g, 'last $1 days').replace(/(\d+) روز (پیش|قبل)/g, '$1 days ago');
+    for (const [re, en] of FA) s = s.replace(re, en);
+  } else if (entryMode) s = s.replace(/ (گزشتہ کل|کل) /, ' yesterday ');
+  for (const [re, en] of UR) s = s.replace(re, en);
+  return ' ' + s.replace(/\s+/g, ' ').trim() + ' ';
+}
+
 function askParse(q) {
   let s = ' ' + plain(q.toLowerCase()).replace(/[?.,!;:"()]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
   const r = { type: '', person: '', method: '', from: '', to: '', when: '', intent: 'total', words: [], text: '' };
@@ -641,7 +735,7 @@ function askParse(q) {
   const ms = [...new Set([...methods, ...entries.map(e => e.method)])];
   const takeMethod = () => { for (const mt of ms) if (take(new RegExp(' ' + reEsc(mt.toLowerCase()) + ' '))) { r.method = mt; return; } };
   takeMethod();
-  if (/[\u0600-\u06FF]/.test(s)) { for (const [re, en] of UR) s = s.replace(re, en); s = ' ' + s.replace(/\s+/g, ' ').trim() + ' '; }
+  s = toEnglishWords(s, false);
   s = s.replace(/ check /g, ' cheque ').replace(/ cheques /g, ' cheque ').replace(/ transfers /g, ' transfer ');
   if (!r.method) takeMethod();
   if (!r.method) for (const mt of ms) {
@@ -693,13 +787,14 @@ function askParse(q) {
 
 // ---------- chat: type an entry or a question ----------
 let chatLog = [], drafts = [], draftIdx = null;
-const URWORDS = new Set(Object.keys(UR_MAP).flatMap(k => k.split(' ')));
+const URWORDS = new Set([...Object.keys(UR_MAP), ...Object.keys(FA_MAP)].flatMap(k => k.split(' ')));
 const QWORD = / (how|what|whats|what's|when|who|whom|which|total|balance|net|biggest|largest|highest|most|average|avg|count|list|show) |[?؟]|کتن|کب |کس |کسے |بیلنس|بقایا|سب سے|اوسط/;
 const BREAK = new Set(['for', 'by', 'via', 'on', 'at', 'in', 'with', 'using', 'through', 'to', 'from']);
 
 // Turns a sentence like "paid Ahmed 500 cash for wiring" into a draft entry; null when it is not an entry.
 function entryParse(q) {
-  if (QWORD.test(' ' + q.toLowerCase() + ' ')) return null;
+  const qp = ' ' + plain(q.toLowerCase()).replace(/\s+/g, ' ') + ' ';
+  if (QWORD.test(' ' + q.toLowerCase() + ' ') || (isFa(qp) && QWORD_FA.test(qp))) return null;
   let s = ' ' + plain(q.toLowerCase()).replace(/[!;"()]/g, ' ').replace(/,(?!\d)/g, ' ').replace(/\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
   const take = re => { const m = s.match(re); if (m) s = s.replace(m[0], ' | '); return m; };
   const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -731,8 +826,7 @@ function entryParse(q) {
   const ms = [...new Set([...methods, ...entries.map(e => e.method)])];
   const takeMethod = () => { for (const mt of ms) if (take(new RegExp(' ' + reEsc(mt.toLowerCase()) + ' '))) { method = mt; return; } };
   takeMethod();
-  const yesterdayUr = / (گزشتہ کل|کل) /.test(s);
-  if (/[؀-ۿ]/.test(s)) { s = s.replace(/ (گزشتہ کل|کل) /, ' yesterday '); for (const [re, en] of UR) s = s.replace(re, en); s = ' ' + s.replace(/\s+/g, ' ').trim() + ' '; }
+  s = toEnglishWords(s, true);
   s = s.replace(/ check /g, ' cheque ');
   if (!method) takeMethod();
   if (!method) for (const mt of ms) {
@@ -811,7 +905,7 @@ function renderLog() {
   const el = $('#chatlog');
   if (!el) return;
   if (!chatLog.length) {
-    const anyone = (entries.find(e => e.type === 'out') || entries[0] || { person: lang === 'ur' ? 'احمد' : 'Ahmed' }).person;
+    const anyone = (entries.find(e => e.type === 'out') || entries[0] || { person: lang === 'en' ? 'Ahmed' : 'احمد' }).person;
     const ex = list => list.map(x => `<button class="ex" data-ex>${esc(x)}</button>`).join('');
     el.innerHTML = `<p class="hint">${t('chatHello')}</p><h2>${t('toAdd')}</h2>${ex(t('entryExamples', anyone))}<h2>${t('tryAsking')}</h2>${ex(t('examples', anyone))}<p class="hint">${t('askHint')}</p>`;
     return;
@@ -992,8 +1086,8 @@ async function doImport(file) {
 }
 
 // ---------- events ----------
-$('#lang').onclick = () => {
-  lang = lang === 'ur' ? 'en' : 'ur';
+$('#lang').onchange = () => {
+  lang = T[$('#lang').value] ? $('#lang').value : 'en';
   try { localStorage.setItem('cashbook-lang', lang); } catch {}
   applyLang(); if (db && unlocked) render();
 };
