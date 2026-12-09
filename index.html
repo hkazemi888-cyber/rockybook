@@ -68,7 +68,7 @@ html[dir=rtl] .ra{text-align:left}
 .banner button{margin-inline-start:auto;border:0;background:none;font-weight:700;color:inherit;text-decoration:underline;white-space:nowrap}
 .field{margin-bottom:13px}
 .field label,.lbl{display:block;font-size:13px;color:var(--muted);margin-bottom:5px;font-weight:600}
-input[type=text],input[type=search],input[type=date],input[type=time],input[type=number],select,textarea{
+input[type=text],input[type=tel],input[type=search],input[type=date],input[type=time],input[type=number],select,textarea{
   width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:46px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -125,6 +125,8 @@ details.msum summary{font-size:13px;text-transform:uppercase;letter-spacing:.05e
 #selbar .btn{margin:0;width:auto;padding:11px 14px}
 .hans{border:1px solid var(--accent);border-radius:14px;padding:4px 10px 2px;margin-bottom:12px}
 .hans .linkbtn{display:block;margin-inline-start:auto;padding:6px}
+#fab.txt{font-size:15px;font-weight:700;line-height:1.1}
+.chead .btn{padding:9px 11px;font-size:14.5px}
 #cbar{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 #cbar .seg span{padding:9px 10px}
 .cbal{position:sticky;top:0;z-index:1;background:var(--bg);padding:6px 2px 8px;font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
@@ -178,7 +180,6 @@ input[type=password]{width:100%;padding:11px 12px;border:1px solid var(--line);b
 <nav id="nav">
   <button data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="home"></span></button>
   <button data-tab="history"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-t="history"></span></button>
-  <button data-tab="people"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span data-t="people"></span></button>
   <button data-tab="more"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg><span data-t="backup"></span></button>
 </nav>
 
@@ -223,7 +224,7 @@ const DEFAULT_METHODS = ['Cash', 'Bank transfer', 'Card', 'Cheque', 'Other'];
 const T = {
   en: {
     app: 'Rocky Book', home: 'Home', history: 'History', ask: 'Chat', people: 'People', backup: 'Backup', cur: 'AED',
-    paid: 'Paid', received: 'Received', balance: 'Balance (received − paid)', byMethod: 'By method',
+    paid: 'Paid', received: 'Received', balance: 'Balance', byMethod: 'By method',
     entriesMonth: n => `Entries this month (${n})`, noEntriesMonth: m => `No entries in ${m}.<br>Tap + to add one.`,
     noBackup: 'No backup yet. Your records exist only on this phone.', oldBackup: 'Last backup was over 2 weeks ago.', backUp: 'Back up',
     searchPh: 'Search name or note', both: 'Paid + received', paidOnly: 'Paid only', recvOnly: 'Received only', anyMethod: 'Any method',
@@ -242,7 +243,7 @@ const T = {
     confirmRestore: (n, fresh, old) => `Restore ${n} entries from this file?\n${fresh} new, ${old} already on this phone (these will be overwritten by the file's version).`,
     restored: n => `Restored ${n} entries`, already: 'Already in the list', storageErr: 'Could not open storage on this phone.',
     share: 'Share', copyStmt: 'Copy', stmtCopied: 'Account copied', stmtTitle: p => `Account: ${p}`, asOf: d => `As of ${d}`,
-    period: (a, b) => `${a || '…'} to ${b || '…'}`, totalPaid: 'Total paid', totalRecv: 'Total received', balShort: 'Balance (received − paid)',
+    period: (a, b) => `${a || '…'} to ${b || '…'}`, totalPaid: 'Total paid', totalRecv: 'Total received', balShort: 'Balance',
     pinTitle: 'PIN lock', pinOffHint: 'Set a 4 to 6 digit PIN so nobody else can open Rocky Book on this phone.',
     newPin: 'New PIN', confirmPin: 'Repeat PIN', setPin: 'Turn on PIN lock', pinOnHint: 'PIN lock is on. Enter your PIN to turn it off.',
     curPin: 'Current PIN', pinOff: 'Turn off PIN lock', pinBad: 'PIN must be 4 to 6 digits', pinMismatch: 'The two PINs do not match',
@@ -259,7 +260,9 @@ const T = {
     acctNone: 'No account (type a full sentence)', acctNew: '+ New account', acctNamePh: 'New account name', chatPhAcct: 'Amount, method, note',
     needAmount: 'Type the amount, for example: 200 cash', bal: 'Balance',
     acctHint: 'Choose I paid or I received, then type the amount, for example "200 cash cable". It is saved straight away. Tap a saved entry to change or delete it.',
-    searchAcct: 'Search name', monthSum: 'Monthly summary', homeEmpty: 'No accounts yet. Tap “+ New account” to start.',
+    searchAcct: 'Search name', monthSum: 'Monthly summary', homeEmpty: 'No accounts yet. Tap + to add one.',
+    askAll: 'Ask about all accounts', askAbout: n => `Ask about ${n}`, askPh2: 'Type your question',
+    examplesAcct: ['How much did I pay this month?', 'How much did I receive last month?', 'Biggest payment', 'What is the balance this month?', 'Total paid by cash'],
     pToday: 'Today', pYesterday: 'Yesterday', pD7: '7 days', pThisMonth: 'This month', pLastMonth: 'Last month', pAll: 'All',
     askPh: 'Ask, e.g. who did I pay the most?', askBtn: 'Ask', allNames: 'All names', moreFilters: 'More filters', closeAns: 'Close',
     noEntriesYet: 'No entries yet', nonePeriod: 'No entries in this period.',
@@ -267,7 +270,7 @@ const T = {
     acctExists: 'This account already exists', acctAdded: 'Account added', acctSettings: 'Account settings', saveNum: 'Save number', numSaved: 'Number saved',
     delAcct: 'Delete this account', delWarn: (n, c) => `This deletes the account “${n}” and its ${c} for good. It can only be brought back from a backup file.`,
     delWarn0: n => `Delete the empty account “${n}”?`, typeDelete: 'Type DELETE to confirm', delGo: 'Delete account', acctDeleted: 'Account deleted', badWord: 'Type the word DELETE in capital letters',
-    sendWa: 'Send on WhatsApp', whatsapp: 'WhatsApp', selEntries: 'Selected entries', nSel: n => `${n} selected`, acctBal: 'Account balance (received − paid)',
+    sendWa: 'Send on WhatsApp', whatsapp: 'WhatsApp', selEntries: 'Selected entries', nSel: n => `${n} selected`, acctBal: 'Balance',
     holdHint: 'Tap an entry to change it. Press and hold to select several.',
     chatPh: 'Type an entry or a question', send: 'Send', tryAsking: 'To ask a question', toAdd: 'To add an entry',
     chatHello: 'Type what happened and I will prepare the entry for you to confirm. You can also ask questions about your records.',
@@ -294,7 +297,7 @@ const T = {
   },
   ur: {
     app: 'راکی بک', home: 'ہوم', history: 'ریکارڈ', ask: 'چیٹ', people: 'لوگ', backup: 'بیک اپ', cur: 'درہم',
-    paid: 'ادا کیے', received: 'وصول کیے', balance: 'بیلنس (وصول − ادا)', byMethod: 'طریقے کے لحاظ سے',
+    paid: 'ادا کیے', received: 'وصول کیے', balance: 'بیلنس', byMethod: 'طریقے کے لحاظ سے',
     entriesMonth: n => `اس مہینے کے اندراجات (${n})`, noEntriesMonth: m => `${m} میں کوئی اندراج نہیں۔<br>نیا اندراج کرنے کے لیے + دبائیں۔`,
     noBackup: 'ابھی تک کوئی بیک اپ نہیں۔ آپ کا ریکارڈ صرف اسی فون میں ہے۔', oldBackup: 'آخری بیک اپ دو ہفتے سے زیادہ پرانا ہے۔', backUp: 'بیک اپ لیں',
     searchPh: 'نام یا نوٹ تلاش کریں', both: 'ادا + وصول', paidOnly: 'صرف ادا', recvOnly: 'صرف وصول', anyMethod: 'کوئی بھی طریقہ',
@@ -313,7 +316,7 @@ const T = {
     confirmRestore: (n, fresh, old) => `اس فائل سے ${n} اندراجات بحال کریں؟\n${fresh} نئے، ${old} پہلے سے اس فون میں موجود ہیں (ان کی جگہ فائل والے اندراجات آ جائیں گے)۔`,
     restored: n => `${n} اندراجات بحال ہو گئے`, already: 'یہ پہلے سے فہرست میں ہے', storageErr: 'اس فون پر اسٹوریج نہیں کھل سکی۔',
     share: 'شیئر کریں', copyStmt: 'کاپی کریں', stmtCopied: 'کھاتہ کاپی ہو گیا', stmtTitle: p => `کھاتہ: ${p}`, asOf: d => `${d} تک`,
-    period: (a, b) => `${a || '…'} سے ${b || '…'} تک`, totalPaid: 'کل ادا', totalRecv: 'کل وصول', balShort: 'بیلنس (وصول − ادا)',
+    period: (a, b) => `${a || '…'} سے ${b || '…'} تک`, totalPaid: 'کل ادا', totalRecv: 'کل وصول', balShort: 'بیلنس',
     pinTitle: 'پن لاک', pinOffHint: '4 سے 6 ہندسوں کا پن لگائیں تاکہ اس فون پر کوئی اور راکی بک نہ کھول سکے۔',
     newPin: 'نیا پن', confirmPin: 'پن دوبارہ لکھیں', setPin: 'پن لاک آن کریں', pinOnHint: 'پن لاک آن ہے۔ بند کرنے کے لیے اپنا پن درج کریں۔',
     curPin: 'موجودہ پن', pinOff: 'پن لاک بند کریں', pinBad: 'پن 4 سے 6 ہندسوں کا ہونا چاہیے', pinMismatch: 'دونوں پن ایک جیسے نہیں ہیں',
@@ -330,7 +333,9 @@ const T = {
     acctNone: 'کوئی کھاتہ نہیں (پورا جملہ لکھیں)', acctNew: '+ نیا کھاتہ', acctNamePh: 'نئے کھاتے کا نام', chatPhAcct: 'رقم، طریقہ، نوٹ',
     needAmount: 'رقم لکھیں، مثلاً: 200 نقد', bal: 'بیلنس',
     acctHint: '"میں نے ادا کیے" یا "مجھے وصول ہوئے" چنیں، پھر رقم لکھیں، مثلاً "200 نقد کیبل"۔ اندراج فوراً محفوظ ہو جاتا ہے۔ بدلنے یا حذف کرنے کے لیے اندراج پر ٹیپ کریں۔',
-    searchAcct: 'نام تلاش کریں', monthSum: 'ماہانہ خلاصہ', homeEmpty: 'ابھی کوئی کھاتہ نہیں۔ شروع کرنے کے لیے “+ نیا کھاتہ” دبائیں۔',
+    searchAcct: 'نام تلاش کریں', monthSum: 'ماہانہ خلاصہ', homeEmpty: 'ابھی کوئی کھاتہ نہیں۔ نیا کھاتہ بنانے کے لیے + دبائیں۔',
+    askAll: 'تمام کھاتوں کے بارے میں پوچھیں', askAbout: n => `${n} کے بارے میں پوچھیں`, askPh2: 'اپنا سوال لکھیں',
+    examplesAcct: ['اس مہینے کتنے ادا کیے؟', 'پچھلے مہینے کتنے وصول ہوئے؟', 'سب سے بڑی ادائیگی', 'اس مہینے کا بیلنس کیا ہے؟', 'نقد کتنا ادا کیا؟'],
     pToday: 'آج', pYesterday: 'کل', pD7: '7 دن', pThisMonth: 'اس مہینے', pLastMonth: 'پچھلے مہینے', pAll: 'سب',
     askPh: 'سوال پوچھیں، مثلاً سب سے زیادہ کس کو ادا کیے؟', askBtn: 'پوچھیں', allNames: 'تمام نام', moreFilters: 'مزید فلٹر', closeAns: 'بند کریں',
     noEntriesYet: 'ابھی کوئی اندراج نہیں', nonePeriod: 'اس مدت میں کوئی اندراج نہیں۔',
@@ -338,7 +343,7 @@ const T = {
     acctExists: 'یہ کھاتہ پہلے سے موجود ہے', acctAdded: 'کھاتہ شامل ہو گیا', acctSettings: 'کھاتے کی ترتیبات', saveNum: 'نمبر محفوظ کریں', numSaved: 'نمبر محفوظ ہو گیا',
     delAcct: 'یہ کھاتہ حذف کریں', delWarn: (n, c) => `اس سے کھاتہ “${n}” اور اس کے ${c} ہمیشہ کے لیے حذف ہو جائیں گے۔ یہ صرف بیک اپ فائل سے واپس آ سکتے ہیں۔`,
     delWarn0: n => `خالی کھاتہ “${n}” حذف کریں؟`, typeDelete: 'تصدیق کے لیے DELETE لکھیں', delGo: 'کھاتہ حذف کریں', acctDeleted: 'کھاتہ حذف ہو گیا', badWord: 'لفظ DELETE بڑے حروف میں لکھیں',
-    sendWa: 'واٹس ایپ پر بھیجیں', whatsapp: 'واٹس ایپ', selEntries: 'منتخب اندراجات', nSel: n => `${n} منتخب`, acctBal: 'کھاتے کا بیلنس (وصول − ادا)',
+    sendWa: 'واٹس ایپ پر بھیجیں', whatsapp: 'واٹس ایپ', selEntries: 'منتخب اندراجات', nSel: n => `${n} منتخب`, acctBal: 'بیلنس',
     holdHint: 'بدلنے کے لیے اندراج پر ٹیپ کریں۔ کئی چننے کے لیے دبا کر رکھیں۔',
     chatPh: 'اندراج یا سوال لکھیں', send: 'بھیجیں', tryAsking: 'سوال پوچھنے کے لیے', toAdd: 'اندراج کرنے کے لیے',
     chatHello: 'جو لین دین ہوا وہ لکھیں، میں اندراج تیار کر دوں گا اور آپ تصدیق کر دیں۔ آپ اپنے ریکارڈ کے بارے میں سوال بھی پوچھ سکتے ہیں۔',
@@ -366,7 +371,7 @@ const T = {
   },
   fa: {
     app: 'راکی بوک', home: 'خانه', history: 'سوابق', ask: 'گفتگو', people: 'افراد', backup: 'پشتیبان', cur: 'درهم',
-    paid: 'پرداختی', received: 'دریافتی', balance: 'تراز (دریافتی − پرداختی)', byMethod: 'بر اساس روش',
+    paid: 'پرداختی', received: 'دریافتی', balance: 'تراز', byMethod: 'بر اساس روش',
     entriesMonth: n => `ثبت‌های این ماه (${n})`, noEntriesMonth: m => `در ${m} هیچ ثبتی نیست.<br>برای افزودن، + را بزنید.`,
     noBackup: 'هنوز پشتیبانی گرفته نشده. سوابق شما فقط روی همین گوشی است.', oldBackup: 'از آخرین پشتیبان بیش از دو هفته گذشته است.', backUp: 'پشتیبان بگیر',
     searchPh: 'جستجوی نام یا یادداشت', both: 'پرداختی + دریافتی', paidOnly: 'فقط پرداختی', recvOnly: 'فقط دریافتی', anyMethod: 'هر روشی',
@@ -385,7 +390,7 @@ const T = {
     confirmRestore: (n, fresh, old) => `${n} ثبت از این فایل بازیابی شود؟\n${fresh} جدید، ${old} از قبل روی این گوشی هست (با نسخه فایل جایگزین می‌شوند).`,
     restored: n => `${n} ثبت بازیابی شد`, already: 'از قبل در فهرست هست', storageErr: 'حافظه این گوشی باز نشد.',
     share: 'اشتراک‌گذاری', copyStmt: 'کپی', stmtCopied: 'حساب کپی شد', stmtTitle: p => `حساب: ${p}`, asOf: d => `تا تاریخ ${d}`,
-    period: (a, b) => `از ${a || '…'} تا ${b || '…'}`, totalPaid: 'جمع پرداختی', totalRecv: 'جمع دریافتی', balShort: 'تراز (دریافتی − پرداختی)',
+    period: (a, b) => `از ${a || '…'} تا ${b || '…'}`, totalPaid: 'جمع پرداختی', totalRecv: 'جمع دریافتی', balShort: 'تراز',
     pinTitle: 'قفل پین', pinOffHint: 'یک پین 4 تا 6 رقمی بگذارید تا کس دیگری نتواند راکی بوک را روی این گوشی باز کند.',
     newPin: 'پین جدید', confirmPin: 'تکرار پین', setPin: 'روشن کردن قفل پین', pinOnHint: 'قفل پین روشن است. برای خاموش کردن، پین خود را وارد کنید.',
     curPin: 'پین فعلی', pinOff: 'خاموش کردن قفل پین', pinBad: 'پین باید 4 تا 6 رقم باشد', pinMismatch: 'دو پین یکسان نیستند',
@@ -402,7 +407,9 @@ const T = {
     acctNone: 'بدون حساب (جمله کامل بنویسید)', acctNew: '+ حساب جدید', acctNamePh: 'نام حساب جدید', chatPhAcct: 'مبلغ، روش، یادداشت',
     needAmount: 'مبلغ را بنویسید، مثلاً: 200 نقد', bal: 'تراز',
     acctHint: '«پرداخت کردم» یا «دریافت کردم» را انتخاب کنید، سپس مبلغ را بنویسید، مثلاً «200 نقد کابل». بلافاصله ذخیره می‌شود. برای تغییر یا حذف، روی ثبت بزنید.',
-    searchAcct: 'جستجوی نام', monthSum: 'خلاصه ماهانه', homeEmpty: 'هنوز حسابی نیست. برای شروع «+ حساب جدید» را بزنید.',
+    searchAcct: 'جستجوی نام', monthSum: 'خلاصه ماهانه', homeEmpty: 'هنوز حسابی نیست. برای افزودن، + را بزنید.',
+    askAll: 'پرسش درباره همه حساب‌ها', askAbout: n => `پرسش درباره ${n}`, askPh2: 'سؤال خود را بنویسید',
+    examplesAcct: ['این ماه چقدر پرداخت کردم؟', 'ماه گذشته چقدر دریافت کردم؟', 'بزرگترین پرداخت', 'موجودی این ماه چقدر است؟', 'نقدی چقدر پرداخت کردم؟'],
     pToday: 'امروز', pYesterday: 'دیروز', pD7: '7 روز', pThisMonth: 'این ماه', pLastMonth: 'ماه گذشته', pAll: 'همه',
     askPh: 'بپرسید، مثلاً به چه کسی بیشترین پرداخت را داشتم؟', askBtn: 'بپرس', allNames: 'همه نام‌ها', moreFilters: 'فیلترهای بیشتر', closeAns: 'بستن',
     noEntriesYet: 'هنوز ثبتی نیست', nonePeriod: 'در این بازه ثبتی نیست.',
@@ -410,7 +417,7 @@ const T = {
     acctExists: 'این حساب از قبل وجود دارد', acctAdded: 'حساب اضافه شد', acctSettings: 'تنظیمات حساب', saveNum: 'ذخیره شماره', numSaved: 'شماره ذخیره شد',
     delAcct: 'حذف این حساب', delWarn: (n, c) => `حساب «${n}» و ${c} آن برای همیشه حذف می‌شود. فقط از فایل پشتیبان قابل بازگردانی است.`,
     delWarn0: n => `حساب خالی «${n}» حذف شود؟`, typeDelete: 'برای تأیید DELETE را بنویسید', delGo: 'حذف حساب', acctDeleted: 'حساب حذف شد', badWord: 'کلمه DELETE را با حروف بزرگ بنویسید',
-    sendWa: 'ارسال در واتساپ', whatsapp: 'واتساپ', selEntries: 'ثبت‌های انتخاب‌شده', nSel: n => `${n} انتخاب شد`, acctBal: 'تراز حساب (دریافتی − پرداختی)',
+    sendWa: 'ارسال در واتساپ', whatsapp: 'واتساپ', selEntries: 'ثبت‌های انتخاب‌شده', nSel: n => `${n} انتخاب شد`, acctBal: 'تراز',
     holdHint: 'برای تغییر، روی ثبت بزنید. برای انتخاب چند ثبت، نگه دارید.',
     chatPh: 'یک ثبت یا سؤال بنویسید', send: 'ارسال', tryAsking: 'برای پرسیدن سؤال', toAdd: 'برای افزودن ثبت',
     chatHello: 'بنویسید چه اتفاقی افتاد تا ثبت را آماده کنم و شما تأیید کنید. همچنین می‌توانید درباره سوابق خود سؤال بپرسید.',
@@ -478,7 +485,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '15';
+const VERSION = '16';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -550,6 +557,8 @@ let askQ = '';
 // ---------- helpers ----------
 function ymd(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
 function money(fils) { return (fils / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+const signed = f => (f > 0 ? '+' : f < 0 ? '-' : '') + money(Math.abs(f));
+const aedBal = f => `<span class="${f < 0 ? 'out' : 'in'}"><i>${t('cur')}</i><bdi dir="ltr">${signed(f)}</bdi></span>`;
 function aed(fils, cls) { return `<span class="${cls || ''}"><i>${t('cur')}</i><bdi dir="ltr">${money(fils)}</bdi></span>`; }
 function fmtDate(s) { return new Date(s + 'T00:00').toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); }
 function fmtDay(s) { return new Date(s + 'T00:00').toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'short' }); }
@@ -619,7 +628,7 @@ function acctText(name, list, label) {
   for (const e of list) lines.push([dt(e.date), `${t(e.type === 'in' ? 'received' : 'paid')} ${t('cur')} ${money(e.amount)}`, mName(e.method), e.note].filter(Boolean).join(' · '));
   lines.push('');
   if (list.length > 1) lines.push(`${t('totalPaid')}: ${t('cur')} ${money(s.out)}`, `${t('totalRecv')}: ${t('cur')} ${money(s.in)}`);
-  lines.push(`*${t('acctBal')}: ${t('cur')} ${money(all.net)}*`);
+  lines.push(`*${t('acctBal')}: ${t('cur')} ${signed(all.net)}*`);
   return lines.join('\n');
 }
 async function shareText(text) {
@@ -638,6 +647,21 @@ function sheet(title, html) {
   $('#adlg').innerHTML = `<div class="dh"><button type="button" data-aclose aria-label="Close">✕</button><span>${title}</span></div><div class="db">${html}</div>`;
   if (!$('#adlg').open) $('#adlg').showModal();
 }
+let askScope = '';
+function openAsk(scope) {
+  askScope = scope || '';
+  const anyone = (entries.find(e => e.type === 'out') || entries[0] || { person: lang === 'en' ? 'Ahmed' : 'احمد' }).person;
+  const ex = (askScope ? t('examplesAcct') : t('examples', anyone)).map(x => `<button class="ex" data-aex>${esc(x)}</button>`).join('');
+  sheet(askScope ? esc(t('askAbout', askScope)) : t('askAll'), `<form id="aqf" class="addm"><input id="aq" type="text" enterkeyhint="search" autocomplete="off" placeholder="${t('askPh2')}"><button class="btn pri">${t('askBtn')}</button></form>
+    <div id="aans"><h2>${t('tryAsking')}</h2>${ex}<p class="hint">${t('askHint')}</p></div>`);
+  $('#aq').focus();
+}
+function runAsk(q) {
+  q = q.trim(); if (!q) return;
+  $('#aq').value = ''; $('#aq').blur();
+  $('#aans').innerHTML = `<div class="me">${esc(q)}</div>` + answerHTML(q, askScope);
+}
+$('#adlg').addEventListener('submit', ev => { if (ev.target.id === 'aqf') { ev.preventDefault(); runAsk($('#aq').value); } });
 function openNewAcct() {
   if (!canWrite()) return;
   sheet(t('newAcct'), `<div class="field"><label for="an-name">${t('acctName')}</label><input id="an-name" type="text" maxlength="80" autocomplete="off"></div>
@@ -660,6 +684,11 @@ function openDelAcct() {
 $('#adlg').addEventListener('click', async ev => {
   const el = ev.target;
   if (el.closest('[data-aclose]')) return $('#adlg').close();
+  if (el.closest('[data-aex]')) return runAsk(el.closest('[data-aex]').textContent);
+  const arow = el.closest('#aans [data-id]');
+  if (arow) { $('#adlg').close(); return openForm(entries.find(e => e.id === arow.dataset.id)); }
+  const aper = el.closest('#aans [data-person]');
+  if (aper) { $('#adlg').close(); chatAcct = aper.dataset.person; cPeriod = 'all'; sel.clear(); tab = 'ask'; return render(); }
   if (el.id === 'an-add') {
     const name = $('#an-name').value.trim().replace(/\s+/g, ' '), wa = normWa($('#an-wa').value);
     if (!name) { toast(t('needName')); return $('#an-name').focus(); }
@@ -690,7 +719,8 @@ $('#adlg').addEventListener('click', async ev => {
 // ---------- views ----------
 function render() {
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === (tab === 'ask' ? 'home' : tab)));
-  $('#fab').hidden = tab === 'more' || tab === 'ask';
+  const fab = $('#fab'); fab.hidden = tab !== 'home' && tab !== 'history';
+  fab.textContent = tab === 'history' ? t('askBtn') : '+'; fab.classList.toggle('txt', tab === 'history');
   $('#main').classList.toggle('chat', tab === 'ask');
   ({ home: renderHome, history: renderHistory, people: renderPeople, ask: renderAsk, more: renderMore })[tab]();
 }
@@ -710,19 +740,19 @@ function renderHome() {
   const rows = [...empties, ...accts.values()].map(a => {
     const e = a.last, prev = e ? [t(e.type === 'in' ? 'received' : 'paid') + ' ' + money(e.amount), mName(e.method), e.note].filter(Boolean).join(' · ') : t('noEntriesYet');
     return `<button class="row" data-acct="${esc(a.name)}"><span class="av">${esc([...a.name.trim()][0] || '?').toUpperCase()}</span><div class="ri"><div class="rp">${esc(a.name)}</div><div class="rm">${esc(prev)}</div></div>
-      <div class="ra"><span class="when">${e ? esc(e.date === today ? fmtTime(e.time) : fmtDay(e.date)) : ''}</span><span class="${a.net < 0 ? 'out' : 'in'}" dir="ltr">${money(a.net)}</span></div></button>`;
+      <div class="ra"><span class="when">${e ? esc(e.date === today ? fmtTime(e.time) : fmtDay(e.date)) : ''}</span><span class="${a.net < 0 ? 'out' : 'in'}" dir="ltr">${signed(a.net)}</span></div></button>`;
   }).join('');
   $('#main').innerHTML = `
     ${trialBanner()}
     ${stale ? `<div class="banner">${lastBackup ? t('oldBackup') : t('noBackup')}<button data-go="more">${t('backUp')}</button></div>` : ''}
-    <div class="hometop"><input id="hq" type="search" autocomplete="off" placeholder="${t('searchAcct')}"><button class="btn pri" id="newacct">${t('acctNew')}</button></div>
+    <div class="hometop"><input id="hq" type="search" autocomplete="off" placeholder="${t('searchAcct')}"></div>
     ${rows ? `<div class="list" id="accts">${rows}</div>` : `<div class="empty">${t('homeEmpty')}</div>`}
     <details class="msum"${homeOpen ? ' open' : ''}><summary>${t('monthSum')}</summary>
     <div class="month"><button data-month="-1" aria-label="Previous month">${rtl ? '›' : '‹'}</button><b>${fmtMonth(month)}</b><button data-month="1" aria-label="Next month">${rtl ? '‹' : '›'}</button></div>
     <div class="stats">
       <div class="stat"><small>${t('paid')}</small>${aed(s.out, 'out')}</div>
       <div class="stat"><small>${t('received')}</small>${aed(s.in, 'in')}</div>
-      <div class="stat wide"><small>${t('balance')}</small>${aed(s.net, s.net < 0 ? 'out' : 'in')}</div>
+      <div class="stat wide"><small>${t('balance')}</small>${aedBal(s.net)}</div>
     </div>
     ${Object.keys(byMethod).length ? `<h2>${t('byMethod')}</h2><div class="list">${Object.entries(byMethod).map(([m, v]) =>
       `<div class="row"><div class="ri"><div class="rp">${esc(mName(m))}</div></div>${splitHTML(v)}</div>`).join('')}</div>` : ''}
@@ -745,8 +775,6 @@ let hPeriod = 'today', hAns = '', hMore = false;
 function renderHistory() {
   const allMethods = [...new Set([...methods, ...entries.map(e => e.method)])];
   $('#main').innerHTML = `
-    <form id="haskf" class="addm"><input id="hask" type="text" enterkeyhint="search" autocomplete="off" placeholder="${t('askPh')}"><button class="btn pri">${t('askBtn')}</button></form>
-    ${hAns ? `<div class="hans"><button class="linkbtn" id="hansx">✕ ${t('closeAns')}</button>${hAns}</div>` : ''}
     ${chipsHTML(hPeriod, 'period')}
     <div class="field"><select id="fp" aria-label="${t('allNames')}"><option value="">${t('allNames')}</option>${allNames().map(n => `<option value="${esc(n)}"${n.toLowerCase() === filter.person.toLowerCase() ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
     ${filter.person ? `<div class="dbtn sharebar"><button class="btn pri" id="shareP">${t('share')}</button><button class="btn" id="copyP">${t('copyStmt')}</button></div>` : ''}
@@ -773,7 +801,7 @@ function statementText() {
   const lines = [`*${t('app')}*`, `*${t('stmtTitle', filter.person)}*`,
     filter.from || filter.to ? t('period', filter.from && dt(filter.from), filter.to && dt(filter.to)) : t('asOf', dt(ymd(new Date()))), ''];
   for (const e of list) lines.push([dt(e.date), `${t(e.type === 'in' ? 'received' : 'paid')} ${t('cur')} ${money(e.amount)}`, mName(e.method), e.note].filter(Boolean).join(' · '));
-  lines.push('', `${t('totalPaid')}: ${t('cur')} ${money(s.out)}`, `${t('totalRecv')}: ${t('cur')} ${money(s.in)}`, `*${t('balShort')}: ${t('cur')} ${money(s.net)}*`);
+  lines.push('', `${t('totalPaid')}: ${t('cur')} ${money(s.out)}`, `${t('totalRecv')}: ${t('cur')} ${money(s.in)}`, `*${t('balShort')}: ${t('cur')} ${signed(s.net)}*`);
   return lines.join('\n');
 }
 async function copyText(text) {
@@ -799,7 +827,7 @@ function renderResults() {
   let html = `<div class="stats">
     <div class="stat"><small>${t('paid')}</small>${aed(s.out, 'out')}</div>
     <div class="stat"><small>${t('received')}</small>${aed(s.in, 'in')}</div>
-    <div class="stat wide"><small>${t('balance')}</small>${aed(s.net, s.net < 0 ? 'out' : 'in')}</div></div>`;
+    <div class="stat wide"><small>${t('balance')}</small>${aedBal(s.net)}</div></div>`;
   if (!list.length) html += `<div class="empty">${entries.length ? t('noMatch') : t('noEntries')}</div>`;
   let day = '', open = false;
   for (const e of list) {
@@ -995,7 +1023,7 @@ function isQuestion(q) {
   return QWORD.test(' ' + q.toLowerCase() + ' ') || (isFa(qp) && QWORD_FA.test(qp));
 }
 function entryParse(q, fixed) {
-  if (isQuestion(q)) return null;
+  if (!fixed && isQuestion(q)) return null;
   let s = ' ' + plain(q.toLowerCase()).replace(/[!;"()]/g, ' ').replace(/,(?!\d)/g, ' ').replace(/\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
   const take = re => { const m = s.match(re); if (m) s = s.replace(m[0], ' | '); return m; };
   const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1108,7 +1136,7 @@ function renderAsk() {
   if (!chatAcct || !allNames().some(n => n === chatAcct)) { chatAcct = ''; tab = 'home'; return render(); }
   const a = acctOf(chatAcct);
   $('#main').innerHTML = `<div class="chead"><button class="ibtn" id="cback" aria-label="Back">‹</button><b>${esc(chatAcct)}</b>
-    <button class="btn pri" id="cwa">${t(a && a.wa ? 'whatsapp' : 'share')}</button><button class="ibtn" id="cmore" aria-label="${t('acctSettings')}">⋯</button></div>
+    <button class="btn" id="cask">${t('askBtn')}</button><button class="btn pri" id="cwa">${t(a && a.wa ? 'whatsapp' : 'share')}</button><button class="ibtn" id="cmore" aria-label="${t('acctSettings')}">⋯</button></div>
     ${chipsHTML(cPeriod, 'cperiod')}<div id="chatlog"></div><div id="cfoot"></div>`;
   renderFoot(); renderLog();
 }
@@ -1117,7 +1145,7 @@ function renderFoot() {
   if (!el) return;
   if (sel.size) {
     const s = sums(entries.filter(e => sel.has(e.id)));
-    el.innerHTML = `<div id="selbar"><span>${t('nSel', sel.size)} · <bdi dir="ltr">${money(s.net)}</bdi></span><button class="btn pri" id="selwa">${t(acctOf(chatAcct) && acctOf(chatAcct).wa ? 'whatsapp' : 'share')}</button><button class="btn" id="selx">${t('cancel')}</button></div>`;
+    el.innerHTML = `<div id="selbar"><span>${t('nSel', sel.size)} · <bdi dir="ltr">${signed(s.net)}</bdi></span><button class="btn pri" id="selwa">${t(acctOf(chatAcct) && acctOf(chatAcct).wa ? 'whatsapp' : 'share')}</button><button class="btn" id="selx">${t('cancel')}</button></div>`;
     return;
   }
   el.innerHTML = `<div id="cbar"><div class="seg"><label><input type="radio" name="ctype" value="out"${chatType === 'out' ? ' checked' : ''}><span class="o">${t('iPaid')}</span></label><label><input type="radio" name="ctype" value="in"${chatType === 'in' ? ' checked' : ''}><span class="i">${t('iReceived')}</span></label></div></div>
@@ -1129,7 +1157,7 @@ function renderLog() {
   const log = chatLog.filter(x => x.acct === chatAcct);
   const talk = log.map(x => x.me != null ? `<div class="me">${esc(x.me)}</div>` : `<div class="bot">${x.html}</div>`).join('');
   const list = chatShown(), s = sums(list), any = acctEntries(chatAcct).length;
-  el.innerHTML = `<div class="cbal"><div>${t('paid')} ${aed(s.out, 'out')}</div><div>${t('received')} ${aed(s.in, 'in')}</div><div>${t('bal')} ${aed(s.net, s.net < 0 ? 'out' : 'in')}</div></div>`
+  el.innerHTML = `<div class="cbal"><div>${t('paid')} ${aed(s.out, 'out')}</div><div>${t('received')} ${aed(s.in, 'in')}</div><div>${t('bal')} ${aedBal(s.net)}</div></div>`
     + (list.length ? '' : `<p class="hint">${any ? t('nonePeriod') : t('acctHint')}</p>`)
     + list.map(e => `<button class="bub ${e.type}${sel.has(e.id) ? ' sel' : ''}" data-id="${e.id}"><small>${t(e.type === 'in' ? 'received' : 'paid')}</small><b dir="ltr">${e.type === 'in' ? '+' : '−'} ${money(e.amount)}</b><small>${esc([fmtDay(e.date), fmtTime(e.time), mName(e.method), e.note].filter(Boolean).join(' · '))}</small></button>`).join('')
     + (list.length && !talk ? `<p class="hint" style="margin-top:10px">${t('holdHint')}</p>` : '') + talk;
@@ -1152,12 +1180,7 @@ async function chatSend(text) {
   if (!text || !chatAcct) return;
   const box = $('#askq');
   const d = entryParse(text, chatAcct);
-  if (!d) {
-    if (!isQuestion(text)) return toast(t('needAmount'));
-    chatLog.push({ me: text, acct: chatAcct }, { html: answerHTML(text), acct: chatAcct });
-    if (box) box.value = '';
-    return renderLog();
-  }
+  if (!d) return toast(t('needAmount'));
   if (!canWrite()) return;
   d.type = chatType;
   const e = await addEntry(d);
@@ -1180,8 +1203,9 @@ async function saveDraft(i) {
   if (!(await addEntry(d))) return;
   d.state = 'saved'; renderLog(); toast(t('saved'));
 }
-function answerHTML(q) {
+function answerHTML(q, scope) {
   const r = askParse(q);
+  if (scope && !r.person) r.person = scope;
   let list = entries.filter(e => (!r.type || e.type === r.type) && (!r.person || e.person === r.person) &&
     (!r.method || e.method === r.method) && (!r.from || e.date >= r.from) && (!r.to || e.date <= r.to));
   if (r.words.length) {
@@ -1364,7 +1388,7 @@ document.addEventListener('visibilitychange', () => {
   else if (pin && unlocked && hiddenAt && Date.now() - hiddenAt > 60000) showLock(false);
 });
 $('#nav').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; tab = b.dataset.tab; sel.clear(); if (tab === 'history') { hPeriod = 'today'; hAns = ''; filter = { q: '', type: '', method: '', person: '', ...periodRange('today') }; } else filter.person = ''; render(); $('#main').scrollTop = 0; };
-$('#fab').onclick = () => openForm();
+$('#fab').onclick = () => tab === 'history' ? openAsk(filter.person) : openNewAcct();
 $('#main').addEventListener('click', async ev => {
   const el = ev.target;
   const row = el.closest('[data-id]');
@@ -1382,6 +1406,7 @@ $('#main').addEventListener('click', async ev => {
   if (el.id === 'cback') { sel.clear(); tab = 'home'; return render(); }
   if (el.id === 'cwa' || el.id === 'selwa') return chatWa();
   if (el.id === 'cmore') return openAcctSettings();
+  if (el.id === 'cask') return openAsk(chatAcct);
   if (el.id === 'selx') { sel.clear(); return renderAsk(); }
   if (el.id === 'hansx') { hAns = ''; return render(); }
   const pr = el.closest('[data-person]');
