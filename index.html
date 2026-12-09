@@ -28,13 +28,22 @@ html[dir=rtl] body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",system-ui,
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 header{background:#0f766e;color:#fff;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;font-size:19px;font-weight:650;display:flex;align-items:center;justify-content:space-between}
-#lang option{color:#16201d;background:#fff}
 header span{white-space:nowrap}
-#lang{-webkit-appearance:none;appearance:none;text-align:center;width:auto;flex:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:18px;padding:5px 14px;font-size:14px;font-weight:600;min-height:36px}
+.langs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.langs .btn{padding:11px 4px}
+.calc{max-width:420px;margin:0 auto}
+.cdisp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;text-align:right}
+.cdisp small{color:var(--muted);font-size:16px;display:block;min-height:22px}
+#cout{font-size:42px;font-weight:650;line-height:1.2;overflow-x:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ckeys button{height:62px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:24px;font-weight:600}
+.ckeys button:active{filter:brightness(.9)}
+.ckeys .w2{grid-column:span 2}.ckeys .fn{color:var(--out)}.ckeys .op{color:var(--accent);font-size:28px}
+.ckeys .eq{background:#0f766e;border-color:#0f766e;color:#fff;font-size:28px}
+#e-amt{font-size:26px;font-weight:650;text-align:center}
 main{flex:1;overflow-y:auto;padding:14px 14px 96px;max-width:640px;width:100%;margin:0 auto}
 nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;background:none;border:0;padding:9px 0 8px;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--accent);font-weight:600}
 #fab{position:fixed;inset-inline-end:18px;bottom:calc(74px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;
   background:#0f766e;color:#fff;font-size:32px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -176,13 +185,14 @@ input[type=password]{width:100%;padding:11px 12px;border:1px solid var(--line);b
 </style>
 </head>
 <body>
-<header><span data-t="app">Rocky Book</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="ur">اردو</option><option value="fa">فارسی</option></select></header>
+<header><span data-t="app">Rocky Book</span></header>
 <main id="main"></main>
 <button id="fab" aria-label="Add entry">+</button>
 <nav id="nav">
   <button data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="home"></span></button>
   <button data-tab="history"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-t="history"></span></button>
-  <button data-tab="more"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg><span data-t="backup"></span></button>
+  <button data-tab="calc"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg><span data-t="calc"></span></button>
+  <button data-tab="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="settings"></span></button>
 </nav>
 
 <dialog id="dlg">
@@ -225,7 +235,7 @@ const DEFAULT_METHODS = ['Cash', 'Bank transfer', 'Card', 'Cheque', 'Other'];
 // ---------- languages ----------
 const T = {
   en: {
-    app: 'Rocky Book', home: 'Home', history: 'History', ask: 'Chat', people: 'People', backup: 'Backup', cur: 'AED',
+    app: 'Rocky Book', home: 'Home', history: 'History', ask: 'Chat', people: 'People', backup: 'Backup', settings: 'Settings', calc: 'Calculator', language: 'Language', eAmount: 'Correct the amount (AED)', moreDetails: 'More details (date, method, note)', cur: 'AED',
     paid: 'Paid', received: 'Received', balance: 'Balance', byMethod: 'By method',
     entriesMonth: n => `Entries this month (${n})`, noEntriesMonth: m => `No entries in ${m}.<br>Tap + to add one.`,
     noBackup: 'No backup yet. Your records exist only on this phone.', oldBackup: 'Last backup was over 2 weeks ago.', backUp: 'Back up',
@@ -299,7 +309,7 @@ const T = {
     week: k => `${k} week (Mon–Sun)`, methods: {}
   },
   ur: {
-    app: 'راکی بک', home: 'ہوم', history: 'ریکارڈ', ask: 'چیٹ', people: 'لوگ', backup: 'بیک اپ', cur: 'درہم',
+    app: 'راکی بک', home: 'ہوم', history: 'ریکارڈ', ask: 'چیٹ', people: 'لوگ', backup: 'بیک اپ', settings: 'سیٹنگز', calc: 'کیلکولیٹر', language: 'زبان', eAmount: 'رقم درست کریں (درہم)', moreDetails: 'مزید تفصیل (تاریخ، طریقہ، نوٹ)', cur: 'درہم',
     paid: 'ادا کیے', received: 'وصول کیے', balance: 'بیلنس', byMethod: 'طریقے کے لحاظ سے',
     entriesMonth: n => `اس مہینے کے اندراجات (${n})`, noEntriesMonth: m => `${m} میں کوئی اندراج نہیں۔<br>نیا اندراج کرنے کے لیے + دبائیں۔`,
     noBackup: 'ابھی تک کوئی بیک اپ نہیں۔ آپ کا ریکارڈ صرف اسی فون میں ہے۔', oldBackup: 'آخری بیک اپ دو ہفتے سے زیادہ پرانا ہے۔', backUp: 'بیک اپ لیں',
@@ -374,7 +384,7 @@ const T = {
     methods: { 'Cash': 'نقد', 'Bank transfer': 'بینک ٹرانسفر', 'Card': 'کارڈ', 'Cheque': 'چیک', 'Other': 'دیگر' }
   },
   fa: {
-    app: 'راکی بوک', home: 'خانه', history: 'سوابق', ask: 'گفتگو', people: 'افراد', backup: 'پشتیبان', cur: 'درهم',
+    app: 'راکی بوک', home: 'خانه', history: 'سوابق', ask: 'گفتگو', people: 'افراد', backup: 'پشتیبان', settings: 'تنظیمات', calc: 'ماشین حساب', language: 'زبان', eAmount: 'اصلاح مبلغ (درهم)', moreDetails: 'جزئیات بیشتر (تاریخ، روش، یادداشت)', cur: 'درهم',
     paid: 'پرداختی', received: 'دریافتی', balance: 'تراز', byMethod: 'بر اساس روش',
     entriesMonth: n => `ثبت‌های این ماه (${n})`, noEntriesMonth: m => `در ${m} هیچ ثبتی نیست.<br>برای افزودن، + را بزنید.`,
     noBackup: 'هنوز پشتیبانی گرفته نشده. سوابق شما فقط روی همین گوشی است.', oldBackup: 'از آخرین پشتیبان بیش از دو هفته گذشته است.', backUp: 'پشتیبان بگیر',
@@ -461,7 +471,6 @@ function applyLang() {
   document.title = t('app');
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = t(el.dataset.tp));
-  $('#lang').value = lang;
 }
 
 // ---------- storage (IndexedDB, on the phone only) ----------
@@ -490,7 +499,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '17';
+const VERSION = '18';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -706,7 +715,7 @@ function render() {
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === (tab === 'ask' ? 'home' : tab)));
   $('#fab').hidden = tab !== 'home';
   $('#main').classList.toggle('chat', tab === 'ask' || tab === 'history');
-  ({ home: renderHome, history: renderHistory, people: renderPeople, ask: renderAsk, more: renderMore })[tab]();
+  ({ home: renderHome, history: renderHistory, people: renderPeople, ask: renderAsk, more: renderMore, calc: renderCalc })[tab]();
 }
 
 let homeOpen = localStorage['rb-msum'] === '1';
@@ -727,6 +736,7 @@ function renderHome() {
       <div class="ra"><span class="when">${e ? esc(e.date === today ? fmtTime(e.time) : fmtDay(e.date)) : ''}</span><span class="${a.net < 0 ? 'out' : 'in'}" dir="ltr">${signed(a.net)}</span></div></button>`;
   }).join('');
   $('#main').innerHTML = `
+    ${langPicked ? '' : langBtns()}
     ${trialBanner()}
     ${stale ? `<div class="banner">${lastBackup ? t('oldBackup') : t('noBackup')}<button data-go="more">${t('backUp')}</button></div>` : ''}
     <div class="hometop"><input id="hq" type="search" autocomplete="off" placeholder="${t('searchAcct')}"></div>
@@ -872,15 +882,16 @@ function renderMore() {
     <button class="btn" id="csv">${t('csv')}</button>
     <button class="btn" id="imp">${t('restore')}</button>
     <input id="file" type="file" accept=".json,application/json" hidden>
-    <h2>${t('methodsTitle')}</h2>
-    <div class="list">${methods.map((m, i) => `<div class="mrow"><span>${esc(mName(m))}</span>${methods.length > 1 ? `<button data-rm="${i}">${t('remove')}</button>` : ''}</div>`).join('')}</div>
-    <div class="addm"><input id="newm" type="text" placeholder="${t('addMethodPh')}" maxlength="30"><button class="btn pri" id="addm">${t('add')}</button></div>
     <h2>${t('pinTitle')}</h2>
     ${pin ? `<p class="hint">${t('pinOnHint')}</p>
       <div class="addm"><input id="pincur" type="password" inputmode="numeric" maxlength="6" autocomplete="off" dir="ltr" placeholder="${t('curPin')}"><button class="btn" id="pinoff">${t('pinOff')}</button></div>`
     : `<p class="hint">${t('pinOffHint')}</p>
       <div class="field two"><input id="pin1" type="password" inputmode="numeric" maxlength="6" autocomplete="off" dir="ltr" placeholder="${t('newPin')}"><input id="pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" dir="ltr" placeholder="${t('confirmPin')}"></div>
       <button class="btn" id="pinset">${t('setPin')}</button>`}
+    <h2>${t('methodsTitle')}</h2>
+    <div class="list">${methods.map((m, i) => `<div class="mrow"><span>${esc(mName(m))}</span>${methods.length > 1 ? `<button data-rm="${i}">${t('remove')}</button>` : ''}</div>`).join('')}</div>
+    <div class="addm"><input id="newm" type="text" placeholder="${t('addMethodPh')}" maxlength="30"><button class="btn pri" id="addm">${t('add')}</button></div>
+    <h2>${t('language')}</h2>${langBtns()}
     <p class="hint">${t('stored', t('nEntries', entries.length))}</p>
     ${licensed ? act : ''}<p class="hint" id="ver" dir="ltr">Rocky Book v${VERSION}</p>`;
 }
@@ -1268,6 +1279,65 @@ function answerHTML(q, scope) {
     ${rows.length ? `<h2>${t('entriesN', rows.length)}</h2><div class="list">${rows.slice(0, 50).map(e => rowHTML(e, true)).join('')}</div>${rows.length > 50 ? `<p class="hint">${t('first50')}</p>` : ''}` : ''}`;
 }
 
+// ---------- calculator ----------
+let calc = { cur: '0', acc: null, op: null, fresh: true };
+const cfmt = n => !isFinite(n) ? 'Error' : String(parseFloat(n.toFixed(6)));
+const cshow = v => { if (v === 'Error') return v; const [i, d] = v.split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (d != null ? '.' + d : ''); };
+function calcKey(k) {
+  const c = calc;
+  if (k === 'C' || c.cur === 'Error') { calc = { cur: '0', acc: null, op: null, fresh: true }; if (k === 'C' || !/[\d.]/.test(k)) return; return calcKey(k); }
+  if (/\d/.test(k)) { if (c.fresh) { c.cur = k; c.fresh = false; } else if (c.cur.replace(/\D/g, '').length < 12) c.cur = c.cur === '0' ? k : c.cur + k; }
+  else if (k === '.') { if (c.fresh) { c.cur = '0.'; c.fresh = false; } else if (!c.cur.includes('.')) c.cur += '.'; }
+  else if (k === 'B') { if (!c.fresh) c.cur = c.cur.slice(0, -1) || '0'; }
+  else {
+    const x = parseFloat(c.cur);
+    if (c.op && (!c.fresh || k === '=')) { const a = c.acc; c.acc = c.op === '+' ? a + x : c.op === '-' ? a - x : c.op === '*' ? a * x : x === 0 ? NaN : a / x; c.cur = cfmt(c.acc); }
+    else if (!c.op) c.acc = x;
+    c.op = k === '=' ? null : k; c.fresh = true;
+  }
+}
+function renderCalc() {
+  const sym = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+  const key = (k, l, cls) => `<button data-k="${k}" class="${cls || ''}">${l || k}</button>`;
+  $('#main').innerHTML = `<div class="calc" dir="ltr"><div class="cdisp"><small id="cexp">${calc.op ? cshow(cfmt(calc.acc)) + ' ' + sym[calc.op] : '&nbsp;'}</small><div id="cout">${cshow(calc.cur)}</div></div>
+    <div class="ckeys">${key('C', 'C', 'fn w2')}${key('B', '⌫', 'fn')}${key('/', '÷', 'op')}
+    ${key('7')}${key('8')}${key('9')}${key('*', '×', 'op')}${key('4')}${key('5')}${key('6')}${key('-', '−', 'op')}
+    ${key('1')}${key('2')}${key('3')}${key('+', '+', 'op')}${key('0', '0', 'w2')}${key('.')}${key('=', '=', 'eq')}</div></div>`;
+}
+
+// ---------- quick edit: correct the amount or delete ----------
+function openEdit(e) {
+  if (!e || !canWrite()) return;
+  editing = e;
+  const wa = acctOf(e.person) && acctOf(e.person).wa;
+  sheet(esc(e.person), `<p class="hint">${t(e.type === 'in' ? 'received' : 'paid')} · ${fmtDate(e.date)} · ${esc(mName(e.method))}${e.note ? ' · ' + esc(e.note) : ''}</p>
+    <div class="field"><label for="e-amt">${t('eAmount')}</label><input id="e-amt" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${(e.amount / 100).toFixed(2)}"></div>
+    <button class="btn pri" id="e-save">${t('save')}</button><button class="btn" id="e-wa">${t(wa ? 'sendWa' : 'share')}</button>
+    <button class="btn" id="e-more">${t('moreDetails')}</button><button class="btn danger" id="e-del" style="margin-top:22px">${t('del')}</button>`);
+  $('#e-amt').focus(); $('#e-amt').select();
+}
+$('#adlg').addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'e-amt') { ev.preventDefault(); $('#e-save').click(); } });
+$('#adlg').addEventListener('click', async ev => {
+  const id = ev.target.id;
+  if (!editing || !/^e-(save|wa|more|del)$/.test(id)) return;
+  if (id === 'e-wa') return sendTo(editing.person, acctText(editing.person, [editing], ''));
+  if (id === 'e-more') { const e = editing; $('#adlg').close(); return openForm(e); }
+  if (!canWrite()) return $('#adlg').close();
+  if (id === 'e-del') {
+    if (!confirm(t('confirmDel'))) return;
+    await run('entries', 'readwrite', s => s.delete(editing.id));
+    entries = entries.filter(x => x.id !== editing.id);
+    $('#adlg').close(); render(); return toast(t('deleted'));
+  }
+  const raw = plain($('#e-amt').value).replace(/,/g, '').trim();
+  const amount = Math.round(parseFloat(raw) * 100);
+  if (!/^\d*\.?\d*$/.test(raw) || !(amount > 0)) { toast(t('badAmount')); return $('#e-amt').focus(); }
+  const e = { ...editing, amount };
+  try { await run('entries', 'readwrite', s => s.put(e)); } catch (err) { return toast(t('cantSave') + err); }
+  entries = entries.filter(x => x.id !== e.id); entries.push(e); sortEntries();
+  $('#adlg').close(); render(); toast(t('saved'));
+});
+
 // ---------- entry form ----------
 function openForm(e, draft) {
   if (!canWrite()) return;
@@ -1386,11 +1456,14 @@ async function doImport(file) {
 }
 
 // ---------- events ----------
-$('#lang').onchange = () => {
-  lang = T[$('#lang').value] ? $('#lang').value : 'en';
+const LANGS = { en: 'English', ur: 'اردو', fa: 'فارسی' };
+let langPicked = false; try { langPicked = !!localStorage.getItem('cashbook-lang'); } catch {}
+function setLang(l) {
+  lang = T[l] ? l : 'en'; langPicked = true;
   try { localStorage.setItem('cashbook-lang', lang); } catch {}
   applyLang(); if (db && unlocked) render();
-};
+}
+const langBtns = () => `<div class="langs">${Object.keys(LANGS).map(l => `<button class="btn${l === lang && langPicked ? ' pri' : ''}" data-lang="${l}">${LANGS[l]}</button>`).join('')}</div>`;
 $('#lock').addEventListener('submit', ev => { ev.preventDefault(); tryUnlock(); });
 $('#lock').addEventListener('click', async ev => {
   const id = ev.target.id;
@@ -1415,8 +1488,12 @@ $('#main').addEventListener('click', async ev => {
   const row = el.closest('[data-id]');
   if (row) {
     if (row.classList.contains('bub')) { if (lpFired) { lpFired = false; return; } if (sel.size) return toggleSel(row.dataset.id); }
-    return openForm(entries.find(e => e.id === row.dataset.id));
+    return openEdit(entries.find(e => e.id === row.dataset.id));
   }
+  const lb = el.closest('[data-lang]');
+  if (lb) return setLang(lb.dataset.lang);
+  const ck = el.closest('[data-k]');
+  if (ck) { calcKey(ck.dataset.k); return renderCalc(); }
   if (el.id === 'newacct') return openNewAcct();
   const ac = el.closest('[data-acct]');
   if (ac) { chatAcct = ac.dataset.acct; cPeriod = 'all'; cAsk = false; sel.clear(); tab = 'ask'; return render(); }
