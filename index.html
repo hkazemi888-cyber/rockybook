@@ -22,6 +22,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
+html{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   -webkit-tap-highlight-color:transparent;display:flex;flex-direction:column}
 html[dir=rtl] body{font-family:"Noto Naskh Arabic","Noto Sans Arabic",system-ui,sans-serif;line-height:1.7}
@@ -40,7 +41,9 @@ main.calcv{display:flex;flex-direction:column;justify-content:flex-end;padding-b
 .calc #cbar.off .sideb{opacity:.35}
 .cadd{margin:14px 0 0}.calc #cbar{margin-top:6px}
 .ckeys button{height:56px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:24px;font-weight:600}
-.ckeys button:active{filter:brightness(.9)}
+.ckeys button{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ckeys button.hit{background:var(--accent-soft);transform:scale(.96)}
+.ckeys .eq.hit{background:#0b5c56}
 .ckeys .w2{grid-column:span 2}.ckeys .fn{color:var(--out)}.ckeys .op{color:var(--accent);font-size:28px}
 .ckeys .eq{background:#0f766e;border-color:#0f766e;color:#fff;font-size:28px}
 #e-amt{font-size:26px;font-weight:650;text-align:center}
@@ -519,7 +522,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '23';
+const VERSION = '24';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -1358,6 +1361,22 @@ function renderCalc() {
     ${key('1')}${key('2')}${key('3')}${key('+', '+', 'op')}${key('0', '0', 'w2')}${key('.')}${key('=', '=', 'eq')}</div>
     <p class="hint cadd" dir="auto">${t('calcAdd')}</p><div id="cbar" class="${calc.done && parseFloat(calc.cur) > 0 ? '' : 'off'}" dir="${lang === 'en' ? 'ltr' : 'rtl'}"><button class="btn sideb in" data-cadd="in">${ARROW_IN}${t('received')}</button><button class="btn sideb out" data-cadd="out">${ARROW_OUT}${t('paid')}</button></div></div>`;
 }
+// keys react the moment they are touched, and the screen is updated in place, so fast typing never drops or repeats a key
+function calcPaint() {
+  const sym = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+  if (!$('#cout')) return renderCalc();
+  $('#cexp').innerHTML = calc.op ? cshow(cfmt(calc.acc)) + ' ' + sym[calc.op] : '&nbsp;';
+  $('#cout').textContent = cshow(calc.cur);
+  $('.calc #cbar').className = calc.done && parseFloat(calc.cur) > 0 ? '' : 'off';
+}
+$('#main').addEventListener('pointerdown', ev => {
+  const ck = ev.target.closest('[data-k]');
+  if (!ck || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+  ev.preventDefault();
+  calcKey(ck.dataset.k); calcPaint();
+  ck.classList.add('hit'); setTimeout(() => ck.classList.remove('hit'), 120);
+  if (navigator.vibrate) try { navigator.vibrate(8); } catch {}
+});
 // save the calculator's result into an account as paid or received
 let calcPend = null;
 function calcAdd(type) {
@@ -1576,8 +1595,6 @@ $('#main').addEventListener('click', async ev => {
   if (lb) return setLang(lb.dataset.lang);
   const ca = el.closest('[data-cadd]');
   if (ca) return calcAdd(ca.dataset.cadd);
-  const ck = el.closest('[data-k]');
-  if (ck) { calcKey(ck.dataset.k); return renderCalc(); }
   if (el.closest('#bpaid')) return chatSend($('#askq').value, 'out');
   if (el.closest('#brecv')) return chatSend($('#askq').value, 'in');
   if (el.id === 'newacct') return openNewAcct();

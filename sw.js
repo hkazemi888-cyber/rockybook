@@ -1,5 +1,5 @@
 // Offline support: serve from cache, refresh the cache in the background.
-const CACHE = 'cashbook-v17';
+const CACHE = 'cashbook-v18';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'rb-192.png', 'rb-512.png'];
 
 self.addEventListener('install', e => {
