@@ -172,9 +172,8 @@ select:disabled{opacity:.6}.ra .zero{color:var(--muted);font-weight:600}
 .bub.out{margin-inline-start:auto;border-color:var(--out)}
 .bub b{display:block;font-size:19px;font-variant-numeric:tabular-nums;color:var(--in)}
 .bub.out b{color:var(--out)}
-.bub em{display:block;font-style:normal;font-weight:650;font-size:15.5px;margin:1px 0 2px;overflow-wrap:anywhere}.bub em i{font-style:normal;font-weight:500;font-size:12.5px;color:var(--muted);margin-inline-start:6px}
-#ichips{display:flex;gap:8px;overflow-x:auto;margin-top:8px;scrollbar-width:none}#ichips::-webkit-scrollbar{display:none}#ichips #itemsb{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:650}.irow .ra i{font-style:normal;font-weight:500;font-size:11.5px;margin-inline-end:3px}.irow .ra div+div{margin-top:4px}
-#ichips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:20px;padding:7px 13px;font:inherit;font-size:14px}
+.bub.goods{border-style:dashed;border-color:var(--muted)}.bub.goods b{color:var(--text)}.bub em{display:block;font-style:normal;font-weight:650;font-size:15px;margin:1px 0 2px;overflow-wrap:anywhere}
+#gbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}#gbar .btn{margin:0;padding:10px 8px;font-size:14.5px;border-style:dashed}.cb.g span{font-size:16px}
 .bub small{display:block;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
 .draft{border-color:var(--accent)}
 .dname{font-weight:650;font-size:17px;overflow-wrap:anywhere}
@@ -310,7 +309,7 @@ const T = {
     actHint: 'To activate, send this device number to the seller. Then enter the activation code you receive.',
     codePh: 'Paste activation code', badCode: 'That code is not valid for this phone', actDone: 'Activated. Thank you!',
     lockedMsg: 'Free trial ended. Activate to add or change entries.',
-    acctNone: 'No account (type a full sentence)', acctNew: '+ New account', acctNamePh: 'New account name', chatPhAcct: 'Amount, method, item', items: 'Items', bought: 'Bought', sold: 'Sold', each: 'each', qtyN: n => `Quantity: ${n}`,
+    acctNone: 'No account (type a full sentence)', acctNew: '+ New account', acctNamePh: 'New account name', chatPhAcct: 'Amount, method, note', tookGoods: 'I took goods', gaveGoods: 'I gave goods', goodsIn: 'Goods taken', goodsOut: 'Goods given', toTook: 'Change to Goods taken', toGave: 'Change to Goods given', goodsHint: 'For goods on credit, type the value and the items, for example "5600 10 abs", then tap I took goods or I gave goods. No money is recorded, only what is owed.',
     needAmount: 'Type the amount, for example: 200 cash', bal: 'Balance',
     acctHint: 'Choose I paid or I received, then type the amount, for example "200 cash cable". It is saved straight away. Tap a saved entry to change or delete it.',
     searchAcct: 'Search name', monthSum: 'Monthly summary', homeEmpty: 'No accounts yet. Tap + to add one.',
@@ -384,7 +383,7 @@ const T = {
     actHint: 'ایکٹیویٹ کرنے کے لیے یہ ڈیوائس نمبر فروخت کنندہ کو بھیجیں۔ پھر جو ایکٹیویشن کوڈ ملے وہ یہاں درج کریں۔',
     codePh: 'ایکٹیویشن کوڈ یہاں پیسٹ کریں', badCode: 'یہ کوڈ اس فون کے لیے درست نہیں', actDone: 'ایکٹیویٹ ہو گیا۔ شکریہ!',
     lockedMsg: 'مفت آزمائش ختم ہو گئی۔ اندراج شامل یا تبدیل کرنے کے لیے ایکٹیویٹ کریں۔',
-    acctNone: 'کوئی کھاتہ نہیں (پورا جملہ لکھیں)', acctNew: '+ نیا کھاتہ', acctNamePh: 'نئے کھاتے کا نام', chatPhAcct: 'رقم، طریقہ، چیز', items: 'اشیاء', bought: 'خریدا', sold: 'بیچا', each: 'فی عدد', qtyN: n => `تعداد: ${n}`,
+    acctNone: 'کوئی کھاتہ نہیں (پورا جملہ لکھیں)', acctNew: '+ نیا کھاتہ', acctNamePh: 'نئے کھاتے کا نام', chatPhAcct: 'رقم، طریقہ، نوٹ', tookGoods: 'مال لیا', gaveGoods: 'مال دیا', goodsIn: 'لیا ہوا مال', goodsOut: 'دیا ہوا مال', toTook: '«لیا ہوا مال» میں بدلیں', toGave: '«دیا ہوا مال» میں بدلیں', goodsHint: 'ادھار مال کے لیے قیمت اور چیزیں لکھیں، مثلاً «5600 10 abs»، پھر «مال لیا» یا «مال دیا» دبائیں۔ رقم درج نہیں ہوتی، صرف ادھار۔',
     needAmount: 'رقم لکھیں، مثلاً: 200 نقد', bal: 'بیلنس',
     acctHint: '"میں نے ادا کیے" یا "مجھے وصول ہوئے" چنیں، پھر رقم لکھیں، مثلاً "200 نقد کیبل"۔ اندراج فوراً محفوظ ہو جاتا ہے۔ بدلنے یا حذف کرنے کے لیے اندراج پر ٹیپ کریں۔',
     searchAcct: 'نام تلاش کریں', monthSum: 'ماہانہ خلاصہ', homeEmpty: 'ابھی کوئی کھاتہ نہیں۔ نیا کھاتہ بنانے کے لیے + دبائیں۔',
@@ -459,7 +458,7 @@ const T = {
     actHint: 'برای فعال‌سازی، این شماره دستگاه را برای فروشنده بفرستید. سپس کد فعال‌سازی دریافتی را وارد کنید.',
     codePh: 'کد فعال‌سازی را اینجا بچسبانید', badCode: 'این کد برای این گوشی معتبر نیست', actDone: 'فعال شد. سپاسگزاریم!',
     lockedMsg: 'دوره آزمایشی تمام شد. برای افزودن یا تغییر ثبت‌ها فعال‌سازی کنید.',
-    acctNone: 'بدون حساب (جمله کامل بنویسید)', acctNew: '+ حساب جدید', acctNamePh: 'نام حساب جدید', chatPhAcct: 'مبلغ، روش، کالا', items: 'اقلام', bought: 'خرید', sold: 'فروش', each: 'هر عدد', qtyN: n => `تعداد: ${n}`,
+    acctNone: 'بدون حساب (جمله کامل بنویسید)', acctNew: '+ حساب جدید', acctNamePh: 'نام حساب جدید', chatPhAcct: 'مبلغ، روش، یادداشت', tookGoods: 'جنس گرفتم', gaveGoods: 'جنس دادم', goodsIn: 'جنس گرفته‌شده', goodsOut: 'جنس داده‌شده', toTook: 'تغییر به جنس گرفته‌شده', toGave: 'تغییر به جنس داده‌شده', goodsHint: 'برای جنس نسیه، ارزش و اقلام را بنویسید، مثلاً «5600 10 abs»، سپس «جنس گرفتم» یا «جنس دادم» را بزنید. پولی ثبت نمی‌شود، فقط بدهی.',
     needAmount: 'مبلغ را بنویسید، مثلاً: 200 نقد', bal: 'تراز',
     acctHint: '«پرداخت کردم» یا «دریافت کردم» را انتخاب کنید، سپس مبلغ را بنویسید، مثلاً «200 نقد کابل». بلافاصله ذخیره می‌شود. برای تغییر یا حذف، روی ثبت بزنید.',
     searchAcct: 'جستجوی نام', monthSum: 'خلاصه ماهانه', homeEmpty: 'هنوز حسابی نیست. برای افزودن، + را بزنید.',
@@ -534,7 +533,7 @@ const T = {
     actHint: 'Барои фаъолсозӣ ин рақами дастгоҳро ба фурӯшанда фиристед. Сипас рамзи фаъолсозии гирифтаатонро ворид кунед.',
     codePh: 'Рамзи фаъолсозиро гузоред', badCode: 'Ин рамз барои ин телефон дуруст нест', actDone: 'Фаъол шуд. Ташаккур!',
     lockedMsg: 'Давраи озмоишӣ тамом шуд. Барои илова ё тағйир додани сабтҳо фаъол кунед.',
-    acctNone: 'Бе ҳисоб (ҷумлаи пурра нависед)', acctNew: '+ Ҳисоби нав', acctNamePh: 'Номи ҳисоби нав', chatPhAcct: 'Маблағ, усул, мол', items: 'Молҳо', bought: 'Харид', sold: 'Фурӯш', each: 'ҳар дона', qtyN: n => `Шумора: ${n}`,
+    acctNone: 'Бе ҳисоб (ҷумлаи пурра нависед)', acctNew: '+ Ҳисоби нав', acctNamePh: 'Номи ҳисоби нав', chatPhAcct: 'Маблағ, усул, қайд', tookGoods: 'Мол гирифтам', gaveGoods: 'Мол додам', goodsIn: 'Моли гирифташуда', goodsOut: 'Моли додашуда', toTook: 'Ба «Моли гирифташуда» иваз кардан', toGave: 'Ба «Моли додашуда» иваз кардан', goodsHint: 'Барои моли насия арзиш ва молҳоро нависед, масалан «5600 10 abs», сипас «Мол гирифтам» ё «Мол додам»-ро пахш кунед. Пул сабт намешавад, танҳо қарз.',
     needAmount: 'Маблағро нависед, масалан: 200 нақд', bal: 'Бақия',
     acctHint: '«Пардохт кардам» ё «Дарёфт кардам»-ро интихоб кунед, сипас маблағро нависед, масалан «200 нақд кабел». Дарҳол сабт мешавад. Барои тағйир ё ҳазф сабтро пахш кунед.',
     searchAcct: 'Ҷустуҷӯи ном', monthSum: 'Хулосаи моҳона', homeEmpty: 'Ҳанӯз ҳисоб нест. Барои илова + -ро пахш кунед.',
@@ -617,7 +616,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '34';
+const VERSION = '35';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -715,13 +714,19 @@ function fmtDay(s) { return new Date(s + 'T00:00').toLocaleDateString(loc(), { w
 function fmtTime(s) { let [h, m] = s.split(':').map(Number); const ap = h < 12 ? 'AM' : 'PM'; h = h % 12 || 12; return `\u2066${h}:${pad(m)} ${ap}\u2069`; }
 function fmtMonth(s) { return new Date(s + '-01T00:00').toLocaleDateString(loc(), { month: 'long', year: 'numeric' }); }
 function sortEntries() { entries.sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time) || b.created - a.created); }
-function sums(list) { let i = 0, o = 0; for (const e of list) e.type === 'in' ? i += e.amount : o += e.amount; return { in: i, out: o, net: i - o }; }
+// goods on credit (e.goods) move the balance like money in the same direction, but are not money: in/out stay cash only
+function sums(list) {
+  let i = 0, o = 0, gi = 0, go = 0;
+  for (const e of list) e.goods ? (e.type === 'in' ? gi += e.amount : go += e.amount) : e.type === 'in' ? i += e.amount : o += e.amount;
+  return { in: i, out: o, gIn: gi, gOut: go, net: i + gi - o - go };
+}
+const kindL = e => t(e.goods ? (e.type === 'in' ? 'goodsIn' : 'goodsOut') : e.type === 'in' ? 'received' : 'paid');
 function people() {
   const map = new Map();
   for (const e of entries) {
     const k = e.person.toLowerCase();
     const p = map.get(k) || { name: e.person, in: 0, out: 0, n: 0 };
-    p[e.type] += e.amount; p.n++;
+    if (!e.goods) p[e.type] += e.amount; p.n++;
     map.set(k, p);
   }
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -793,9 +798,11 @@ function acctText(name, list, label) {
   const lines = [`*${t('app')}*`, `*${t('stmtTitle', name)}*`, label || t('asOf', dt(ymd(new Date()))), ''];
   const a0 = acctOf(name);
   if (a0 && a0.open) lines.push(`${a0.openDate ? dt(a0.openDate) + ' · ' : ''}${t('openBal')}: ${balStmt(name, a0.open)}`);
-  for (const e of list) lines.push([dt(e.date), `${t(e.type === 'in' ? 'received' : 'paid')} ${cl} ${money(e.amount)}`, mName(e.method), e.note].filter(Boolean).join(' · '));
+  for (const e of list) lines.push([dt(e.date), `${kindL(e)} ${cl} ${money(e.amount)}`, mName(e.method), e.note].filter(Boolean).join(' · '));
   lines.push('');
   if (list.length > 1) lines.push(`${t('totalPaid')}: ${cl} ${money(s.out)}`, `${t('totalRecv')}: ${cl} ${money(s.in)}`);
+  if (list.length > 1 && s.gOut) lines.push(`${t('goodsOut')}: ${cl} ${money(s.gOut)}`);
+  if (list.length > 1 && s.gIn) lines.push(`${t('goodsIn')}: ${cl} ${money(s.gIn)}`);
   lines.push(`*${t('acctBal')}: ${balStmt(name, all.net + openOf(name))}*`);
   return lines.join('\n');
 }
@@ -886,7 +893,7 @@ function render() {
 
 let homeOpen = localStorage['rb-msum'] === '1';
 function renderHome() {
-  const list = entries.filter(e => e.date.startsWith(month));
+  const list = entries.filter(e => !e.goods && e.date.startsWith(month));
   const s = sums(list);
   const byMethod = {};
   for (const e of list) { (byMethod[e.method] ||= { in: 0, out: 0 })[e.type] += e.amount; }
@@ -898,7 +905,7 @@ function renderHome() {
   const empties = accounts.filter(a => !accts.has(a.name.toLowerCase())).sort((a, b) => b.created - a.created).map(a => ({ name: a.name, last: null, net: 0 }));
   const multiCur = new Set(allNames().map(curOf)).size > 1;   // name the currency on each row once more than one is in use
   const rows = [...empties, ...accts.values()].map(a => {
-    const e = a.last, prev = e ? [t(e.type === 'in' ? 'received' : 'paid') + ' ' + money(e.amount), mName(e.method), e.note].filter(Boolean).join(' · ') : t('noEntriesYet');
+    const e = a.last, prev = e ? [kindL(e) + ' ' + money(e.amount), mName(e.method), e.note].filter(Boolean).join(' · ') : t('noEntriesYet');
     return `<button class="row" data-acct="${esc(a.name)}"><span class="av">${esc([...a.name.trim()][0] || '?').toUpperCase()}</span><div class="ri"><div class="rp">${esc(a.name)}</div><div class="rm">${esc(prev)}</div></div>
       <div class="ra"><span class="when">${e ? esc(e.date === today ? fmtTime(e.time) : fmtDay(e.date)) : ''}</span>${(n => n ? `<span class="${n < 0 ? 'in' : 'out'}"><em>${t(n < 0 ? 'owesYouL' : 'youOweL')}${multiCur ? ' ' + esc(curL(curOf(a.name))) : ''}</em> <bdi dir="ltr">${money(Math.abs(n))}</bdi></span>` : `<span class="zero">${t('settled')}</span>`)(a.net + openOf(a.name))}</div></button>`;
   }).join('');
@@ -919,7 +926,7 @@ function renderHome() {
 }
 function filtered() {
   const q = filter.q.trim().toLowerCase();
-  return entries.filter(e =>
+  return entries.filter(e => !e.goods &&
     (!filter.type || e.type === filter.type) &&
     (!filter.method || e.method === filter.method) &&
     (!filter.from || e.date >= filter.from) &&
@@ -1099,7 +1106,7 @@ function renderMore() {
 const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
 const STOP = new Set(('how much many did do does i i\'ve have has had what whats what\'s is was were are the a an to from in on of for my me total all and or by with via using use used ' +
   'money amount amounts aed dirham dirhams dhs entry entries payment payments transaction transactions record records show list tell give me please so far ' +
-  'paid pay spent spend gave give sent send expense expenses outgoing buy bought purchase purchased sell sold sale sales received receive got get income incoming collected ' +
+  'paid pay spent spend gave give sent send expense expenses outgoing received receive got get income incoming collected ' +
   'count number biggest largest highest most top average avg last latest recent recently when balance net who whom which time times date day days week weeks month months overall altogether during since this that it there any ever was ' +
   'میں نے مجھے ہم کو سے کا کی کے ہے ہیں تھا تھے تھی کتنا کتنی کتنے کیا کیے کیں ہوا ہوئے ہوئی رقم پیسے روپے درہم کل بتائیں بتاؤ دکھائیں دکھاؤ اور یا پر تک لیے اب اس یہ وہ بار دفعہ کون ذریعے طور').split(' '));
 // Urdu words and phrases mapped to the English words the parser knows (longest first)
@@ -1238,7 +1245,7 @@ function askParse(q) {
   else if (m = take(/ (20\d\d) /)) set(new Date(+m[1], 0, 1), new Date(+m[1], 11, 31), m[1]);
 
   // paid or received
-  const out = has(/ (paid|pay|payments?|spent|spend|gave|give|sent|send|expenses?|outgoing|buy|bought|purchased?) /), inn = has(/ (received|receive|got|income|incoming|collected|sell|sold|sales?) /);
+  const out = has(/ (paid|pay|payments?|spent|spend|gave|give|sent|send|expenses?|outgoing) /), inn = has(/ (received|receive|got|income|incoming|collected) /);
   if (out !== inn) r.type = out ? 'out' : 'in';
   else if (!out && r.person) { if (has(/ from /)) r.type = 'in'; else if (has(/ to /)) r.type = 'out'; }
 
@@ -1258,7 +1265,7 @@ function askParse(q) {
 let chatLog = [], drafts = [], draftIdx = null;
 const URWORDS = new Set([...Object.keys(UR_MAP), ...Object.keys(FA_MAP), ...Object.keys(TG_MAP)].flatMap(k => k.split(' ')));
 const QWORD = / (how|what|whats|what's|when|who|whom|which|total|balance|net|biggest|largest|highest|most|average|avg|count|list|show) |[?؟]|کتن|کب |کس |کسے |بیلنس|بقایا|سب سے|اوسط/;
-const VERBS = new Set(['paid', 'pay', 'payment', 'spent', 'gave', 'give', 'sent', 'send', 'received', 'receive', 'got', 'collected', 'income', 'bought', 'buy', 'sold', 'sell']);   // a verb after the name ends it (Tajik and Persian put the verb last)
+const VERBS = new Set(['paid', 'pay', 'payment', 'spent', 'gave', 'give', 'sent', 'send', 'received', 'receive', 'got', 'collected', 'income']);   // a verb after the name ends it (Tajik and Persian put the verb last)
 const BREAK = new Set(['for', 'by', 'via', 'on', 'at', 'in', 'with', 'using', 'through', 'to', 'from']);
 
 // Turns a sentence like "paid Ahmed 500 cash for wiring" into a draft entry; null when it is not an entry.
@@ -1331,7 +1338,7 @@ function entryParse(q, fixed) {
   if (!(amount > 0)) return null;
 
   // paid or received
-  const out = / (paid|pay|payment|spent|gave|give|sent|send|bought|buy) /.test(s), inn = / (received|receive|got|collected|income|sold|sell) /.test(s);
+  const out = / (paid|pay|payment|spent|gave|give|sent|send) /.test(s), inn = / (received|receive|got|collected|income) /.test(s);
   const type = inn && !out ? 'in' : out ? 'out' : / from /.test(s) ? 'in' : 'out';
 
   // a new name written the English way: "to <name>", "from <name>", or the first free words
@@ -1370,39 +1377,6 @@ function draftHTML(i) {
     <div class="dmeta">${esc(meta)}</div>${foot}</div>`;
 }
 
-// ---------- items: the note is what was bought or sold. "10 abs" or "grill 1" carries a quantity; without a number it counts as 1 ----------
-function itemOf(note) {
-  const s = (note || '').trim().replace(/\s+/g, ' ');
-  if (!s) return null;
-  let m, qty = 1, name = s;
-  if (m = s.match(/^(\d{1,4})(?:\s*[x×*]\s*|\s+)(\S.*)$/i)) { qty = +m[1]; name = m[2]; }
-  else if (m = s.match(/^(.*?\S)(?:\s+[x×*]\s*|\s+)(\d{1,3})$/i)) { qty = +m[2]; name = m[1]; }
-  return { qty: qty || 1, name };
-}
-const itemHTML = e => { const it = itemOf(e.note); return it ? `<em><bdi>${it.qty > 1 ? it.qty + ' × ' : ''}${esc(it.name)}</bdi>${it.qty > 1 ? `<i><bdi dir="ltr">${money(Math.round(e.amount / it.qty))}</bdi> ${t('each')}</i>` : ''}</em>` : ''; };
-// items of a list of entries, biggest money first
-function itemSums(list) {
-  const map = new Map();
-  for (const e of list) {
-    const it = itemOf(e.note); if (!it) continue;
-    const k = it.name.toLowerCase(), v = map.get(k) || map.set(k, { name: it.name, out: 0, in: 0, qOut: 0, qIn: 0 }).get(k);
-    if (e.type === 'in') { v.in += e.amount; v.qIn += it.qty; } else { v.out += e.amount; v.qOut += it.qty; }
-  }
-  return [...map.values()].sort((a, b) => (b.out + b.in) - (a.out + a.in));
-}
-// item names typed before: this account first (newest first), then the others
-function itemNames() {
-  const seen = new Set(), out = [];
-  const add = l => { for (const e of l) { const it = itemOf(e.note); if (it && !seen.has(it.name.toLowerCase())) { seen.add(it.name.toLowerCase()); out.push(it.name); } } };
-  add(acctEntries(chatAcct).slice().reverse()); add(entries.slice().reverse());
-  return out.slice(0, 12);
-}
-function openItems() {
-  const cur = curOf(chatAcct), rows = itemSums(chatShown());
-  const side = (lbl, q, v, cls) => v || q ? `<div class="${cls}"><small>${t(lbl)} ${q}</small>${aed(v, cls, cur)}</div>` : '';
-  sheet(`${esc(chatAcct)} · ${t('items')}`, (cPeriod === 'all' ? '' : `<p class="hint">${t(PERIODS[cPeriod])}</p>`) + `<div class="list">${rows.map(v =>
-    `<div class="row irow"><div class="ri"><div class="rp"><bdi>${esc(v.name)}</bdi></div></div><div class="ra">${side('bought', v.qOut, v.out, 'out')}${side('sold', v.qIn, v.in, 'in')}</div></div>`).join('')}</div>`);
-}
 let chatAcct = '', cPeriod = 'all', lpFired = false;
 const sel = new Set();
 function chatShown() {
@@ -1430,13 +1404,6 @@ function renderAsk() {
     ${chipsHTML(cPeriod, 'cperiod')}<div id="chatlog"></div><div id="cfoot"></div>`;
   renderFoot(); renderLog();
 }
-const chipBtns = names => `<button type="button" id="itemsb">${t('items')} ${isRtl() ? '‹' : '›'}</button>` + names.map(n => `<button type="button" data-item="${esc(n)}"><bdi>${esc(n)}</bdi></button>`).join('');
-// after a new entry: refresh the item buttons without touching the typing box
-function renderChips() {
-  const c = $('#ichips'), names = itemNames();
-  if (c) c.innerHTML = chipBtns(names);
-  else if (names.length && !sel.size) { renderFoot(); const b = $('#askq'); if (b) b.focus(); }
-}
 function renderFoot() {
   const el = $('#cfoot');
   if (!el) return;
@@ -1446,9 +1413,9 @@ function renderFoot() {
     return;
   }
   const up = '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>', down = '<svg viewBox="0 0 24 24"><path d="M17 7L7 17M15 17H7V9"/></svg>';
-  const names = itemNames();
-  el.innerHTML = (names.length ? `<div id="ichips">${chipBtns(names)}</div>` : '') + `<form id="askf"><input id="askq" type="text" inputmode="text" enterkeyhint="done" autocomplete="off" placeholder="${t('chatPhAcct')}"></form>
-    <div id="cbar"><button class="btn sideb in" id="brecv" type="button">${down}${t('received')}</button><button class="btn sideb out" id="bpaid" type="button">${up}${t('paid')}</button></div>`;
+  el.innerHTML = `<form id="askf"><input id="askq" type="text" inputmode="text" enterkeyhint="done" autocomplete="off" placeholder="${t('chatPhAcct')}"></form>
+    <div id="cbar"><button class="btn sideb in" id="brecv" type="button">${down}${t('received')}</button><button class="btn sideb out" id="bpaid" type="button">${up}${t('paid')}</button></div>
+    <div id="gbar"><button class="btn" id="bgin" type="button">${t('tookGoods')}</button><button class="btn" id="bgout" type="button">${t('gaveGoods')}</button></div>`;
 }
 function renderLog() {
   const el = $('#chatlog');
@@ -1456,10 +1423,10 @@ function renderLog() {
   const log = chatLog.filter(x => x.acct === chatAcct);
   const talk = log.map(x => x.me != null ? `<div class="me">${esc(x.me)}</div>` : `<div class="bot">${x.html}</div>`).join('');
   const list = chatShown(), s = sums(list), any = acctEntries(chatAcct).length;
-  el.innerHTML = `<div class="cbal"><div class="cb"><small>${t('paid')}</small>${aed(s.out, 'out', curOf(chatAcct))}</div><div class="cb"><small>${t('received')}</small>${aed(s.in, 'in', curOf(chatAcct))}</div><div class="cb wide"><small>${t('bal')}</small>${balHTML(acctNet(chatAcct), curOf(chatAcct))}</div></div>`
+  el.innerHTML = `<div class="cbal"><div class="cb"><small>${t('paid')}</small>${aed(s.out, 'out', curOf(chatAcct))}</div><div class="cb"><small>${t('received')}</small>${aed(s.in, 'in', curOf(chatAcct))}</div>${s.gIn || s.gOut ? `<div class="cb g"><small>${t('goodsOut')}</small>${aed(s.gOut, '', curOf(chatAcct))}</div><div class="cb g"><small>${t('goodsIn')}</small>${aed(s.gIn, '', curOf(chatAcct))}</div>` : ''}<div class="cb wide"><small>${t('bal')}</small>${balHTML(acctNet(chatAcct), curOf(chatAcct))}</div></div>`
     + (openOf(chatAcct) ? `<button class="openb" id="openb">${t('openBal')}${acctOf(chatAcct).openDate ? ' · ' + fmtDay(acctOf(chatAcct).openDate) : ''}<b>${balHTML(openOf(chatAcct), curOf(chatAcct))}</b></button>` : '')
-    + (list.length ? '' : `<p class="hint">${any ? t('nonePeriod') : t('acctHint')}</p>`)
-    + list.map(e => `<button class="bub ${e.type}${sel.has(e.id) ? ' sel' : ''}" data-id="${e.id}"><small>${t(e.type === 'in' ? 'received' : 'paid')}</small><b dir="ltr">${e.type === 'in' ? '+' : '−'} ${money(e.amount)}</b>${itemHTML(e)}<small>${esc([fmtDay(e.date), fmtTime(e.time), mName(e.method)].filter(Boolean).join(' · '))}</small></button>`).join('')
+    + (list.length ? '' : `<p class="hint">${any ? t('nonePeriod') : t('acctHint') + ' ' + t('goodsHint')}</p>`)
+    + list.map(e => `<button class="bub ${e.type}${e.goods ? ' goods' : ''}${sel.has(e.id) ? ' sel' : ''}" data-id="${e.id}"><small>${kindL(e)}</small><b dir="ltr">${e.goods ? '' : e.type === 'in' ? '+ ' : '− '}${money(e.amount)}</b>${e.goods && e.note ? `<em><bdi>${esc(e.note)}</bdi></em>` : ''}<small>${esc([fmtDay(e.date), fmtTime(e.time), mName(e.method), e.goods ? '' : e.note].filter(Boolean).join(' · '))}</small></button>`).join('')
     + (list.length && !talk ? `<p class="hint" style="margin-top:10px">${t('holdHint')}</p>` : '') + talk;
   el.scrollTop = el.scrollHeight;
 }
@@ -1475,7 +1442,7 @@ function chatWa() {
   sendTo(chatAcct, acctText(chatAcct, list, picked ? t('selEntries') : cPeriod === 'all' ? '' : t(PERIODS[cPeriod])));
   if (picked) { sel.clear(); renderAsk(); }
 }
-async function chatSend(text, type) {
+async function chatSend(text, type, goods) {
   text = text.trim();
   if (!chatAcct) return;
   if (!text) { toast(t('needAmount')); const b = $('#askq'); if (b) b.focus(); return; }
@@ -1484,17 +1451,18 @@ async function chatSend(text, type) {
   if (!d) return toast(t('needAmount'));
   if (!canWrite()) return;
   d.type = type;
+  if (goods) { d.goods = true; d.method = ''; }
   const e = await addEntry(d);
   if (!e) return;
   if (box) box.value = '';
   const r = periodRange(cPeriod);
   if ((r.from && e.date < r.from) || (r.to && e.date > r.to)) { cPeriod = 'all'; return renderAsk(); }
-  renderLog(); renderChips();
+  renderLog();
 }
 async function addEntry(d) {
   await ensureAcct(d.person);
   const e = { id: crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2),
-    type: d.type, amount: d.amount, person: d.person, date: d.date, time: d.time, method: d.method, note: d.note, created: Date.now() };
+    type: d.type, amount: d.amount, person: d.person, date: d.date, time: d.time, method: d.method, note: d.note, created: Date.now(), ...(d.goods ? { goods: true } : {}) };
   try { await run('entries', 'readwrite', s => s.put(e)); }
   catch (err) { toast(t('cantSave') + err); return null; }
   entries.push(e); sortEntries(); return e;
@@ -1515,11 +1483,11 @@ function answerHTML(q, scope) {
 function answerOne(q, scope, only) {
   const r = askParse(q);
   if (scope && !r.person) r.person = scope;
-  let list = entries.filter(e => (!r.type || e.type === r.type) && (!r.person || e.person === r.person) &&
+  let list = entries.filter(e => !e.goods && (!r.type || e.type === r.type) && (!r.person || e.person === r.person) &&
     (!r.method || e.method === r.method) && (!r.from || e.date >= r.from) && (!r.to || e.date <= r.to) && (!only || curOf(e.person) === only));
   if (r.words.length) {
     const hit = list.filter(e => r.words.every(w => (e.note + ' ' + e.person).toLowerCase().includes(w)));
-    if (hit.length) { list = hit; r.text = r.words.join(' '); r.byNote = hit.every(e => r.words.every(w => e.note.toLowerCase().includes(w))); }
+    if (hit.length) { list = hit; r.text = r.words.join(' '); }
     else if (!r.type && !r.person && !r.method && !r.from && r.intent === 'total') return `<div class="card ans">${t('notUnderstood', esc(r.words.join(' ')))}</div>`;
     else r.ignored = r.words.join(' ');
   }
@@ -1553,7 +1521,6 @@ function answerOne(q, scope, only) {
     }
   }
   else text = t('total', totals, ent, one ? '' : bal);
-  if (n && r.byNote && (r.intent === 'total' || r.intent === 'count')) text += `<br>${t('qtyN', `<b>${list.reduce((q, e) => q + itemOf(e.note).qty, 0)}</b>`)}`;
   return `<div class="tags">${t('understood')} ${tags}</div>${r.ignored ? `<div class="banner">${t('ignored', esc(r.ignored))}</div>` : ''}<div class="card ans">${text}</div>${extra}
     ${rows.length ? `<h2>${t('entriesN', rows.length)}</h2><div class="list">${rows.slice(0, 50).map(e => rowHTML(e, true)).join('')}</div>${rows.length > 50 ? `<p class="hint">${t('first50')}</p>` : ''}` : ''}`;
 }
@@ -1641,10 +1608,10 @@ function openEdit(e) {
   if (!e || !canWrite()) return;
   editing = e;
   const wa = acctOf(e.person) && acctOf(e.person).wa;
-  sheet(esc(e.person), `<p class="hint">${t(e.type === 'in' ? 'received' : 'paid')} · ${fmtDate(e.date)} · ${esc(mName(e.method))}${e.note ? ' · ' + esc(e.note) : ''}</p>
+  sheet(esc(e.person), `<p class="hint">${esc([kindL(e), fmtDate(e.date), mName(e.method), e.note].filter(Boolean).join(' · '))}</p>
     <div class="field"><label for="e-amt">${t('eAmount')} (${esc(curL(curOf(e.person)))})</label><input id="e-amt" type="text" inputmode="decimal" dir="ltr" autocomplete="off" value="${(e.amount / 100).toFixed(2)}"></div>
     <button class="btn pri" id="e-save">${t('save')}</button><button class="btn" id="e-wa">${t(wa ? 'sendWa' : 'share')}</button>
-    <button class="btn" id="e-flip">${t(e.type === 'in' ? 'toPaid' : 'toRecv')}</button><button class="btn" id="e-more">${t('moreDetails')}</button><button class="btn danger" id="e-del" style="margin-top:22px">${t('del')}</button>`);
+    <button class="btn" id="e-flip">${t(e.goods ? (e.type === 'in' ? 'toGave' : 'toTook') : e.type === 'in' ? 'toPaid' : 'toRecv')}</button><button class="btn" id="e-more">${t('moreDetails')}</button><button class="btn danger" id="e-del" style="margin-top:22px">${t('del')}</button>`);
   $('#e-amt').focus(); $('#e-amt').select();
 }
 $('#adlg').addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'e-amt') { ev.preventDefault(); $('#e-save').click(); } });
@@ -1688,7 +1655,9 @@ function openForm(e, draft) {
   const sel = v ? v.method : ms[0];
   $('#f-methods').innerHTML = ms.map(m => `<label><input type="radio" name="method" value="${esc(m)}" ${m === sel ? 'checked' : ''}><span>${esc(mName(m))}</span></label>`).join('');
   $('#people-list').innerHTML = allNames().map(n => `<option value="${esc(n)}">`).join('');
-  $('#dtitle').textContent = t(e ? 'editEntry' : 'newEntry');
+  const g = !!(e && e.goods);   // goods on credit: no paid/received choice and no payment method
+  f.querySelector('.seg').style.display = g ? 'none' : ''; $('#f-methods').parentElement.style.display = g ? 'none' : '';
+  $('#dtitle').textContent = g ? kindL(e) : t(e ? 'editEntry' : 'newEntry');
   $('#del').hidden = !e; $('#wasend').hidden = !e;
   if (e) $('#wasend').textContent = t(acctOf(e.person) && acctOf(e.person).wa ? 'sendWa' : 'share');
   syncPersonLabel();
@@ -1719,6 +1688,7 @@ $('#form').addEventListener('submit', async ev => {
     method: f.method.value, note: $('#f-note').value.trim(),
     created: editing ? editing.created : Date.now()
   };
+  if (editing && editing.goods) { e.goods = true; e.type = editing.type; e.method = ''; }
   try { await run('entries', 'readwrite', s => s.put(e)); }
   catch (err) { toast(t('cantSave') + err); return; }
   entries = entries.filter(x => x.id !== e.id); entries.push(e); sortEntries();
@@ -1755,7 +1725,7 @@ function doCSV() {
   const q = v => { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };
   const lines = ['Date,Time,Type,Person,Amount,Currency,Method,Note'];
   for (const e of [...entries].reverse())
-    lines.push([e.date, e.time, e.type === 'in' ? 'Received' : 'Paid', q(e.person), (e.amount / 100).toFixed(2), curOf(e.person), q(e.method), q(e.note)].join(','));
+    lines.push([e.date, e.time, e.goods ? (e.type === 'in' ? 'Goods taken' : 'Goods given') : e.type === 'in' ? 'Received' : 'Paid', q(e.person), (e.amount / 100).toFixed(2), curOf(e.person), q(e.method), q(e.note)].join(','));
   giveFile(`rockybook-${ymd(new Date())}.csv`, '\ufeff' + lines.join('\r\n'), 'text/csv');
 }
 async function doImport(file) {
@@ -1766,7 +1736,7 @@ async function doImport(file) {
   const good = list.filter(e => e && e.id && (e.type === 'in' || e.type === 'out') && Number.isInteger(e.amount) && e.amount > 0 &&
     typeof e.person === 'string' && e.person && /^\d{4}-\d\d-\d\d$/.test(e.date) && /^\d\d:\d\d$/.test(e.time))
     .map(e => ({ id: String(e.id), type: e.type, amount: e.amount, person: e.person, date: e.date, time: e.time,
-      method: String(e.method || 'Other'), note: String(e.note || ''), created: Number(e.created) || Date.now() }));
+      method: e.goods ? '' : String(e.method || 'Other'), note: String(e.note || ''), created: Number(e.created) || Date.now(), ...(e.goods ? { goods: true } : {}) }));
   if (!good.length) { toast(t('noneInFile')); return; }
   const have = new Set(entries.map(e => e.id));
   const fresh = good.filter(e => !have.has(e.id)).length;
@@ -1833,10 +1803,9 @@ $('#main').addEventListener('click', async ev => {
   if (ca) return calcAdd(ca.dataset.cadd);
   if (el.closest('#bpaid')) return chatSend($('#askq').value, 'out');
   if (el.closest('#brecv')) return chatSend($('#askq').value, 'in');
+  if (el.closest('#bgin')) return chatSend($('#askq').value, 'in', true);
+  if (el.closest('#bgout')) return chatSend($('#askq').value, 'out', true);
   if (el.closest('#openb')) return openAcctSettings();
-  if (el.closest('#itemsb')) return openItems();
-  const ic = el.closest('[data-item]');
-  if (ic) { const b = $('#askq'); if (b) { b.value = (b.value.trimEnd() + ' ' + ic.dataset.item).trimStart() + ' '; b.focus(); } return; }
   if (el.id === 'newacct') return openNewAcct();
   const ac = el.closest('[data-acct]');
   if (ac) { chatAcct = ac.dataset.acct; cPeriod = 'all'; cAsk = false; sel.clear(); tab = 'ask'; return render(); }
@@ -1913,7 +1882,6 @@ $('#main').addEventListener('pointerdown', ev => {
 });
 ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => $('#main').addEventListener(n, lpStop));
 $('#main').addEventListener('pointermove', ev => { if (lpXY && Math.hypot(ev.clientX - lpXY[0], ev.clientY - lpXY[1]) > 10) lpStop(); });
-$('#main').addEventListener('mousedown', ev => { if (ev.target.closest('[data-item]')) ev.preventDefault(); });   // keep the keyboard open when an item button is tapped
 $('#main').addEventListener('contextmenu', ev => { if (ev.target.closest('.bub')) ev.preventDefault(); });
 $('#main').addEventListener('input', ev => {
   const m = { q: 'q', ft: 'type', fm: 'method', ff: 'from', fto: 'to' }[ev.target.id];
