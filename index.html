@@ -110,6 +110,10 @@ main.chat .addm{margin:8px 0 0}
 .dbtn .btn{margin:0;padding:11px 6px}
 .dstate{margin-top:10px;font-weight:650;color:var(--muted)}
 .dstate.in{color:var(--in)}
+.devcard{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.devcard small{color:var(--muted);font-size:12.5px}
+.devcard .btn{width:auto;margin:0;padding:10px 18px}
+.devid{font-size:24px;font-weight:700;letter-spacing:.06em;font-family:ui-monospace,monospace}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent);border-radius:20px;padding:6px;padding-inline-start:12px;font-size:14px;font-weight:600;margin-bottom:10px}
 .pill button{border:0;background:none;color:inherit;font-size:16px;width:26px;height:26px}
 .mrow{display:flex;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
@@ -190,6 +194,12 @@ const T = {
     notBackup: 'That is not a backup file', noneInFile: 'No entries found in that file',
     confirmRestore: (n, fresh, old) => `Restore ${n} entries from this file?\n${fresh} new, ${old} already on this phone (these will be overwritten by the file's version).`,
     restored: n => `Restored ${n} entries`, already: 'Already in the list', storageErr: 'Could not open storage on this phone.',
+    actTitle: 'Activation', activated: 'Activated ✓', activate: 'Activate', devNo: 'Device number', copy: 'Copy', copied: 'Copied',
+    trialLeft: n => n === 1 ? 'Free trial: 1 day left.' : `Free trial: ${n} days left.`,
+    trialEnded: 'The free trial has ended. Activate to add new entries.',
+    actHint: 'To activate, send this device number to the seller. Then enter the activation code you receive.',
+    codePh: 'Paste activation code', badCode: 'That code is not valid for this phone', actDone: 'Activated. Thank you!',
+    lockedMsg: 'Free trial ended. Activate to add or change entries.',
     chatPh: 'Type an entry or a question', send: 'Send', tryAsking: 'To ask a question', toAdd: 'To add an entry',
     chatHello: 'Type what happened and I will prepare the entry for you to confirm. You can also ask questions about your records.',
     entryExamples: p => [`Paid ${p} 500 cash for wiring`, 'Received 2000 from Khalid by cheque', 'Paid landlord 4000 cheque yesterday for rent'],
@@ -233,6 +243,12 @@ const T = {
     notBackup: 'یہ بیک اپ فائل نہیں ہے', noneInFile: 'اس فائل میں کوئی اندراج نہیں ملا',
     confirmRestore: (n, fresh, old) => `اس فائل سے ${n} اندراجات بحال کریں؟\n${fresh} نئے، ${old} پہلے سے اس فون میں موجود ہیں (ان کی جگہ فائل والے اندراجات آ جائیں گے)۔`,
     restored: n => `${n} اندراجات بحال ہو گئے`, already: 'یہ پہلے سے فہرست میں ہے', storageErr: 'اس فون پر اسٹوریج نہیں کھل سکی۔',
+    actTitle: 'ایکٹیویشن', activated: 'ایکٹیویٹ ہو چکا ✓', activate: 'ایکٹیویٹ کریں', devNo: 'ڈیوائس نمبر', copy: 'کاپی', copied: 'کاپی ہو گیا',
+    trialLeft: n => n === 1 ? 'مفت آزمائش: 1 دن باقی ہے۔' : `مفت آزمائش: ${n} دن باقی ہیں۔`,
+    trialEnded: 'مفت آزمائش ختم ہو گئی ہے۔ نئے اندراج کے لیے ایکٹیویٹ کریں۔',
+    actHint: 'ایکٹیویٹ کرنے کے لیے یہ ڈیوائس نمبر فروخت کنندہ کو بھیجیں۔ پھر جو ایکٹیویشن کوڈ ملے وہ یہاں درج کریں۔',
+    codePh: 'ایکٹیویشن کوڈ یہاں پیسٹ کریں', badCode: 'یہ کوڈ اس فون کے لیے درست نہیں', actDone: 'ایکٹیویٹ ہو گیا۔ شکریہ!',
+    lockedMsg: 'مفت آزمائش ختم ہو گئی۔ اندراج شامل یا تبدیل کرنے کے لیے ایکٹیویٹ کریں۔',
     chatPh: 'اندراج یا سوال لکھیں', send: 'بھیجیں', tryAsking: 'سوال پوچھنے کے لیے', toAdd: 'اندراج کرنے کے لیے',
     chatHello: 'جو لین دین ہوا وہ لکھیں، میں اندراج تیار کر دوں گا اور آپ تصدیق کر دیں۔ آپ اپنے ریکارڈ کے بارے میں سوال بھی پوچھ سکتے ہیں۔',
     entryExamples: p => [`${p} کو 500 نقد دیے`, 'خالد سے 2000 چیک ملے', 'کل مالک مکان کو 4000 چیک دیے کرایہ'],
@@ -296,6 +312,30 @@ function run(store, mode, fn) {
 }
 const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 
+// ---------- activation (codes are signed by the seller; only the public key is here) ----------
+const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
+const TRIAL_DAYS = 7;
+let deviceId = '', firstRun = 0, licensed = false;
+const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
+async function verifyCode(code) {
+  try {
+    const key = await crypto.subtle.importKey('raw', b64d(PUB), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, b64d(code.replace(/\s+/g, '')), new TextEncoder().encode('rockybook:' + deviceId));
+  } catch { return false; }
+}
+const trialLeft = () => Math.ceil((firstRun + TRIAL_DAYS * 864e5 - Date.now()) / 864e5);
+const locked = () => !licensed && trialLeft() <= 0;
+function canWrite() {
+  if (!locked()) return true;
+  if ($('#dlg').open) $('#dlg').close();
+  tab = 'more'; render(); $('#main').scrollTop = 0; toast(t('lockedMsg'));
+  return false;
+}
+function trialBanner() {
+  return licensed ? '' : `<div class="banner">${locked() ? t('trialEnded') : t('trialLeft', trialLeft())}<button data-go="more">${t('activate')}</button></div>`;
+}
+
 // ---------- state ----------
 let entries = [];
 let methods = DEFAULT_METHODS.slice();
@@ -357,6 +397,7 @@ function renderHome() {
   const stale = entries.length && Date.now() - lastBackup > 14 * 864e5;
   const rtl = lang === 'ur';
   $('#main').innerHTML = `
+    ${trialBanner()}
     ${stale ? `<div class="banner">${lastBackup ? t('oldBackup') : t('noBackup')}<button data-go="more">${t('backUp')}</button></div>` : ''}
     <div class="month"><button data-month="-1" aria-label="Previous month">${rtl ? '›' : '‹'}</button><b>${fmtMonth(month)}</b><button data-month="1" aria-label="Next month">${rtl ? '‹' : '›'}</button></div>
     <div class="stats">
@@ -428,7 +469,12 @@ function renderPeople() {
 }
 
 function renderMore() {
+  const act = licensed ? `<h2>${t('actTitle')}</h2><p class="hint">${t('activated')} · ${t('devNo')}: <bdi dir="ltr">${devFmt()}</bdi></p>`
+    : `<h2>${t('actTitle')}</h2>${trialBanner().replace(/<button.*<\/button>/, '')}<p class="hint">${t('actHint')}</p>
+    <div class="card devcard"><div><small>${t('devNo')}</small><div class="devid" dir="ltr">${devFmt()}</div></div><button class="btn" id="cpdev">${t('copy')}</button></div>
+    <div class="addm"><input id="lic" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr" placeholder="${t('codePh')}"><button class="btn pri" id="act">${t('activate')}</button></div>`;
   $('#main').innerHTML = `
+    ${licensed ? '' : act}
     <h2>${t('backup')}</h2>
     <p class="hint">${t('backupHint')}
     ${lastBackup ? `<br>${t('lastBackup', new Date(lastBackup).toLocaleString(loc(), { dateStyle: 'medium', timeStyle: 'short' }))}` : ''}</p>
@@ -439,7 +485,8 @@ function renderMore() {
     <h2>${t('methodsTitle')}</h2>
     <div class="list">${methods.map((m, i) => `<div class="mrow"><span>${esc(mName(m))}</span>${methods.length > 1 ? `<button data-rm="${i}">${t('remove')}</button>` : ''}</div>`).join('')}</div>
     <div class="addm"><input id="newm" type="text" placeholder="${t('addMethodPh')}" maxlength="30"><button class="btn pri" id="addm">${t('add')}</button></div>
-    <p class="hint">${t('stored', t('nEntries', entries.length))}</p>`;
+    <p class="hint">${t('stored', t('nEntries', entries.length))}</p>
+    ${licensed ? act : ''}`;
 }
 
 // ---------- ask (understands plain questions in English and Urdu, works offline) ----------
@@ -683,6 +730,7 @@ function chatSend(text) {
   renderLog();
 }
 async function saveDraft(i) {
+  if (!canWrite()) return;
   const d = drafts[i];
   const e = { id: crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2),
     type: d.type, amount: d.amount, person: d.person, date: d.date, time: d.time, method: d.method, note: d.note, created: Date.now() };
@@ -736,6 +784,7 @@ function answerHTML(q) {
 
 // ---------- entry form ----------
 function openForm(e, draft) {
+  if (!canWrite()) return;
   editing = e || null;
   draftIdx = draft == null ? null : draft;
   const v = e || (draft != null ? drafts[draft] : null);
@@ -763,6 +812,7 @@ $('#form').addEventListener('change', syncPersonLabel);
 $('#close').onclick = () => $('#dlg').close();
 $('#form').addEventListener('submit', async ev => {
   ev.preventDefault();
+  if (!canWrite()) return;
   const f = $('#form');
   const raw = plain($('#f-amount').value).replace(/,/g, '').trim();
   const amount = Math.round(parseFloat(raw) * 100);
@@ -807,7 +857,7 @@ async function giveFile(name, text, mime) {
 }
 async function doBackup() {
   const ok = await giveFile(`rockybook-backup-${ymd(new Date())}.json`,
-    JSON.stringify({ app: 'cashbook', version: 1, exported: new Date().toISOString(), methods, entries }, null, 1), 'application/json');
+    JSON.stringify({ app: 'cashbook', version: 1, exported: new Date().toISOString(), trialStart: firstRun, methods, entries }, null, 1), 'application/json');
   if (ok) { lastBackup = Date.now(); await saveSetting('lastBackup', lastBackup); render(); toast(t('backupDone')); }
 }
 function doCSV() {
@@ -831,6 +881,7 @@ async function doImport(file) {
   const fresh = good.filter(e => !have.has(e.id)).length;
   if (!confirm(t('confirmRestore', good.length, fresh, good.length - fresh))) return;
   await run('entries', 'readwrite', s => { good.forEach(e => s.put(e)); });
+  if (Number(data.trialStart) > 0 && data.trialStart < firstRun) { firstRun = Number(data.trialStart); await saveSetting('firstRun', firstRun); }
   if (data.methods && Array.isArray(data.methods)) {
     methods = [...new Set([...methods, ...data.methods.map(String)])];
     await saveSetting('methods', methods);
@@ -860,6 +911,13 @@ $('#main').addEventListener('click', async ev => {
   if (el.dataset.dcancel) { drafts[+el.dataset.dcancel].state = 'cancelled'; return renderLog(); }
   if (el.closest('[data-go]')) { tab = 'more'; return render(); }
   if (el.closest('[data-clear-person]')) { filter.person = ''; return render(); }
+  if (el.id === 'cpdev') { try { await navigator.clipboard.writeText(devFmt()); toast(t('copied')); } catch { toast(devFmt()); } return; }
+  if (el.id === 'act') {
+    const code = $('#lic').value.trim();
+    if (!code) return;
+    if (!(await verifyCode(code))) return toast(t('badCode'));
+    licensed = true; await saveSetting('license', code); render(); return toast(t('actDone'));
+  }
   if (el.id === 'bk') return doBackup();
   if (el.id === 'csv') return entries.length ? doCSV() : toast(t('nothingExport'));
   if (el.id === 'imp') return $('#file').click();
@@ -891,6 +949,16 @@ applyLang();
     entries = await run('entries', 'readonly', s => s.getAll());
     methods = (await run('settings', 'readonly', s => s.get('methods'))) || methods;
     lastBackup = (await run('settings', 'readonly', s => s.get('lastBackup'))) || 0;
+    deviceId = await run('settings', 'readonly', s => s.get('deviceId'));
+    if (!deviceId) {
+      const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      deviceId = [...crypto.getRandomValues(new Uint8Array(8))].map(x => A[x % 32]).join('');
+      await saveSetting('deviceId', deviceId);
+    }
+    firstRun = await run('settings', 'readonly', s => s.get('firstRun'));
+    if (!firstRun) { firstRun = Date.now(); await saveSetting('firstRun', firstRun); }
+    const lic = await run('settings', 'readonly', s => s.get('license'));
+    licensed = !!lic && await verifyCode(lic);
     sortEntries();
   } catch (err) {
     $('#main').innerHTML = `<div class="empty">${t('storageErr')}<br>${esc(err)}</div>`;

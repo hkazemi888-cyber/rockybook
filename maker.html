@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rocky Book code maker</title>
+<style>
+body{margin:0;background:#f4f6f5;color:#16201d;font:16px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:20px;margin:6px 0 4px}
+p{color:#64716d;font-size:14px;margin:0 0 16px}
+label{display:block;font-size:13px;color:#64716d;font-weight:600;margin:14px 0 5px}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #d5dcd9;border-radius:10px;background:#fff}
+textarea{height:120px;font-family:ui-monospace,monospace;font-size:14px;word-break:break-all}
+button{width:100%;font:inherit;font-weight:650;padding:13px;border-radius:12px;border:0;background:#0f766e;color:#fff;margin-top:14px}
+button.sec{background:#fff;color:#16201d;border:1px solid #d5dcd9}
+#msg{min-height:22px;margin-top:12px;font-weight:600}
+.bad{color:#b91c1c}.ok{color:#15803d}
+</style>
+</head>
+<body>
+<main>
+<h1>Rocky Book code maker</h1>
+<p>For the seller only. Type your maker password and the customer's device number, then send them the activation code.</p>
+<label for="pw">Maker password</label>
+<input id="pw" type="password" autocomplete="current-password">
+<label for="dev">Customer's device number</label>
+<input id="dev" type="text" placeholder="ABCD-EFGH" autocapitalize="characters" autocomplete="off">
+<button id="go">Make activation code</button>
+<div id="msg"></div>
+<label for="out">Activation code</label>
+<textarea id="out" readonly></textarea>
+<button id="copy" class="sec">Copy code</button>
+</main>
+<script>
+'use strict';
+const KEY = { salt: 'gUTQ86K1f-H10p4wNTIUiQ', iv: 'AX6Q0VkZ1L3Gye3E', ct: 'A5QxUIGexuzaPsNmJnHsiTbtwH1mKDcbnKKM3yljvSB_2ldEM9HbXgcOa3v-UiHQh_qoS_2bsTNvu7N2g76U9OfbN14hK-rOjUNgQF5ZeZRgCl9EltdHYxfSIAcZn23mftroB6kUccOttDM1_cyC4JRUtsIECiuLZIDKHEyZbRrOkJE1YDCFTlU18dkWlouOJ6gZTHRucXexhg' };
+const $ = id => document.getElementById(id);
+const d64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const e64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const say = (t, c) => { $('msg').textContent = t; $('msg').className = c || ''; };
+$('go').onclick = async () => {
+  $('out').value = '';
+  const dev = $('dev').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!/^[A-HJ-NP-Z2-9]{8}$/.test(dev)) return say('The device number should be 8 letters and digits, like ABCD-EFGH.', 'bad');
+  if (!crypto.subtle) return say('This page must be opened over https.', 'bad');
+  say('Working…');
+  try {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode($('pw').value.trim().toUpperCase()), 'PBKDF2', false, ['deriveKey']);
+    const aes = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: d64(KEY.salt), iterations: 600000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    let pk;
+    try { pk = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d64(KEY.iv) }, aes, d64(KEY.ct)); }
+    catch { return say('Wrong maker password.', 'bad'); }
+    const key = await crypto.subtle.importKey('pkcs8', pk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+    const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode('rockybook:' + dev));
+    $('out').value = e64(sig);
+    say('Code ready for ' + dev.slice(0, 4) + '-' + dev.slice(4) + '. It works only on that phone.', 'ok');
+  } catch (err) { say('Something went wrong: ' + err, 'bad'); }
+};
+$('copy').onclick = async () => {
+  if (!$('out').value) return;
+  try { await navigator.clipboard.writeText($('out').value); say('Copied.', 'ok'); } catch { $('out').select(); say('Select the code and copy it.', ''); }
+};
+</script>
+</body>
+</html>
