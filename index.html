@@ -127,6 +127,8 @@ details.msum summary{font-size:13px;text-transform:uppercase;letter-spacing:.05e
 .hans .linkbtn{display:block;margin-inline-start:auto;padding:6px}
 #fab.txt{font-size:15px;font-weight:700;line-height:1.1}
 .chead .btn{padding:9px 11px;font-size:14.5px}
+#hscroll{flex:1;overflow-y:auto;min-height:0}
+#hconv .linkbtn{display:block;margin:0 auto}
 #cbar{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 #cbar .seg span{padding:9px 10px}
 .cbal{position:sticky;top:0;z-index:1;background:var(--bg);padding:6px 2px 8px;font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
@@ -263,6 +265,7 @@ const T = {
     searchAcct: 'Search name', monthSum: 'Monthly summary', homeEmpty: 'No accounts yet. Tap + to add one.',
     askAll: 'Ask about all accounts', askAbout: n => `Ask about ${n}`, askPh2: 'Type your question',
     examplesAcct: ['How much did I pay this month?', 'How much did I receive last month?', 'Biggest payment', 'What is the balance this month?', 'Total paid by cash'],
+    byAccount: 'By account', bigPaid: 'Biggest payment', bigRecv: 'Biggest receipt', clearAns: 'Clear answers', backEntries: 'Back to entries',
     pToday: 'Today', pYesterday: 'Yesterday', pD7: '7 days', pThisMonth: 'This month', pLastMonth: 'Last month', pAll: 'All',
     askPh: 'Ask, e.g. who did I pay the most?', askBtn: 'Ask', allNames: 'All names', moreFilters: 'More filters', closeAns: 'Close',
     noEntriesYet: 'No entries yet', nonePeriod: 'No entries in this period.',
@@ -336,6 +339,7 @@ const T = {
     searchAcct: 'نام تلاش کریں', monthSum: 'ماہانہ خلاصہ', homeEmpty: 'ابھی کوئی کھاتہ نہیں۔ نیا کھاتہ بنانے کے لیے + دبائیں۔',
     askAll: 'تمام کھاتوں کے بارے میں پوچھیں', askAbout: n => `${n} کے بارے میں پوچھیں`, askPh2: 'اپنا سوال لکھیں',
     examplesAcct: ['اس مہینے کتنے ادا کیے؟', 'پچھلے مہینے کتنے وصول ہوئے؟', 'سب سے بڑی ادائیگی', 'اس مہینے کا بیلنس کیا ہے؟', 'نقد کتنا ادا کیا؟'],
+    byAccount: 'کھاتے کے لحاظ سے', bigPaid: 'سب سے بڑی ادائیگی', bigRecv: 'سب سے بڑی وصولی', clearAns: 'جوابات صاف کریں', backEntries: 'اندراجات پر واپس',
     pToday: 'آج', pYesterday: 'کل', pD7: '7 دن', pThisMonth: 'اس مہینے', pLastMonth: 'پچھلے مہینے', pAll: 'سب',
     askPh: 'سوال پوچھیں، مثلاً سب سے زیادہ کس کو ادا کیے؟', askBtn: 'پوچھیں', allNames: 'تمام نام', moreFilters: 'مزید فلٹر', closeAns: 'بند کریں',
     noEntriesYet: 'ابھی کوئی اندراج نہیں', nonePeriod: 'اس مدت میں کوئی اندراج نہیں۔',
@@ -410,6 +414,7 @@ const T = {
     searchAcct: 'جستجوی نام', monthSum: 'خلاصه ماهانه', homeEmpty: 'هنوز حسابی نیست. برای افزودن، + را بزنید.',
     askAll: 'پرسش درباره همه حساب‌ها', askAbout: n => `پرسش درباره ${n}`, askPh2: 'سؤال خود را بنویسید',
     examplesAcct: ['این ماه چقدر پرداخت کردم؟', 'ماه گذشته چقدر دریافت کردم؟', 'بزرگترین پرداخت', 'موجودی این ماه چقدر است؟', 'نقدی چقدر پرداخت کردم؟'],
+    byAccount: 'بر اساس حساب', bigPaid: 'بزرگترین پرداخت', bigRecv: 'بزرگترین دریافت', clearAns: 'پاک کردن پاسخ‌ها', backEntries: 'بازگشت به ثبت‌ها',
     pToday: 'امروز', pYesterday: 'دیروز', pD7: '7 روز', pThisMonth: 'این ماه', pLastMonth: 'ماه گذشته', pAll: 'همه',
     askPh: 'بپرسید، مثلاً به چه کسی بیشترین پرداخت را داشتم؟', askBtn: 'بپرس', allNames: 'همه نام‌ها', moreFilters: 'فیلترهای بیشتر', closeAns: 'بستن',
     noEntriesYet: 'هنوز ثبتی نیست', nonePeriod: 'در این بازه ثبتی نیست.',
@@ -485,7 +490,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '16';
+const VERSION = '17';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -647,21 +652,6 @@ function sheet(title, html) {
   $('#adlg').innerHTML = `<div class="dh"><button type="button" data-aclose aria-label="Close">✕</button><span>${title}</span></div><div class="db">${html}</div>`;
   if (!$('#adlg').open) $('#adlg').showModal();
 }
-let askScope = '';
-function openAsk(scope) {
-  askScope = scope || '';
-  const anyone = (entries.find(e => e.type === 'out') || entries[0] || { person: lang === 'en' ? 'Ahmed' : 'احمد' }).person;
-  const ex = (askScope ? t('examplesAcct') : t('examples', anyone)).map(x => `<button class="ex" data-aex>${esc(x)}</button>`).join('');
-  sheet(askScope ? esc(t('askAbout', askScope)) : t('askAll'), `<form id="aqf" class="addm"><input id="aq" type="text" enterkeyhint="search" autocomplete="off" placeholder="${t('askPh2')}"><button class="btn pri">${t('askBtn')}</button></form>
-    <div id="aans"><h2>${t('tryAsking')}</h2>${ex}<p class="hint">${t('askHint')}</p></div>`);
-  $('#aq').focus();
-}
-function runAsk(q) {
-  q = q.trim(); if (!q) return;
-  $('#aq').value = ''; $('#aq').blur();
-  $('#aans').innerHTML = `<div class="me">${esc(q)}</div>` + answerHTML(q, askScope);
-}
-$('#adlg').addEventListener('submit', ev => { if (ev.target.id === 'aqf') { ev.preventDefault(); runAsk($('#aq').value); } });
 function openNewAcct() {
   if (!canWrite()) return;
   sheet(t('newAcct'), `<div class="field"><label for="an-name">${t('acctName')}</label><input id="an-name" type="text" maxlength="80" autocomplete="off"></div>
@@ -684,11 +674,6 @@ function openDelAcct() {
 $('#adlg').addEventListener('click', async ev => {
   const el = ev.target;
   if (el.closest('[data-aclose]')) return $('#adlg').close();
-  if (el.closest('[data-aex]')) return runAsk(el.closest('[data-aex]').textContent);
-  const arow = el.closest('#aans [data-id]');
-  if (arow) { $('#adlg').close(); return openForm(entries.find(e => e.id === arow.dataset.id)); }
-  const aper = el.closest('#aans [data-person]');
-  if (aper) { $('#adlg').close(); chatAcct = aper.dataset.person; cPeriod = 'all'; sel.clear(); tab = 'ask'; return render(); }
   if (el.id === 'an-add') {
     const name = $('#an-name').value.trim().replace(/\s+/g, ' '), wa = normWa($('#an-wa').value);
     if (!name) { toast(t('needName')); return $('#an-name').focus(); }
@@ -719,9 +704,8 @@ $('#adlg').addEventListener('click', async ev => {
 // ---------- views ----------
 function render() {
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === (tab === 'ask' ? 'home' : tab)));
-  const fab = $('#fab'); fab.hidden = tab !== 'home' && tab !== 'history';
-  fab.textContent = tab === 'history' ? t('askBtn') : '+'; fab.classList.toggle('txt', tab === 'history');
-  $('#main').classList.toggle('chat', tab === 'ask');
+  $('#fab').hidden = tab !== 'home';
+  $('#main').classList.toggle('chat', tab === 'ask' || tab === 'history');
   ({ home: renderHome, history: renderHistory, people: renderPeople, ask: renderAsk, more: renderMore })[tab]();
 }
 
@@ -771,10 +755,12 @@ function filtered() {
     (!q || (e.person + ' ' + e.note + ' ' + e.method + ' ' + mName(e.method)).toLowerCase().includes(q)));
 }
 
-let hPeriod = 'today', hAns = '', hMore = false;
+let hPeriod = 'today', hAns = '', hMore = false, hLog = [];
+const qaHTML = (q, scope) => `<div class="me">${esc(q)}</div><div class="bot">${answerHTML(q, scope)}</div>`;
+const toLastQ = box => { const m = [...box.querySelectorAll('.me')].pop(); if (m) box.scrollTop = m.offsetTop - box.offsetTop - 6; };
 function renderHistory() {
   const allMethods = [...new Set([...methods, ...entries.map(e => e.method)])];
-  $('#main').innerHTML = `
+  $('#main').innerHTML = `<div id="hscroll">
     ${chipsHTML(hPeriod, 'period')}
     <div class="field"><select id="fp" aria-label="${t('allNames')}"><option value="">${t('allNames')}</option>${allNames().map(n => `<option value="${esc(n)}"${n.toLowerCase() === filter.person.toLowerCase() ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
     ${filter.person ? `<div class="dbtn sharebar"><button class="btn pri" id="shareP">${t('share')}</button><button class="btn" id="copyP">${t('copyStmt')}</button></div>` : ''}
@@ -788,7 +774,9 @@ function renderHistory() {
       <div><label for="ff">${t('from')}</label><input id="ff" type="date" value="${filter.from}"></div>
       <div><label for="fto">${t('to')}</label><input id="fto" type="date" value="${filter.to}"></div>
     </div></details>
-    <div id="results"></div>`;
+    <div id="results"></div>
+    <div id="hconv">${hLog.join('')}${hLog.length ? `<button class="linkbtn" id="hclr">${t('clearAns')}</button>` : ''}</div></div>
+    <form id="haskf" class="addm"><input id="hask" type="text" enterkeyhint="send" autocomplete="off" placeholder="${t('askPh')}"><button class="btn pri">${t('askBtn')}</button></form>`;
   $('#ft').value = filter.type; $('#fm').value = filter.method;
   $('#hmore').ontoggle = ev => { hMore = ev.target.open; };
   renderResults();
@@ -821,14 +809,33 @@ async function shareStatement(copyOnly) {
   await copyText(text); toast(t('stmtCopied'));
 }
 
+let hEntOpen = localStorage['rb-hent'] === '1';
 function renderResults() {
   const list = filtered();
   const s = sums(list);
   let html = `<div class="stats">
     <div class="stat"><small>${t('paid')}</small>${aed(s.out, 'out')}</div>
     <div class="stat"><small>${t('received')}</small>${aed(s.in, 'in')}</div>
-    <div class="stat wide"><small>${t('balance')}</small>${aedBal(s.net)}</div></div>`;
-  if (!list.length) html += `<div class="empty">${entries.length ? t('noMatch') : t('noEntries')}</div>`;
+    <div class="stat wide"><small>${t('balance')} · ${t('nEntries', list.length)}</small>${aedBal(s.net)}</div></div>`;
+  if (!list.length) { $('#results').innerHTML = html + `<div class="empty">${entries.length ? t('noMatch') : t('noEntries')}</div>`; return; }
+  // by account, busiest first
+  const by = new Map(), bm = {};
+  for (const e of list) {
+    const k = e.person.toLowerCase(); let a = by.get(k); if (!a) by.set(k, a = { name: e.person, in: 0, out: 0 }); a[e.type] += e.amount;
+    (bm[e.method] ||= { in: 0, out: 0 })[e.type] += e.amount;
+  }
+  const sub = v => [v.out ? `<span class="out">− ${money(v.out)}</span>` : '', v.in ? `<span class="in">+ ${money(v.in)}</span>` : ''].filter(Boolean).join(' &nbsp; ');
+  if (by.size > 1) html += `<h2>${t('byAccount')}</h2><div class="list">${[...by.values()].sort((a, b) => (b.in + b.out) - (a.in + a.out)).map(a =>
+    `<button class="row" data-acct="${esc(a.name)}"><div class="ri"><div class="rp">${esc(a.name)}</div><div class="rm" dir="ltr">${sub(a)}</div></div><div class="ra ${a.in - a.out < 0 ? 'out' : 'in'}" dir="ltr">${signed(a.in - a.out)}</div></button>`).join('')}</div>`;
+  html += `<h2>${t('byMethod')}</h2><div class="list">${Object.entries(bm).sort((a, b) => (b[1].in + b[1].out) - (a[1].in + a[1].out)).map(([m, v]) =>
+    `<div class="row"><div class="ri"><div class="rp">${esc(mName(m))}</div></div>${splitHTML(v)}</div>`).join('')}</div>`;
+  const top = k => list.filter(e => e.type === k).sort((a, b) => b.amount - a.amount)[0];
+  const tp = top('out'), tr = top('in');
+  if (list.length > 2) {
+    if (tp) html += `<h2>${t('bigPaid')}</h2><div class="list">${rowHTML(tp, true)}</div>`;
+    if (tr) html += `<h2>${t('bigRecv')}</h2><div class="list">${rowHTML(tr, true)}</div>`;
+  }
+  html += `<details class="msum" id="hent"${hEntOpen ? ' open' : ''}><summary>${t('entriesN', list.length)}</summary><div id="hentries">`;
   let day = '', open = false;
   for (const e of list) {
     if (e.date !== day) {
@@ -839,7 +846,8 @@ function renderResults() {
     html += rowHTML(e, false);
   }
   if (open) html += '</div>';
-  $('#results').innerHTML = html;
+  $('#results').innerHTML = html + '</div></details>';
+  $('#hent').ontoggle = ev => { hEntOpen = ev.target.open; localStorage['rb-hent'] = hEntOpen ? '1' : '0'; };
 }
 
 function renderPeople() {
@@ -1132,8 +1140,21 @@ function chatShown() {
   const r = periodRange(cPeriod);
   return acctEntries(chatAcct).filter(e => (!r.from || e.date >= r.from) && (!r.to || e.date <= r.to)).reverse();
 }
+let cAsk = false;
+const cLog = {};
+function chatAsk(q) {
+  q = q.trim(); if (!q) return;
+  (cLog[chatAcct] ||= []).push(qaHTML(q, chatAcct)); renderAsk();
+}
 function renderAsk() {
-  if (!chatAcct || !allNames().some(n => n === chatAcct)) { chatAcct = ''; tab = 'home'; return render(); }
+  if (!chatAcct || !allNames().some(n => n === chatAcct)) { chatAcct = ''; cAsk = false; tab = 'home'; return render(); }
+  if (cAsk) {
+    const log = cLog[chatAcct] || [];
+    $('#main').innerHTML = `<div class="chead"><button class="ibtn" id="caskx" aria-label="${t('backEntries')}">‹</button><b>${esc(t('askAbout', chatAcct))}</b></div>
+      <div id="chatlog">${log.length ? log.join('') : `<h2>${t('tryAsking')}</h2>${t('examplesAcct').map(x => `<button class="ex" data-cex>${esc(x)}</button>`).join('')}<p class="hint">${t('askHint')}</p>`}</div>
+      <form id="caskf" class="addm"><input id="caq" type="text" enterkeyhint="send" autocomplete="off" placeholder="${t('askPh2')}"><button class="btn pri">${t('askBtn')}</button></form>`;
+    return toLastQ($('#chatlog'));
+  }
   const a = acctOf(chatAcct);
   $('#main').innerHTML = `<div class="chead"><button class="ibtn" id="cback" aria-label="Back">‹</button><b>${esc(chatAcct)}</b>
     <button class="btn" id="cask">${t('askBtn')}</button><button class="btn pri" id="cwa">${t(a && a.wa ? 'whatsapp' : 'share')}</button><button class="ibtn" id="cmore" aria-label="${t('acctSettings')}">⋯</button></div>
@@ -1387,8 +1408,8 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) hiddenAt = Date.now();
   else if (pin && unlocked && hiddenAt && Date.now() - hiddenAt > 60000) showLock(false);
 });
-$('#nav').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; tab = b.dataset.tab; sel.clear(); if (tab === 'history') { hPeriod = 'today'; hAns = ''; filter = { q: '', type: '', method: '', person: '', ...periodRange('today') }; } else filter.person = ''; render(); $('#main').scrollTop = 0; };
-$('#fab').onclick = () => tab === 'history' ? openAsk(filter.person) : openNewAcct();
+$('#nav').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; tab = b.dataset.tab; sel.clear(); cAsk = false; if (tab === 'history') { hPeriod = 'today'; hAns = ''; filter = { q: '', type: '', method: '', person: '', ...periodRange('today') }; } else filter.person = ''; render(); $('#main').scrollTop = 0; };
+$('#fab').onclick = () => openNewAcct();
 $('#main').addEventListener('click', async ev => {
   const el = ev.target;
   const row = el.closest('[data-id]');
@@ -1398,19 +1419,21 @@ $('#main').addEventListener('click', async ev => {
   }
   if (el.id === 'newacct') return openNewAcct();
   const ac = el.closest('[data-acct]');
-  if (ac) { chatAcct = ac.dataset.acct; cPeriod = 'all'; sel.clear(); tab = 'ask'; return render(); }
+  if (ac) { chatAcct = ac.dataset.acct; cPeriod = 'all'; cAsk = false; sel.clear(); tab = 'ask'; return render(); }
   const pb = el.closest('[data-period]');
   if (pb) { hPeriod = pb.dataset.period; Object.assign(filter, periodRange(hPeriod)); return render(); }
   const cb = el.closest('[data-cperiod]');
   if (cb) { cPeriod = cb.dataset.cperiod; sel.clear(); return renderAsk(); }
-  if (el.id === 'cback') { sel.clear(); tab = 'home'; return render(); }
+  if (el.id === 'cback') { sel.clear(); cAsk = false; tab = 'home'; return render(); }
   if (el.id === 'cwa' || el.id === 'selwa') return chatWa();
   if (el.id === 'cmore') return openAcctSettings();
-  if (el.id === 'cask') return openAsk(chatAcct);
+  if (el.id === 'cask') { cAsk = true; sel.clear(); renderAsk(); return $('#caq').focus(); }
   if (el.id === 'selx') { sel.clear(); return renderAsk(); }
-  if (el.id === 'hansx') { hAns = ''; return render(); }
+  if (el.id === 'hclr') { hLog = []; return render(); }
+  if (el.id === 'caskx') { cAsk = false; return renderAsk(); }
+  if (el.closest('[data-cex]')) return chatAsk(el.closest('[data-cex]').textContent);
   const pr = el.closest('[data-person]');
-  if (pr) { filter = { q: '', type: '', method: '', from: '', to: '', person: pr.dataset.person }; hPeriod = 'all'; hAns = ''; tab = 'history'; render(); $('#main').scrollTop = 0; return; }
+  if (pr) { chatAcct = pr.dataset.person; cPeriod = 'all'; cAsk = false; sel.clear(); tab = 'ask'; return render(); }
   if (el.closest('[data-month]')) { const d = new Date(month + '-01T00:00'); d.setMonth(d.getMonth() + +el.closest('[data-month]').dataset.month); month = ymd(d).slice(0, 7); return render(); }
   if (el.closest('[data-ex]')) return chatSend(el.closest('[data-ex]').textContent);
   if (el.dataset.dsave) return saveDraft(+el.dataset.dsave);
@@ -1468,7 +1491,8 @@ $('#main').addEventListener('input', ev => {
   if (ev.target.id === 'hq') { const q = ev.target.value.trim().toLowerCase(); document.querySelectorAll('#accts .row').forEach(r => { r.hidden = !!q && !r.dataset.acct.toLowerCase().includes(q); }); }
 });
 $('#main').addEventListener('submit', ev => {
-  if (ev.target.id === 'haskf') { ev.preventDefault(); const q = $('#hask').value.trim(); if (!q) return; hAns = `<div class="me">${esc(q)}</div>` + answerHTML(q); return render(); }
+  if (ev.target.id === 'haskf') { ev.preventDefault(); const q = $('#hask').value.trim(); if (!q) return; hLog.push(qaHTML(q, filter.person)); render(); return toLastQ($('#hscroll')); }
+  if (ev.target.id === 'caskf') { ev.preventDefault(); return chatAsk($('#caq').value); }
   if (ev.target.id !== 'askf') return;
   ev.preventDefault(); chatSend($('#askq').value);
 });
