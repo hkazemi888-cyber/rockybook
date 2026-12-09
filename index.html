@@ -601,7 +601,8 @@ function renderResults() {
   const s = sums(list);
   let html = `<div class="stats">
     <div class="stat"><small>${t('paid')}</small>${aed(s.out, 'out')}</div>
-    <div class="stat"><small>${t('received')}</small>${aed(s.in, 'in')}</div></div>`;
+    <div class="stat"><small>${t('received')}</small>${aed(s.in, 'in')}</div>
+    <div class="stat wide"><small>${t('balance')}</small>${aed(s.net, s.net < 0 ? 'out' : 'in')}</div></div>`;
   if (!list.length) html += `<div class="empty">${entries.length ? t('noMatch') : t('noEntries')}</div>`;
   let day = '', open = false;
   for (const e of list) {
