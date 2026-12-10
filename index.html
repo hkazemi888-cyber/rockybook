@@ -156,7 +156,8 @@ details.msum summary{font-size:13px;text-transform:uppercase;letter-spacing:.05e
 #hscroll{flex:1;overflow-y:auto;min-height:0}
 #hconv .linkbtn{display:block;margin:0 auto}
 #askf{margin-top:8px}#askf input{width:100%}
-#cbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+#cbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}#cbar.one{grid-template-columns:1fr}
+.pinrow{background:var(--accent-soft)}
 .sideb{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;color:#fff;font-size:17px;padding:14px 8px}
 .sideb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .sideb.in{background:#15803d;border-color:#15803d}.sideb.out{background:#b91c1c;border-color:#b91c1c}
@@ -314,6 +315,7 @@ const T = {
     acctNone: 'No account (type a full sentence)', acctNew: '+ New account', acctNamePh: 'New account name', chatPhAcct: 'Amount, method, note',
     needAmount: 'Type the amount, for example: 200 cash', bal: 'Balance',
     acctHint: 'Choose I paid or I received, then type the amount, for example "200 cash cable". It is saved straight away. Tap a saved entry to change or delete it.',
+    expName: 'Personal expenses', spent: 'Spent', expPh: 'Amount and what for, e.g. 45 grocery', totalSpent: 'Total spent',
     searchAcct: 'Search name', monthSum: 'Monthly summary', homeEmpty: 'No accounts yet. Tap + to add one.',
     askAll: 'Ask about all accounts', askAbout: n => `Ask about ${n}`, askPh2: 'Type your question',
     examplesAcct: ['How much did I pay this month?', 'How much did I receive last month?', 'Biggest payment', 'What is the balance this month?', 'Total paid by cash'],
@@ -388,6 +390,7 @@ const T = {
     acctNone: 'کوئی کھاتہ نہیں (پورا جملہ لکھیں)', acctNew: '+ نیا کھاتہ', acctNamePh: 'نئے کھاتے کا نام', chatPhAcct: 'رقم، طریقہ، نوٹ',
     needAmount: 'رقم لکھیں، مثلاً: 200 نقد', bal: 'بیلنس',
     acctHint: '"میں نے ادا کیے" یا "مجھے وصول ہوئے" چنیں، پھر رقم لکھیں، مثلاً "200 نقد کیبل"۔ اندراج فوراً محفوظ ہو جاتا ہے۔ بدلنے یا حذف کرنے کے لیے اندراج پر ٹیپ کریں۔',
+    expName: 'ذاتی اخراجات', spent: 'خرچ', expPh: 'رقم اور کس لیے، مثلاً 45 راشن', totalSpent: 'کل خرچ',
     searchAcct: 'نام تلاش کریں', monthSum: 'ماہانہ خلاصہ', homeEmpty: 'ابھی کوئی کھاتہ نہیں۔ نیا کھاتہ بنانے کے لیے + دبائیں۔',
     askAll: 'تمام کھاتوں کے بارے میں پوچھیں', askAbout: n => `${n} کے بارے میں پوچھیں`, askPh2: 'اپنا سوال لکھیں',
     examplesAcct: ['اس مہینے کتنے ادا کیے؟', 'پچھلے مہینے کتنے وصول ہوئے؟', 'سب سے بڑی ادائیگی', 'اس مہینے کا بیلنس کیا ہے؟', 'نقد کتنا ادا کیا؟'],
@@ -463,6 +466,7 @@ const T = {
     acctNone: 'بدون حساب (جمله کامل بنویسید)', acctNew: '+ حساب جدید', acctNamePh: 'نام حساب جدید', chatPhAcct: 'مبلغ، روش، یادداشت',
     needAmount: 'مبلغ را بنویسید، مثلاً: 200 نقد', bal: 'تراز',
     acctHint: '«پرداخت کردم» یا «دریافت کردم» را انتخاب کنید، سپس مبلغ را بنویسید، مثلاً «200 نقد کابل». بلافاصله ذخیره می‌شود. برای تغییر یا حذف، روی ثبت بزنید.',
+    expName: 'هزینه‌های شخصی', spent: 'خرج', expPh: 'مبلغ و بابت چه، مثلاً 45 خواربار', totalSpent: 'جمع خرج',
     searchAcct: 'جستجوی نام', monthSum: 'خلاصه ماهانه', homeEmpty: 'هنوز حسابی نیست. برای افزودن، + را بزنید.',
     askAll: 'پرسش درباره همه حساب‌ها', askAbout: n => `پرسش درباره ${n}`, askPh2: 'سؤال خود را بنویسید',
     examplesAcct: ['این ماه چقدر پرداخت کردم؟', 'ماه گذشته چقدر دریافت کردم؟', 'بزرگترین پرداخت', 'موجودی این ماه چقدر است؟', 'نقدی چقدر پرداخت کردم؟'],
@@ -538,6 +542,7 @@ const T = {
     acctNone: 'Бе ҳисоб (ҷумлаи пурра нависед)', acctNew: '+ Ҳисоби нав', acctNamePh: 'Номи ҳисоби нав', chatPhAcct: 'Маблағ, усул, қайд',
     needAmount: 'Маблағро нависед, масалан: 200 нақд', bal: 'Бақия',
     acctHint: '«Пардохт кардам» ё «Дарёфт кардам»-ро интихоб кунед, сипас маблағро нависед, масалан «200 нақд кабел». Дарҳол сабт мешавад. Барои тағйир ё ҳазф сабтро пахш кунед.',
+    expName: 'Хароҷоти шахсӣ', spent: 'Харҷ', expPh: 'Маблағ ва барои чӣ, масалан 45 хӯрокворӣ', totalSpent: 'Ҳамагӣ харҷ',
     searchAcct: 'Ҷустуҷӯи ном', monthSum: 'Хулосаи моҳона', homeEmpty: 'Ҳанӯз ҳисоб нест. Барои илова + -ро пахш кунед.',
     askAll: 'Пурсиш дар бораи ҳамаи ҳисобҳо', askAbout: n => `Пурсиш дар бораи ${n}`, askPh2: 'Саволи худро нависед',
     examplesAcct: ['Ин моҳ чӣ қадар пардохт кардам?', 'Моҳи гузашта чӣ қадар гирифтам?', 'Калонтарин пардохт', 'Бақияи ин моҳ чӣ қадар аст?', 'Нақд чӣ қадар додам?'],
@@ -618,7 +623,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '40';
+const VERSION = '41';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -781,6 +786,25 @@ function openWallet(c) {
 }
 const acctOf = n => accounts.find(a => a.name.toLowerCase() === String(n).toLowerCase());
 const saveAccounts = () => saveSetting('accounts', accounts);
+// the personal expenses account: built in, pinned to the top of Home, pay only
+const expAcct = () => accounts.find(a => a.exp);
+const isExp = n => { const a = acctOf(n); return !!(a && a.exp); };
+const EXP_NAMES = () => Object.values(T).map(x => x.expName);
+async function ensureExp() {
+  if (expAcct() || await run('settings', 'readonly', s => s.get('expGone'))) return;
+  const name = t('expName'), a = acctOf(name);
+  if (a) a.exp = true;
+  else if (entries.some(e => e.person.toLowerCase() === name.toLowerCase())) accounts.push({ name, wa: '', created: Date.now(), cur: defCur, exp: true });
+  else accounts.push({ name, wa: '', created: Date.now(), cur: defCur, exp: true });
+  await saveAccounts();
+}
+// while it is still empty it follows the app's language
+async function renameExp() {
+  const a = expAcct(), name = t('expName');
+  if (!a || a.name === name || !EXP_NAMES().includes(a.name) || acctEntries(a.name).length || allNames().some(n => n.toLowerCase() === name.toLowerCase())) return;
+  a.name = name; await saveAccounts();
+}
+const BASKET = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l-1.4 9.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5 9z"/><path d="M9 9l3-5 3 5"/><path d="M3 9h18"/></svg>';
 // opening balance, in the same sign as the balance: negative = they owe me, positive = I owe them
 const openOf = n => { const a = acctOf(n); return a && a.open ? a.open : 0; };
 const acctNet = n => entries.reduce((x, e) => e.person.toLowerCase() === String(n).toLowerCase() ? x + (e.type === 'in' ? e.amount : -e.amount) : x, openOf(n));
@@ -831,8 +855,8 @@ function acctText(name, list, label) {
   if (a0 && a0.open) lines.push(`${a0.openDate ? dt(a0.openDate) + ' · ' : ''}${t('openBal')}: ${balStmt(name, a0.open)}`);
   for (const e of list) lines.push([dt(e.date), `${t(e.type === 'in' ? 'received' : 'paid')} ${cl} ${money(e.amount)}`, mName(e.method), e.note].filter(Boolean).join(' · '));
   lines.push('');
-  if (list.length > 1) lines.push(`${t('totalPaid')}: ${cl} ${money(s.out)}`, `${t('totalRecv')}: ${cl} ${money(s.in)}`);
-  lines.push(`*${t('acctBal')}: ${balStmt(name, all.net + openOf(name))}*`);
+  if (list.length > 1 && !isExp(name)) lines.push(`${t('totalPaid')}: ${cl} ${money(s.out)}`, `${t('totalRecv')}: ${cl} ${money(s.in)}`);
+  lines.push(isExp(name) ? `*${t('totalSpent')}: ${cl} ${money(s.out - s.in)}*` : `*${t('acctBal')}: ${balStmt(name, all.net + openOf(name))}*`);
   return lines.join('\n');
 }
 async function shareText(text) {
@@ -862,9 +886,9 @@ function openNewAcct() {
 }
 function openAcctSettings() {
   const a = acctOf(chatAcct);
-  sheet(esc(chatAcct), `<div class="field"><label for="as-wa">${t('waLabel')}</label><input id="as-wa" type="tel" dir="ltr" autocomplete="off" placeholder="+971 50 123 4567" value="${a && a.wa ? '+' + a.wa : ''}"></div>
+  sheet(esc(chatAcct), `<div${isExp(chatAcct) ? ' hidden' : ''}><div class="field"><label for="as-wa">${t('waLabel')}</label><input id="as-wa" type="tel" dir="ltr" autocomplete="off" placeholder="+971 50 123 4567" value="${a && a.wa ? '+' + a.wa : ''}"></div></div>
     ${curSelect('as', curOf(chatAcct), acctEntries(chatAcct).length > 0)}
-    ${openFields('as', a ? a.open || 0 : 0)}
+    <div${isExp(chatAcct) ? ' hidden' : ''}>${openFields('as', a ? a.open || 0 : 0)}</div>
     <button class="btn pri" id="as-save">${t('save')}</button><button class="btn danger" id="as-del" style="margin-top:28px">${t('delAcct')}</button>`);
 }
 function openDelAcct() {
@@ -905,6 +929,7 @@ $('#adlg').addEventListener('click', async ev => {
     if (ids.length && $('#ad-word').value.trim() !== 'DELETE') { toast(t('badWord')); return $('#ad-word').focus(); }
     if (ids.length) await run('entries', 'readwrite', s => { ids.forEach(id => s.delete(id)); });
     entries = entries.filter(e => !ids.includes(e.id));
+    if (isExp(chatAcct)) await saveSetting('expGone', true);
     accounts = accounts.filter(a => a.name.toLowerCase() !== chatAcct.toLowerCase()); await saveAccounts();
     chatLog = chatLog.filter(x => x.acct !== chatAcct);
     chatAcct = ''; tab = 'home'; $('#adlg').close(); render(); return toast(t('acctDeleted'));
@@ -931,9 +956,17 @@ function renderHome() {
   // accounts, most recent first, like a chat list; new empty accounts on top
   const accts = new Map(), today = ymd(new Date());
   for (const e of entries) { const k = e.person.toLowerCase(); let a = accts.get(k); if (!a) accts.set(k, a = { name: e.person, last: e, net: 0 }); a.net += e.type === 'in' ? e.amount : -e.amount; }
-  const empties = accounts.filter(a => !accts.has(a.name.toLowerCase())).sort((a, b) => b.created - a.created).map(a => ({ name: a.name, last: null, net: 0 }));
+  const empties = accounts.filter(a => !a.exp && !accts.has(a.name.toLowerCase())).sort((a, b) => b.created - a.created).map(a => ({ name: a.name, last: null, net: 0 }));
   const multiCur = new Set(allNames().map(curOf)).size > 1;   // name the currency on each row once more than one is in use
-  const rows = [...empties, ...accts.values()].map(a => {
+  const xa = expAcct(); let pin = '';
+  if (xa) {
+    const k = xa.name.toLowerCase(), a = accts.get(k), e = a ? a.last : null; accts.delete(k);
+    const ms = sums(entries.filter(x => x.person.toLowerCase() === k && x.date.startsWith(ymd(new Date()).slice(0, 7))));
+    const prev = e ? [money(e.amount), e.note, mName(e.method)].filter(Boolean).join(' · ') : t('expPh');
+    pin = `<button class="row pinrow" data-acct="${esc(xa.name)}"><span class="av">${BASKET}</span><div class="ri"><div class="rp">${esc(xa.name)}</div><div class="rm">${esc(prev)}</div></div>
+      <div class="ra"><span class="when">${e ? esc(e.date === today ? fmtTime(e.time) : fmtDay(e.date)) : ''}</span><span class="out"><em>${t('spent')}${multiCur ? ' ' + esc(curL(curOf(xa.name))) : ''}</em> <bdi dir="ltr">${money(ms.out - ms.in)}</bdi></span></div></button>`;
+  }
+  const rows = pin + [...empties, ...accts.values()].map(a => {
     const e = a.last, prev = e ? [t(e.type === 'in' ? 'received' : 'paid') + ' ' + money(e.amount), mName(e.method), e.note].filter(Boolean).join(' · ') : t('noEntriesYet');
     return `<button class="row" data-acct="${esc(a.name)}"><span class="av">${esc([...a.name.trim()][0] || '?').toUpperCase()}</span><div class="ri"><div class="rp">${esc(a.name)}</div><div class="rm">${esc(prev)}</div></div>
       <div class="ra"><span class="when">${e ? esc(e.date === today ? fmtTime(e.time) : fmtDay(e.date)) : ''}</span>${(n => n ? `<span class="${n < 0 ? 'in' : 'out'}"><em>${t(n < 0 ? 'owesYouL' : 'youOweL')}${multiCur ? ' ' + esc(curL(curOf(a.name))) : ''}</em> <bdi dir="ltr">${money(Math.abs(n))}</bdi></span>` : `<span class="zero">${t('settled')}</span>`)(a.net + openOf(a.name))}</div></button>`;
@@ -1444,8 +1477,8 @@ function renderFoot() {
     return;
   }
   const up = '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>', down = '<svg viewBox="0 0 24 24"><path d="M17 7L7 17M15 17H7V9"/></svg>';
-  el.innerHTML = `<form id="askf"><input id="askq" type="text" inputmode="text" enterkeyhint="done" autocomplete="off" placeholder="${t('chatPhAcct')}"></form>
-    <div id="cbar"><button class="btn sideb in" id="brecv" type="button">${down}${t('received')}</button><button class="btn sideb out" id="bpaid" type="button">${up}${t('paid')}</button></div>`;
+  el.innerHTML = `<form id="askf"><input id="askq" type="text" inputmode="text" enterkeyhint="done" autocomplete="off" placeholder="${t(isExp(chatAcct) ? 'expPh' : 'chatPhAcct')}"></form>
+    <div id="cbar"${isExp(chatAcct) ? ' class="one"' : ''}>${isExp(chatAcct) ? '' : `<button class="btn sideb in" id="brecv" type="button">${down}${t('received')}</button>`}<button class="btn sideb out" id="bpaid" type="button">${up}${t('paid')}</button></div>`;
 }
 function renderLog() {
   const el = $('#chatlog');
@@ -1453,10 +1486,11 @@ function renderLog() {
   const log = chatLog.filter(x => x.acct === chatAcct);
   const talk = log.map(x => x.me != null ? `<div class="me">${esc(x.me)}</div>` : `<div class="bot">${x.html}</div>`).join('');
   const list = chatShown(), s = sums(list), any = acctEntries(chatAcct).length;
-  el.innerHTML = `<div class="cbal"><div class="cb1">${balHTML(acctNet(chatAcct), curOf(chatAcct))}<select id="cper" aria-label="${t('pAll')}">${Object.entries(PERIODS).map(([k, v]) => `<option value="${k}"${k === cPeriod ? ' selected' : ''}>${t(v)}</option>`).join('')}</select></div>
-    <div class="cb2"><span>${t('paid')} ${aed(s.out, 'out', curOf(chatAcct))}</span><span>${t('received')} ${aed(s.in, 'in', curOf(chatAcct))}</span></div></div>`
+  const xp = isExp(chatAcct);
+  el.innerHTML = `<div class="cbal"><div class="cb1">${xp ? `<span class="out">${t('spent')} <i>${esc(curL(curOf(chatAcct)))}</i><bdi dir="ltr">${money(s.out - s.in)}</bdi></span>` : balHTML(acctNet(chatAcct), curOf(chatAcct))}<select id="cper" aria-label="${t('pAll')}">${Object.entries(PERIODS).map(([k, v]) => `<option value="${k}"${k === cPeriod ? ' selected' : ''}>${t(v)}</option>`).join('')}</select></div>
+    ${xp ? '' : `<div class="cb2"><span>${t('paid')} ${aed(s.out, 'out', curOf(chatAcct))}</span><span>${t('received')} ${aed(s.in, 'in', curOf(chatAcct))}</span></div>`}</div>`
     + (openOf(chatAcct) ? `<button class="openb" id="openb">${t('openBal')}${acctOf(chatAcct).openDate ? ' · ' + fmtDay(acctOf(chatAcct).openDate) : ''}<b>${balHTML(openOf(chatAcct), curOf(chatAcct))}</b></button>` : '')
-    + (list.length ? '' : `<p class="hint">${any ? t('nonePeriod') : t('acctHint')}</p>`)
+    + (list.length ? '' : `<p class="hint">${any ? t('nonePeriod') : xp ? t('expPh') : t('acctHint')}</p>`)
     + list.map(e => `<button class="bub ${e.type}${sel.has(e.id) ? ' sel' : ''}" data-id="${e.id}"><small>${t(e.type === 'in' ? 'received' : 'paid')}</small><b dir="ltr">${e.type === 'in' ? '+' : '−'} ${money(e.amount)}</b><small>${esc([fmtDay(e.date), fmtTime(e.time), mName(e.method), e.note].filter(Boolean).join(' · '))}</small></button>`).join('')
     + (list.length && list.length < 4 && !talk ? `<p class="hint" style="margin-top:10px">${t('holdHint')}</p>` : '') + talk;
   el.scrollTop = el.scrollHeight;
@@ -1779,7 +1813,10 @@ async function doImport(file) {
     for (const a of data.accounts) if (a && typeof a.name === 'string' && a.name.trim()) {
       const mine = acctOf(a.name), wa = normWa(a.wa || '') || '';
       const op = Math.round(Number(a.open)) || 0, od = typeof a.openDate === 'string' ? a.openDate.slice(0, 10) : '';
-      if (!mine) accounts.push({ name: a.name.trim(), wa, created: Number(a.created) || Date.now(), open: op, openDate: od, cur: /^[A-Z]{3}$/.test(a.cur || '') ? a.cur : 'AED' }); else { if (!mine.wa) mine.wa = wa; if (!mine.open && op) { mine.open = op; mine.openDate = od; } }
+      let ex = false;
+      if (a.exp) { const cur = expAcct(); if (cur && cur !== mine && !entries.some(e => e.person.toLowerCase() === cur.name.toLowerCase())) accounts = accounts.filter(x => x !== cur); ex = !expAcct() || expAcct() === mine; }
+      if (mine && ex) mine.exp = true;
+      if (!mine) accounts.push({ name: a.name.trim(), wa, created: Number(a.created) || Date.now(), open: op, openDate: od, cur: /^[A-Z]{3}$/.test(a.cur || '') ? a.cur : 'AED', ...(ex ? { exp: true } : {}) }); else { if (!mine.wa) mine.wa = wa; if (!mine.open && op) { mine.open = op; mine.openDate = od; } }
     }
     await saveAccounts();
   }
@@ -1796,7 +1833,7 @@ let langPicked = false; try { langPicked = !!localStorage.getItem('cashbook-lang
 function setLang(l) {
   lang = T[l] ? l : 'en'; langPicked = true;
   try { localStorage.setItem('cashbook-lang', lang); } catch {}
-  applyLang(); if (db && unlocked) render();
+  applyLang(); if (db && unlocked) renameExp().then(render);
 }
 const langBtns = () => `<div class="langs">${Object.keys(LANGS).map(l => `<button class="btn${l === lang && langPicked ? ' pri' : ''}" data-lang="${l}">${LANGS[l]}</button>`).join('')}</div>`;
 $('#lock').addEventListener('submit', ev => { ev.preventDefault(); tryUnlock(); });
@@ -1834,7 +1871,7 @@ $('#main').addEventListener('click', async ev => {
   if (el.closest('#openb')) return openAcctSettings();
   if (el.id === 'newacct') return openNewAcct();
   const ac = el.closest('[data-acct]');
-  if (ac) { chatAcct = ac.dataset.acct; cPeriod = 'all'; cAsk = false; sel.clear(); tab = 'ask'; return render(); }
+  if (ac) { chatAcct = ac.dataset.acct; cPeriod = isExp(chatAcct) ? 'thisMonth' : 'all'; cAsk = false; sel.clear(); tab = 'ask'; return render(); }
   const pb = el.closest('[data-period]');
   if (pb) { hPeriod = pb.dataset.period; Object.assign(filter, periodRange(hPeriod)); return render(); }
   const wm = el.closest('[data-wmove]');
@@ -1958,6 +1995,7 @@ applyLang();
     pinFails = (await run('settings', 'readonly', s => s.get('pinFails'))) || 0;
     pinWait = (await run('settings', 'readonly', s => s.get('pinWait'))) || 0;
     sortEntries();
+    await ensureExp(); await renameExp();
   } catch (err) {
     $('#main').innerHTML = `<div class="empty">${t('storageErr')}<br>${esc(err)}</div>`;
     return;
