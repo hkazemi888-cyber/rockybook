@@ -126,6 +126,7 @@ main.chat{display:flex;flex-direction:column;overflow:hidden;padding-bottom:10px
 main.chat .addm{margin:8px 0 0}
 .av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:18px}
 .ra .when{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-bottom:2px}
+.wbtns{display:flex;gap:8px}.wbtns .btn{flex:1;font-weight:700}.wbtns .in{color:var(--in)}.wbtns .out{color:var(--out)}
 .wamt{font-size:18px;letter-spacing:.02em}
 .wal{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 10px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;text-align:start}
 .wal small{color:var(--muted);font-size:13px;font-weight:600}.wal b{font-size:20px}.wal b i{font-style:normal;font-size:12px;font-weight:500}
@@ -317,7 +318,7 @@ const T = {
     askAll: 'Ask about all accounts', askAbout: n => `Ask about ${n}`, askPh2: 'Type your question',
     examplesAcct: ['How much did I pay this month?', 'How much did I receive last month?', 'Biggest payment', 'What is the balance this month?', 'Total paid by cash'],
     byAccount: 'By account', bigPaid: 'Biggest payment', bigRecv: 'Biggest receipt', clearAns: 'Clear answers', backEntries: 'Back to entries',
-    show: 'Show amounts', hide: 'Hide amounts', walletChange: 'Set amount', wallet: 'Wallet', walletSet: 'Set your capital', walletHint: 'Enter the money you have now. Every amount received adds to it and every amount paid takes from it.', walletNow: 'Money you have now', walletRemove: 'Remove wallet', pToday: 'Today', pYesterday: 'Yesterday', pD7: '7 days', pThisMonth: 'This month', pLastMonth: 'Last month', pAll: 'All',
+    show: 'Show amounts', hide: 'Hide amounts', walletChange: 'Set amount', walletAdd: 'Add money', walletTake: 'Withdraw', wallet: 'Wallet', walletSet: 'Set your capital', walletHint: 'Enter the money you have now. Every amount received adds to it and every amount paid takes from it.', walletNow: 'Money you have now', walletRemove: 'Remove wallet', pToday: 'Today', pYesterday: 'Yesterday', pD7: '7 days', pThisMonth: 'This month', pLastMonth: 'Last month', pAll: 'All',
     askPh: 'Ask, e.g. who did I pay the most?', askBtn: 'Ask', allNames: 'All names', moreFilters: 'More filters', closeAns: 'Close',
     noEntriesYet: 'No entries yet', nonePeriod: 'No entries in this period.',
     newAcct: 'New account', acctName: 'Account name', waLabel: 'WhatsApp number (optional)', add: 'Add', badWa: 'Enter the WhatsApp number with country code',
@@ -391,7 +392,7 @@ const T = {
     askAll: 'تمام کھاتوں کے بارے میں پوچھیں', askAbout: n => `${n} کے بارے میں پوچھیں`, askPh2: 'اپنا سوال لکھیں',
     examplesAcct: ['اس مہینے کتنے ادا کیے؟', 'پچھلے مہینے کتنے وصول ہوئے؟', 'سب سے بڑی ادائیگی', 'اس مہینے کا بیلنس کیا ہے؟', 'نقد کتنا ادا کیا؟'],
     byAccount: 'کھاتے کے لحاظ سے', bigPaid: 'سب سے بڑی ادائیگی', bigRecv: 'سب سے بڑی وصولی', clearAns: 'جوابات صاف کریں', backEntries: 'اندراجات پر واپس',
-    show: 'رقم دکھائیں', hide: 'رقم چھپائیں', walletChange: 'رقم درج کریں', wallet: 'بٹوہ', walletSet: 'اپنا سرمایہ درج کریں', walletHint: 'جو رقم ابھی آپ کے پاس ہے وہ لکھیں۔ ہر وصولی اس میں جمع ہوگی اور ہر ادائیگی اس سے کم ہوگی۔', walletNow: 'ابھی آپ کے پاس رقم', walletRemove: 'بٹوہ ہٹائیں', pToday: 'آج', pYesterday: 'کل', pD7: '7 دن', pThisMonth: 'اس مہینے', pLastMonth: 'پچھلے مہینے', pAll: 'سب',
+    show: 'رقم دکھائیں', hide: 'رقم چھپائیں', walletChange: 'رقم درج کریں', walletAdd: 'رقم ڈالیں', walletTake: 'رقم نکالیں', wallet: 'بٹوہ', walletSet: 'اپنا سرمایہ درج کریں', walletHint: 'جو رقم ابھی آپ کے پاس ہے وہ لکھیں۔ ہر وصولی اس میں جمع ہوگی اور ہر ادائیگی اس سے کم ہوگی۔', walletNow: 'ابھی آپ کے پاس رقم', walletRemove: 'بٹوہ ہٹائیں', pToday: 'آج', pYesterday: 'کل', pD7: '7 دن', pThisMonth: 'اس مہینے', pLastMonth: 'پچھلے مہینے', pAll: 'سب',
     askPh: 'سوال پوچھیں، مثلاً سب سے زیادہ کس کو ادا کیے؟', askBtn: 'پوچھیں', allNames: 'تمام نام', moreFilters: 'مزید فلٹر', closeAns: 'بند کریں',
     noEntriesYet: 'ابھی کوئی اندراج نہیں', nonePeriod: 'اس مدت میں کوئی اندراج نہیں۔',
     newAcct: 'نیا کھاتہ', acctName: 'کھاتے کا نام', waLabel: 'واٹس ایپ نمبر (اختیاری)', add: 'شامل کریں', badWa: 'واٹس ایپ نمبر ملک کے کوڈ کے ساتھ لکھیں',
@@ -466,7 +467,7 @@ const T = {
     askAll: 'پرسش درباره همه حساب‌ها', askAbout: n => `پرسش درباره ${n}`, askPh2: 'سؤال خود را بنویسید',
     examplesAcct: ['این ماه چقدر پرداخت کردم؟', 'ماه گذشته چقدر دریافت کردم؟', 'بزرگترین پرداخت', 'موجودی این ماه چقدر است؟', 'نقدی چقدر پرداخت کردم؟'],
     byAccount: 'بر اساس حساب', bigPaid: 'بزرگترین پرداخت', bigRecv: 'بزرگترین دریافت', clearAns: 'پاک کردن پاسخ‌ها', backEntries: 'بازگشت به ثبت‌ها',
-    show: 'نمایش مبلغ', hide: 'پنهان کردن مبلغ', walletChange: 'تعیین مبلغ', wallet: 'کیف پول', walletSet: 'سرمایه خود را وارد کنید', walletHint: 'پولی را که الان دارید بنویسید. هر دریافتی به آن اضافه و هر پرداختی از آن کم می‌شود.', walletNow: 'پولی که الان دارید', walletRemove: 'حذف کیف پول', pToday: 'امروز', pYesterday: 'دیروز', pD7: '7 روز', pThisMonth: 'این ماه', pLastMonth: 'ماه گذشته', pAll: 'همه',
+    show: 'نمایش مبلغ', hide: 'پنهان کردن مبلغ', walletChange: 'تعیین مبلغ', walletAdd: 'افزودن پول', walletTake: 'برداشت پول', wallet: 'کیف پول', walletSet: 'سرمایه خود را وارد کنید', walletHint: 'پولی را که الان دارید بنویسید. هر دریافتی به آن اضافه و هر پرداختی از آن کم می‌شود.', walletNow: 'پولی که الان دارید', walletRemove: 'حذف کیف پول', pToday: 'امروز', pYesterday: 'دیروز', pD7: '7 روز', pThisMonth: 'این ماه', pLastMonth: 'ماه گذشته', pAll: 'همه',
     askPh: 'بپرسید، مثلاً به چه کسی بیشترین پرداخت را داشتم؟', askBtn: 'بپرس', allNames: 'همه نام‌ها', moreFilters: 'فیلترهای بیشتر', closeAns: 'بستن',
     noEntriesYet: 'هنوز ثبتی نیست', nonePeriod: 'در این بازه ثبتی نیست.',
     newAcct: 'حساب جدید', acctName: 'نام حساب', waLabel: 'شماره واتساپ (اختیاری)', add: 'افزودن', badWa: 'شماره واتساپ را با کد کشور وارد کنید',
@@ -541,7 +542,7 @@ const T = {
     askAll: 'Пурсиш дар бораи ҳамаи ҳисобҳо', askAbout: n => `Пурсиш дар бораи ${n}`, askPh2: 'Саволи худро нависед',
     examplesAcct: ['Ин моҳ чӣ қадар пардохт кардам?', 'Моҳи гузашта чӣ қадар гирифтам?', 'Калонтарин пардохт', 'Бақияи ин моҳ чӣ қадар аст?', 'Нақд чӣ қадар додам?'],
     byAccount: 'Аз рӯи ҳисоб', bigPaid: 'Калонтарин пардохт', bigRecv: 'Калонтарин дарёфт', clearAns: 'Тоза кардани ҷавобҳо', backEntries: 'Бозгашт ба сабтҳо',
-    show: 'Нишон додани маблағ', hide: 'Пинҳон кардани маблағ', walletChange: 'Муайян кардани маблағ', wallet: 'Ҳамён', walletSet: 'Сармояи худро ворид кунед', walletHint: 'Пулеро, ки ҳоло доред, нависед. Ҳар дарёфт ба он зам мешавад ва ҳар пардохт аз он кам мешавад.', walletNow: 'Пуле, ки ҳоло доред', walletRemove: 'Хориҷ кардани ҳамён', pToday: 'Имрӯз', pYesterday: 'Дирӯз', pD7: '7 рӯз', pThisMonth: 'Ин моҳ', pLastMonth: 'Моҳи гузашта', pAll: 'Ҳама',
+    show: 'Нишон додани маблағ', hide: 'Пинҳон кардани маблағ', walletChange: 'Муайян кардани маблағ', walletAdd: 'Илова кардани пул', walletTake: 'Гирифтани пул', wallet: 'Ҳамён', walletSet: 'Сармояи худро ворид кунед', walletHint: 'Пулеро, ки ҳоло доред, нависед. Ҳар дарёфт ба он зам мешавад ва ҳар пардохт аз он кам мешавад.', walletNow: 'Пуле, ки ҳоло доред', walletRemove: 'Хориҷ кардани ҳамён', pToday: 'Имрӯз', pYesterday: 'Дирӯз', pD7: '7 рӯз', pThisMonth: 'Ин моҳ', pLastMonth: 'Моҳи гузашта', pAll: 'Ҳама',
     askPh: 'Пурсед, масалан: ба кӣ аз ҳама зиёд додам?', askBtn: 'Пурсидан', allNames: 'Ҳамаи номҳо', moreFilters: 'Филтрҳои бештар', closeAns: 'Пӯшидан',
     noEntriesYet: 'Ҳанӯз сабт нест', nonePeriod: 'Дар ин давра сабт нест.',
     newAcct: 'Ҳисоби нав', acctName: 'Номи ҳисоб', waLabel: 'Рақами WhatsApp (ихтиёрӣ)', badWa: 'Рақами WhatsApp-ро бо рамзи кишвар ворид кунед',
@@ -617,7 +618,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '39';
+const VERSION = '40';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -750,7 +751,21 @@ let walletShown = false;   // amounts stay hidden until Show is tapped, and hide
 function walletHTML() {
   const cs = Object.keys(wallet);
   const rows = cs.map(c => { const v = walletNow(c); return `<button class="row" data-wallet="${c}"><div class="ri"><div class="rp">${esc(curL(c))}</div></div><b class="wamt ${walletShown && v < 0 ? 'out' : ''}" dir="ltr">${walletShown ? (v < 0 ? '−' : '') + money(Math.abs(v)) : '••••••'}</b></button>`; }).join('');
-  return `<p class="hint">${t('walletHint')}</p>${rows ? `<div class="list">${rows}</div><button class="btn" id="wshow">${t(walletShown ? 'hide' : 'show')}</button>` : ''}<button class="btn${rows ? '' : ' pri'}" data-wallet="">${t('walletChange')}</button>`;
+  return `<p class="hint">${t('walletHint')}</p>${rows ? `<div class="list">${rows}</div><div class="wbtns"><button class="btn in" data-wmove="1">+ ${t('walletAdd')}</button><button class="btn out" data-wmove="-1">− ${t('walletTake')}</button></div><button class="btn" id="wshow">${t(walletShown ? 'hide' : 'show')}</button>${walletShown ? cs.map(c => (wallet[c].moves || []).slice(-8).reverse().map(m => `<div class="row"><div class="ri"><div class="rp">${t(m.amt > 0 ? 'walletAdd' : 'walletTake')}</div><div class="rm">${esc([fmtDay(m.date), cs.length > 1 ? curL(c) : '', m.note].filter(Boolean).join(' · '))}</div></div><b class="${m.amt > 0 ? 'in' : 'out'}" dir="ltr">${m.amt > 0 ? '+' : '−'} ${money(Math.abs(m.amt))}</b></div>`).join('')).join('').replace(/^(.+)$/s, '<div class="list" style="margin-top:10px">$1</div>') : ''}` : ''}<button class="btn${rows ? '' : ' pri'}" data-wallet="">${t('walletChange')}</button>`;
+}
+// add capital to the wallet or take some out, without it being a payment to anyone
+function openWalletMove(sign) {
+  const cs = Object.keys(wallet);
+  sheet(t(sign > 0 ? 'walletAdd' : 'walletTake'), `${cs.length > 1 ? `<div class="field"><label for="wm-cur">${t('currency')}</label><select id="wm-cur">${cs.map(c => `<option value="${c}">${esc(curL(c))}</option>`).join('')}</select></div>` : ''}
+    <div class="field"><label for="wm-amt">${t('amount')}</label><input id="wm-amt" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div class="field"><label for="wm-note">${t('note')}</label><input id="wm-note" type="text" autocomplete="off"></div>
+    <button class="btn pri" id="wm-save">${t('save')}</button>`);
+  $('#wm-save').onclick = async () => {
+    const c = cs.length > 1 ? $('#wm-cur').value : cs[0], raw = plain($('#wm-amt').value).replace(/,/g, '').trim(), amt = Math.round(parseFloat(raw) * 100);
+    if (!/^\d*\.?\d*$/.test(raw) || !(amt > 0)) return toast(t('badAmount'));
+    const w = wallet[c]; w.amount += sign * amt; (w.moves ||= []).push({ amt: sign * amt, date: ymd(new Date()), note: $('#wm-note').value.trim() });
+    await saveSetting('wallet', wallet); $('#adlg').close(); toast(t('saved')); render();
+  };
 }
 function openWallet(c) {
   c = c || defCur; const has = !!wallet[c];
@@ -760,7 +775,7 @@ function openWallet(c) {
   $('#w-save').onclick = async () => {
     const raw = plain($('#w-amt').value).replace(/,/g, '').trim(), amt = Math.round(parseFloat(raw) * 100);
     if (!/^-?\d*\.?\d*$/.test(raw) || !isFinite(amt)) return toast(t('badAmount'));
-    wallet[c] = { amount: amt, at: Date.now() }; await saveSetting('wallet', wallet); $('#adlg').close(); toast(t('saved')); render();
+    wallet[c] = { amount: amt, at: Date.now(), moves: [] }; await saveSetting('wallet', wallet); $('#adlg').close(); toast(t('saved')); render();
   };
   if (has) $('#w-del').onclick = async () => { delete wallet[c]; await saveSetting('wallet', wallet); $('#adlg').close(); render(); };
 }
@@ -1759,7 +1774,7 @@ async function doImport(file) {
     methods = [...new Set([...methods, ...data.methods.map(String)])];
     await saveSetting('methods', methods);
   }
-  if (data.wallet && typeof data.wallet === 'object') { for (const [c, w] of Object.entries(data.wallet)) if (/^[A-Z]{3}$/.test(c) && w && isFinite(w.amount) && isFinite(w.at)) wallet[c] = { amount: w.amount, at: w.at }; await saveSetting('wallet', wallet); }
+  if (data.wallet && typeof data.wallet === 'object') { for (const [c, w] of Object.entries(data.wallet)) if (/^[A-Z]{3}$/.test(c) && w && isFinite(w.amount) && isFinite(w.at)) wallet[c] = { amount: w.amount, at: w.at, moves: Array.isArray(w.moves) ? w.moves.filter(m => m && isFinite(m.amt)).map(m => ({ amt: m.amt, date: String(m.date || ''), note: String(m.note || '') })) : [] }; await saveSetting('wallet', wallet); }
   if (Array.isArray(data.accounts)) {
     for (const a of data.accounts) if (a && typeof a.name === 'string' && a.name.trim()) {
       const mine = acctOf(a.name), wa = normWa(a.wa || '') || '';
@@ -1822,6 +1837,8 @@ $('#main').addEventListener('click', async ev => {
   if (ac) { chatAcct = ac.dataset.acct; cPeriod = 'all'; cAsk = false; sel.clear(); tab = 'ask'; return render(); }
   const pb = el.closest('[data-period]');
   if (pb) { hPeriod = pb.dataset.period; Object.assign(filter, periodRange(hPeriod)); return render(); }
+  const wm = el.closest('[data-wmove]');
+  if (wm) return openWalletMove(+wm.dataset.wmove);
   const wl = el.closest('[data-wallet]');
   if (wl) return openWallet(wl.dataset.wallet);
   const cb = el.closest('[data-cperiod]');
