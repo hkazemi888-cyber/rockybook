@@ -112,6 +112,8 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .dh{display:flex;align-items:center;background:#0f766e;color:#fff;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;font-size:18px;font-weight:650;position:sticky;top:0;z-index:1}
 .dh button{background:none;border:0;color:#fff;font-size:24px;width:44px;height:44px}
 .db{padding:16px 14px 30px}
+#fdlg[open]{display:flex;flex-direction:column}#fbody{flex:1;overflow-y:auto;min-height:0;padding-bottom:10px}#fdlg .addm{margin:8px 14px calc(12px + env(safe-area-inset-bottom))}#fdlg .addm input{flex:1;min-width:0}
+.fdel{display:block;margin:-2px 0 6px;padding:6px 10px;font-size:14px;color:var(--out,#b91c1c)}#fclr{display:block;margin:10px auto 0}
 .amt{font-size:26px!important;font-weight:700;font-variant-numeric:tabular-nums}
 html[dir=rtl] .amt{text-align:right}
 .ans{font-size:17px;line-height:1.45}
@@ -265,6 +267,7 @@ input[type=password]{width:100%;padding:11px 12px;border:1px solid var(--line);b
   </form>
 </dialog>
 <dialog id="adlg"></dialog>
+<dialog id="fdlg"></dialog>
 <div id="lock" hidden></div>
 <div id="toast"></div>
 
@@ -316,6 +319,8 @@ const T = {
     needAmount: 'Type the amount, for example: 200 cash', bal: 'Balance',
     acctHint: 'Choose I paid or I received, then type the amount, for example "200 cash cable". It is saved straight away. Tap a saved entry to change or delete it.',
     expName: 'Personal expenses', spent: 'Spent', expPh: 'Amount and what for, e.g. 45 grocery', totalSpent: 'Total spent',
+    examplesAll: ['Who did I pay the most?', 'Total paid this month', 'Total received last month', 'Biggest payment', 'Total paid by cash'],
+    foxy: 'Ask Foxy', foxDel: 'Delete', foxClear: 'Clear all',
     searchAcct: 'Search name', monthSum: 'Monthly summary', homeEmpty: 'No accounts yet. Tap + to add one.',
     askAll: 'Ask about all accounts', askAbout: n => `Ask about ${n}`, askPh2: 'Type your question',
     examplesAcct: ['How much did I pay this month?', 'How much did I receive last month?', 'Biggest payment', 'What is the balance this month?', 'Total paid by cash'],
@@ -391,6 +396,8 @@ const T = {
     needAmount: 'رقم لکھیں، مثلاً: 200 نقد', bal: 'بیلنس',
     acctHint: '"میں نے ادا کیے" یا "مجھے وصول ہوئے" چنیں، پھر رقم لکھیں، مثلاً "200 نقد کیبل"۔ اندراج فوراً محفوظ ہو جاتا ہے۔ بدلنے یا حذف کرنے کے لیے اندراج پر ٹیپ کریں۔',
     expName: 'ذاتی اخراجات', spent: 'خرچ', expPh: 'رقم اور کس لیے، مثلاً 45 راشن', totalSpent: 'کل خرچ',
+    examplesAll: ['سب سے زیادہ کس کو ادا کیے؟', 'اس مہینے کل کتنے ادا کیے؟', 'پچھلے مہینے کل کتنے وصول ہوئے؟', 'سب سے بڑی ادائیگی', 'نقد سے کل کتنے ادا کیے؟'],
+    foxy: 'فوکسی سے پوچھیں', foxDel: 'حذف کریں', foxClear: 'سب صاف کریں',
     searchAcct: 'نام تلاش کریں', monthSum: 'ماہانہ خلاصہ', homeEmpty: 'ابھی کوئی کھاتہ نہیں۔ نیا کھاتہ بنانے کے لیے + دبائیں۔',
     askAll: 'تمام کھاتوں کے بارے میں پوچھیں', askAbout: n => `${n} کے بارے میں پوچھیں`, askPh2: 'اپنا سوال لکھیں',
     examplesAcct: ['اس مہینے کتنے ادا کیے؟', 'پچھلے مہینے کتنے وصول ہوئے؟', 'سب سے بڑی ادائیگی', 'اس مہینے کا بیلنس کیا ہے؟', 'نقد کتنا ادا کیا؟'],
@@ -467,6 +474,8 @@ const T = {
     needAmount: 'مبلغ را بنویسید، مثلاً: 200 نقد', bal: 'تراز',
     acctHint: '«پرداخت کردم» یا «دریافت کردم» را انتخاب کنید، سپس مبلغ را بنویسید، مثلاً «200 نقد کابل». بلافاصله ذخیره می‌شود. برای تغییر یا حذف، روی ثبت بزنید.',
     expName: 'هزینه‌های شخصی', spent: 'خرج', expPh: 'مبلغ و بابت چه، مثلاً 45 خواربار', totalSpent: 'جمع خرج',
+    examplesAll: ['به چه کسی بیشترین پرداخت را داشتم؟', 'این ماه چقدر پرداخت کردم؟', 'ماه گذشته چقدر دریافت کردم؟', 'بزرگترین پرداخت', 'چقدر نقد پرداخت کردم؟'],
+    foxy: 'از فاکسی بپرس', foxDel: 'حذف', foxClear: 'پاک کردن همه',
     searchAcct: 'جستجوی نام', monthSum: 'خلاصه ماهانه', homeEmpty: 'هنوز حسابی نیست. برای افزودن، + را بزنید.',
     askAll: 'پرسش درباره همه حساب‌ها', askAbout: n => `پرسش درباره ${n}`, askPh2: 'سؤال خود را بنویسید',
     examplesAcct: ['این ماه چقدر پرداخت کردم؟', 'ماه گذشته چقدر دریافت کردم؟', 'بزرگترین پرداخت', 'موجودی این ماه چقدر است؟', 'نقدی چقدر پرداخت کردم؟'],
@@ -543,6 +552,8 @@ const T = {
     needAmount: 'Маблағро нависед, масалан: 200 нақд', bal: 'Бақия',
     acctHint: '«Пардохт кардам» ё «Дарёфт кардам»-ро интихоб кунед, сипас маблағро нависед, масалан «200 нақд кабел». Дарҳол сабт мешавад. Барои тағйир ё ҳазф сабтро пахш кунед.',
     expName: 'Хароҷоти шахсӣ', spent: 'Харҷ', expPh: 'Маблағ ва барои чӣ, масалан 45 хӯрокворӣ', totalSpent: 'Ҳамагӣ харҷ',
+    examplesAll: ['Ба кӣ аз ҳама зиёд додам?', 'Ин моҳ чӣ қадар пардохт кардам?', 'Моҳи гузашта чӣ қадар гирифтам?', 'Калонтарин пардохт', 'Бо нақд чӣ қадар пардохт кардам?'],
+    foxy: 'Аз Фокси пурс', foxDel: 'Нест кардан', foxClear: 'Тоза кардани ҳама',
     searchAcct: 'Ҷустуҷӯи ном', monthSum: 'Хулосаи моҳона', homeEmpty: 'Ҳанӯз ҳисоб нест. Барои илова + -ро пахш кунед.',
     askAll: 'Пурсиш дар бораи ҳамаи ҳисобҳо', askAbout: n => `Пурсиш дар бораи ${n}`, askPh2: 'Саволи худро нависед',
     examplesAcct: ['Ин моҳ чӣ қадар пардохт кардам?', 'Моҳи гузашта чӣ қадар гирифтам?', 'Калонтарин пардохт', 'Бақияи ин моҳ чӣ қадар аст?', 'Нақд чӣ қадар додам?'],
@@ -623,7 +634,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '41';
+const VERSION = '42';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -1017,8 +1028,8 @@ function renderHistory() {
       <div><label for="fto">${t('to')}</label><input id="fto" type="date" value="${filter.to}"></div>
     </div></details>
     <div id="results"></div>
-    <div id="hconv">${hLog.join('')}${hLog.length ? `<button class="linkbtn" id="hclr">${t('clearAns')}</button>` : ''}</div></div>
-    <form id="haskf" class="addm"><input id="hask" type="text" enterkeyhint="send" autocomplete="off" placeholder="${t('askPh')}"><button class="btn pri">${t('askBtn')}</button></form>`;
+    </div>
+    <button class="btn pri" id="hfox" style="margin:8px 0 0">🦊 ${t('foxy')}</button>`;
   $('#ft').value = filter.type; $('#fm').value = filter.method;
   $('#hmore').ontoggle = ev => { hMore = ev.target.open; };
   renderResults();
@@ -1447,6 +1458,33 @@ function chatShown() {
   const r = periodRange(cPeriod);
   return acctEntries(chatAcct).filter(e => (!r.from || e.date >= r.from) && (!r.to || e.date <= r.to)).reverse();
 }
+// ---------- Ask Foxy: questions in a window of their own ----------
+let foxScope = '';
+const foxLog = {};   // per scope: '' is all accounts, otherwise one account's name
+function openFoxy(scope) { foxScope = allNames().find(n => n.toLowerCase() === String(scope || '').toLowerCase()) || ''; renderFoxy(); if (!$('#fdlg').open) $('#fdlg').showModal(); }
+function renderFoxy() {
+  const log = foxLog[foxScope] ||= [];
+  $('#fdlg').innerHTML = `<div class="dh"><button type="button" data-fclose aria-label="${t('closeAns')}">✕</button><span>🦊 ${t('foxy')}</span></div>
+    <div class="db" id="fbody"><p class="hint" style="margin-top:0">${esc(foxScope ? t('askAbout', foxScope) : t('askAll'))}</p>
+    ${log.length ? log.map((h, i) => h + `<button class="linkbtn fdel" data-fdel="${i}">${t('foxDel')}</button>`).join('') + (log.length > 1 ? `<button class="linkbtn" id="fclr">${t('foxClear')}</button>` : '')
+      : `<h2>${t('tryAsking')}</h2>${t(foxScope ? 'examplesAcct' : 'examplesAll').map(x => `<button class="ex" data-fex>${esc(x)}</button>`).join('')}<p class="hint">${t('askHint')}</p>`}</div>
+    <form id="foxf" class="addm"><input id="foxq" type="text" enterkeyhint="send" autocomplete="off" placeholder="${t('askPh2')}"><button class="btn pri">${t('askBtn')}</button></form>`;
+  toLastQ($('#fbody'));
+}
+function foxAsk(q) { q = q.trim(); if (!q) return; (foxLog[foxScope] ||= []).push(qaHTML(q, foxScope)); renderFoxy(); }
+$('#fdlg').addEventListener('click', ev => {
+  const el = ev.target;
+  if (el.closest('[data-fclose]')) return $('#fdlg').close();
+  const d = el.closest('[data-fdel]');
+  if (d) { foxLog[foxScope].splice(+d.dataset.fdel, 1); return renderFoxy(); }
+  if (el.id === 'fclr') { foxLog[foxScope] = []; return renderFoxy(); }
+  if (el.closest('[data-fex]')) return foxAsk(el.closest('[data-fex]').textContent);
+  const row = el.closest('[data-id]');
+  if (row) { const e = entries.find(x => x.id === row.dataset.id); if (e) { $('#fdlg').close(); openEdit(e); } return; }
+  const pr = el.closest('[data-person],[data-acct]');
+  if (pr) { $('#fdlg').close(); chatAcct = pr.dataset.person || pr.dataset.acct; cPeriod = 'all'; cAsk = false; sel.clear(); tab = 'ask'; render(); }
+});
+$('#fdlg').addEventListener('submit', ev => { ev.preventDefault(); foxAsk($('#foxq').value); });
 let cAsk = false;
 const cLog = {};
 function chatAsk(q) {
@@ -1464,7 +1502,7 @@ function renderAsk() {
   }
   const a = acctOf(chatAcct);
   $('#main').innerHTML = `<div class="chead"><button class="ibtn" id="cback" aria-label="Back">‹</button><b>${esc(chatAcct)}</b>
-    <button class="btn" id="cask">${t('askBtn')}</button><button class="btn pri" id="cwa">${t(a && a.wa ? 'whatsapp' : 'share')}</button><button class="ibtn" id="cmore" aria-label="${t('acctSettings')}">⋯</button></div>
+    <button class="btn" id="cask" aria-label="${t('foxy')}">🦊</button><button class="btn pri" id="cwa">${t(a && a.wa ? 'whatsapp' : 'share')}</button><button class="ibtn" id="cmore" aria-label="${t('acctSettings')}">⋯</button></div>
     <div id="chatlog"></div><div id="cfoot"></div>`;
   renderFoot(); renderLog();
 }
@@ -1883,7 +1921,8 @@ $('#main').addEventListener('click', async ev => {
   if (el.id === 'cback') { sel.clear(); cAsk = false; tab = 'home'; return render(); }
   if (el.id === 'cwa' || el.id === 'selwa') return chatWa();
   if (el.id === 'cmore') return openAcctSettings();
-  if (el.id === 'cask') { cAsk = true; sel.clear(); renderAsk(); return $('#caq').focus(); }
+  if (el.id === 'cask') { sel.clear(); renderFoot(); renderLog(); return openFoxy(chatAcct); }
+  if (el.id === 'hfox') return openFoxy(filter.person);
   if (el.id === 'selx') { sel.clear(); return renderAsk(); }
   if (el.id === 'hclr') { hLog = []; return render(); }
   if (el.id === 'caskx') { cAsk = false; return renderAsk(); }
