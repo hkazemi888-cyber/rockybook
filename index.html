@@ -650,7 +650,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '49';
+const VERSION = '50';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -1701,9 +1701,11 @@ function calcAdd(type) {
   const amount = Math.round(parseFloat(calc.cur) * 100);
   if (!(amount > 0)) return toast(t('calcNeed'));
   if (!canWrite()) return;
-  calcPend = { type, amount };
+  // keep the working with the entry: "2,500 + 350.50" goes into its note (a single number adds nothing)
+  const sum = /[+−×÷]/.test(calc.tape.replace(/^−/, '')) ? calc.tape.replace(/\s*=\s*$/, '').trim() : '';
+  calcPend = { type, amount, sum };
   const names = allNames();
-  sheet(`${t(type === 'in' ? 'received' : 'paid')} · ${money(amount)}`, `<p class="hint">${t('calcPick')}</p>
+  sheet(`${t(type === 'in' ? 'received' : 'paid')} · ${money(amount)}`, `${sum ? `<p class="ans" dir="ltr" style="text-align:start">${esc(sum)}</p>` : ''}<p class="hint">${t('calcPick')}</p>
     <div class="field"><input id="ca-note" type="text" maxlength="120" autocomplete="off" placeholder="${t('calcNote')}"></div>
     <div class="list" id="ca-list">${names.map(n => `<button class="row" data-cacct="${esc(n)}"><span class="av">${esc(n.trim()[0].toUpperCase())}</span><div class="ri"><div class="rp">${esc(n)}</div></div></button>`).join('')}</div>
     <div class="addm" style="margin-top:14px"><input id="ca-new" type="text" maxlength="80" autocomplete="off" placeholder="${t('acctName')}"><button class="btn pri" id="ca-newgo">${t('add')}</button></div>`);
@@ -1716,7 +1718,7 @@ $('#adlg').addEventListener('click', async ev => {
   const known = allNames().find(n => n.toLowerCase() === person.toLowerCase());
   if (known) person = known;
   const now = new Date(), pend = calcPend; calcPend = null;
-  const e = await addEntry({ type: pend.type, amount: pend.amount, person, date: ymd(now), time: `${pad(now.getHours())}:${pad(now.getMinutes())}`, method: methods[0], note: $('#ca-note').value.trim() });
+  const e = await addEntry({ type: pend.type, amount: pend.amount, person, date: ymd(now), time: `${pad(now.getHours())}:${pad(now.getMinutes())}`, method: methods[0], note: [$('#ca-note').value.trim(), pend.sum].filter(Boolean).join(' · ').slice(0, 200) });
   if (!e) return;
   calc = { cur: '0', acc: null, op: null, fresh: true, done: false, tape: '' };
   $('#adlg').close(); chatAcct = person; cPeriod = 'all'; cAsk = false; sel.clear(); tab = 'ask'; render(); toast(t('saved'));
