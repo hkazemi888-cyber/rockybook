@@ -343,7 +343,7 @@ const T = {
     noEntriesYet: 'No entries yet', nonePeriod: 'No entries in this period.',
     newAcct: 'New account', acctName: 'Account name', waLabel: 'WhatsApp number (optional)', add: 'Add', badWa: 'Enter the WhatsApp number with country code',
     acctExists: 'This account already exists', acctAdded: 'Account added', acctSettings: 'Account settings', saveNum: 'Save number', numSaved: 'Number saved',
-    delAcct: 'Delete this account', delWarn: (n, c) => `This deletes the account “${n}” and its ${c} for good. It can only be brought back from a backup file.`,
+    delAcct: 'Delete this account', clrHist: 'Clear history', clrWarn: c => `This deletes all ${c} in Personal expenses for good. They can only be brought back from a backup file.`, clrDone: 'History cleared', delWarn: (n, c) => `This deletes the account “${n}” and its ${c} for good. It can only be brought back from a backup file.`,
     delWarn0: n => `Delete the empty account “${n}”?`, typeDelete: 'Type DELETE to confirm', delGo: 'Delete account', acctDeleted: 'Account deleted', badWord: 'Type the word DELETE in capital letters',
     sendWa: 'Send on WhatsApp', whatsapp: 'WhatsApp', selEntries: 'Selected entries', nSel: n => `${n} selected`, acctBal: 'Balance',
     holdHint: 'Press and hold an entry, or slide it sideways, to delete or share it.',
@@ -421,7 +421,7 @@ const T = {
     noEntriesYet: 'ابھی کوئی اندراج نہیں', nonePeriod: 'اس مدت میں کوئی اندراج نہیں۔',
     newAcct: 'نیا کھاتہ', acctName: 'کھاتے کا نام', waLabel: 'واٹس ایپ نمبر (اختیاری)', add: 'شامل کریں', badWa: 'واٹس ایپ نمبر ملک کے کوڈ کے ساتھ لکھیں',
     acctExists: 'یہ کھاتہ پہلے سے موجود ہے', acctAdded: 'کھاتہ شامل ہو گیا', acctSettings: 'کھاتے کی ترتیبات', saveNum: 'نمبر محفوظ کریں', numSaved: 'نمبر محفوظ ہو گیا',
-    delAcct: 'یہ کھاتہ حذف کریں', delWarn: (n, c) => `اس سے کھاتہ “${n}” اور اس کے ${c} ہمیشہ کے لیے حذف ہو جائیں گے۔ یہ صرف بیک اپ فائل سے واپس آ سکتے ہیں۔`,
+    delAcct: 'یہ کھاتہ حذف کریں', clrHist: 'ہسٹری صاف کریں', clrWarn: c => `اس سے ذاتی اخراجات کے تمام ${c} ہمیشہ کے لیے حذف ہو جائیں گے۔ یہ صرف بیک اپ فائل سے واپس آ سکتے ہیں۔`, clrDone: 'ہسٹری صاف ہو گئی', delWarn: (n, c) => `اس سے کھاتہ “${n}” اور اس کے ${c} ہمیشہ کے لیے حذف ہو جائیں گے۔ یہ صرف بیک اپ فائل سے واپس آ سکتے ہیں۔`,
     delWarn0: n => `خالی کھاتہ “${n}” حذف کریں؟`, typeDelete: 'تصدیق کے لیے DELETE لکھیں', delGo: 'کھاتہ حذف کریں', acctDeleted: 'کھاتہ حذف ہو گیا', badWord: 'لفظ DELETE بڑے حروف میں لکھیں',
     sendWa: 'واٹس ایپ پر بھیجیں', whatsapp: 'واٹس ایپ', selEntries: 'منتخب اندراجات', nSel: n => `${n} منتخب`, acctBal: 'بیلنس',
     holdHint: 'حذف یا شیئر کرنے کے لیے اندراج کو دبا کر رکھیں یا اسے ایک طرف سرکائیں۔',
@@ -500,7 +500,7 @@ const T = {
     noEntriesYet: 'هنوز ثبتی نیست', nonePeriod: 'در این بازه ثبتی نیست.',
     newAcct: 'حساب جدید', acctName: 'نام حساب', waLabel: 'شماره واتساپ (اختیاری)', add: 'افزودن', badWa: 'شماره واتساپ را با کد کشور وارد کنید',
     acctExists: 'این حساب از قبل وجود دارد', acctAdded: 'حساب اضافه شد', acctSettings: 'تنظیمات حساب', saveNum: 'ذخیره شماره', numSaved: 'شماره ذخیره شد',
-    delAcct: 'حذف این حساب', delWarn: (n, c) => `حساب «${n}» و ${c} آن برای همیشه حذف می‌شود. فقط از فایل پشتیبان قابل بازگردانی است.`,
+    delAcct: 'حذف این حساب', clrHist: 'پاک کردن تاریخچه', clrWarn: c => `همه ${c} در هزینه‌های شخصی برای همیشه حذف می‌شود. فقط از فایل پشتیبان قابل بازگردانی است.`, clrDone: 'تاریخچه پاک شد', delWarn: (n, c) => `حساب «${n}» و ${c} آن برای همیشه حذف می‌شود. فقط از فایل پشتیبان قابل بازگردانی است.`,
     delWarn0: n => `حساب خالی «${n}» حذف شود؟`, typeDelete: 'برای تأیید DELETE را بنویسید', delGo: 'حذف حساب', acctDeleted: 'حساب حذف شد', badWord: 'کلمه DELETE را با حروف بزرگ بنویسید',
     sendWa: 'ارسال در واتساپ', whatsapp: 'واتساپ', selEntries: 'ثبت‌های انتخاب‌شده', nSel: n => `${n} انتخاب شد`, acctBal: 'تراز',
     holdHint: 'برای حذف یا اشتراک‌گذاری، ثبت را نگه دارید یا آن را به کنار بکشید.',
@@ -579,7 +579,7 @@ const T = {
     noEntriesYet: 'Ҳанӯз сабт нест', nonePeriod: 'Дар ин давра сабт нест.',
     newAcct: 'Ҳисоби нав', acctName: 'Номи ҳисоб', waLabel: 'Рақами WhatsApp (ихтиёрӣ)', badWa: 'Рақами WhatsApp-ро бо рамзи кишвар ворид кунед',
     acctExists: 'Ин ҳисоб аллакай вуҷуд дорад', acctAdded: 'Ҳисоб илова шуд', acctSettings: 'Танзимоти ҳисоб', saveNum: 'Сабти рақам', numSaved: 'Рақам сабт шуд',
-    delAcct: 'Ҳазфи ин ҳисоб', delWarn: (n, c) => `Ҳисоби «${n}» ва ${c} он барои ҳамеша ҳазф мешавад. Онро танҳо аз файли нусхаи эҳтиётӣ баргардондан мумкин аст.`,
+    delAcct: 'Ҳазфи ин ҳисоб', clrHist: 'Тоза кардани таърих', clrWarn: c => `Ҳамаи ${c} дар хароҷоти шахсӣ барои ҳамеша ҳазф мешавад. Онро танҳо аз файли нусхаи эҳтиётӣ баргардондан мумкин аст.`, clrDone: 'Таърих тоза шуд', delWarn: (n, c) => `Ҳисоби «${n}» ва ${c} он барои ҳамеша ҳазф мешавад. Онро танҳо аз файли нусхаи эҳтиётӣ баргардондан мумкин аст.`,
     delWarn0: n => `Ҳисоби холии «${n}» ҳазф шавад?`, typeDelete: 'Барои тасдиқ DELETE нависед', delGo: 'Ҳазфи ҳисоб', acctDeleted: 'Ҳисоб ҳазф шуд', badWord: 'Калимаи DELETE-ро бо ҳарфҳои калон нависед',
     sendWa: 'Фиристодан ба WhatsApp', whatsapp: 'WhatsApp', selEntries: 'Сабтҳои интихобшуда', nSel: n => `${n} интихоб шуд`, acctBal: 'Бақия',
     holdHint: 'Барои нест кардан ё мубодила сабтро пахш карда доред ё ба паҳлӯ кашед.',
@@ -650,7 +650,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '47';
+const VERSION = '48';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -818,7 +818,7 @@ const expAcct = () => accounts.find(a => a.exp);
 const isExp = n => { const a = acctOf(n); return !!(a && a.exp); };
 const EXP_NAMES = () => Object.values(T).map(x => x.expName);
 async function ensureExp() {
-  if (expAcct() || await run('settings', 'readonly', s => s.get('expGone'))) return;
+  if (expAcct()) return;   // always there: it cannot be deleted, only cleared
   const name = t('expName'), a = acctOf(name);
   if (a) a.exp = true;
   else if (entries.some(e => e.person.toLowerCase() === name.toLowerCase())) accounts.push({ name, wa: '', created: Date.now(), cur: defCur, exp: true });
@@ -916,13 +916,14 @@ function openAcctSettings() {
   sheet(esc(chatAcct), `<div${isExp(chatAcct) ? ' hidden' : ''}><div class="field"><label for="as-wa">${t('waLabel')}</label><input id="as-wa" type="tel" dir="ltr" autocomplete="off" placeholder="+971 50 123 4567" value="${a && a.wa ? '+' + a.wa : ''}"></div></div>
     ${curSelect('as', curOf(chatAcct), acctEntries(chatAcct).length > 0)}
     <div${isExp(chatAcct) ? ' hidden' : ''}>${openFields('as', a ? a.open || 0 : 0)}</div>
-    <button class="btn pri" id="as-save">${t('save')}</button><button class="btn danger" id="as-del" style="margin-top:28px">${t('delAcct')}</button>`);
+    <button class="btn pri" id="as-save">${t('save')}</button>${isExp(chatAcct) ? (acctEntries(chatAcct).length ? `<button class="btn danger" id="as-del" style="margin-top:28px">${t('clrHist')}</button>` : '') : `<button class="btn danger" id="as-del" style="margin-top:28px">${t('delAcct')}</button>`}`);
 }
 function openDelAcct() {
   const n = acctEntries(chatAcct).length;
-  sheet(t('delAcct'), n ? `<p class="ans">${esc(t('delWarn', chatAcct, t('nEntries', n)))}</p>
+  const ex = isExp(chatAcct);
+  sheet(t(ex ? 'clrHist' : 'delAcct'), n ? `<p class="ans">${esc(ex ? t('clrWarn', t('nEntries', n)) : t('delWarn', chatAcct, t('nEntries', n)))}</p>
     <div class="field"><label for="ad-word">${t('typeDelete')}</label><input id="ad-word" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="DELETE"></div>
-    <button class="btn danger" id="ad-go">${t('delGo')}</button><button class="btn" data-aclose>${t('cancel')}</button>`
+    <button class="btn danger" id="ad-go">${t(ex ? 'clrHist' : 'delGo')}</button><button class="btn" data-aclose>${t('cancel')}</button>`
     : `<p class="ans">${esc(t('delWarn0', chatAcct))}</p><button class="btn danger" id="ad-go">${t('delGo')}</button><button class="btn" data-aclose>${t('cancel')}</button>`);
 }
 $('#adlg').addEventListener('click', async ev => {
@@ -956,7 +957,7 @@ $('#adlg').addEventListener('click', async ev => {
     if (ids.length && $('#ad-word').value.trim() !== 'DELETE') { toast(t('badWord')); return $('#ad-word').focus(); }
     if (ids.length) await run('entries', 'readwrite', s => { ids.forEach(id => s.delete(id)); });
     entries = entries.filter(e => !ids.includes(e.id));
-    if (isExp(chatAcct)) await saveSetting('expGone', true);
+    if (isExp(chatAcct)) { sel.clear(); $('#adlg').close(); render(); return toast(t('clrDone')); }   // Personal expenses stays, only its entries go
     accounts = accounts.filter(a => a.name.toLowerCase() !== chatAcct.toLowerCase()); await saveAccounts();
     chatLog = chatLog.filter(x => x.acct !== chatAcct);
     chatAcct = ''; tab = 'home'; $('#adlg').close(); render(); return toast(t('acctDeleted'));
