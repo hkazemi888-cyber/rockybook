@@ -346,7 +346,7 @@ const T = {
     delAcct: 'Delete this account', delWarn: (n, c) => `This deletes the account “${n}” and its ${c} for good. It can only be brought back from a backup file.`,
     delWarn0: n => `Delete the empty account “${n}”?`, typeDelete: 'Type DELETE to confirm', delGo: 'Delete account', acctDeleted: 'Account deleted', badWord: 'Type the word DELETE in capital letters',
     sendWa: 'Send on WhatsApp', whatsapp: 'WhatsApp', selEntries: 'Selected entries', nSel: n => `${n} selected`, acctBal: 'Balance',
-    holdHint: 'Tap an entry to select it, then Delete or Share.',
+    holdHint: 'Press and hold an entry, or slide it sideways, to delete or share it.',
     chatPh: 'Type an entry or a question', send: 'Send', tryAsking: 'To ask a question', toAdd: 'To add an entry',
     chatHello: 'Type what happened and I will prepare the entry for you to confirm. You can also ask questions about your records.',
     entryExamples: p => [`Paid ${p} 500 cash for wiring`, 'Received 2000 from Khalid by cheque', 'Paid landlord 4000 cheque yesterday for rent'],
@@ -424,7 +424,7 @@ const T = {
     delAcct: 'یہ کھاتہ حذف کریں', delWarn: (n, c) => `اس سے کھاتہ “${n}” اور اس کے ${c} ہمیشہ کے لیے حذف ہو جائیں گے۔ یہ صرف بیک اپ فائل سے واپس آ سکتے ہیں۔`,
     delWarn0: n => `خالی کھاتہ “${n}” حذف کریں؟`, typeDelete: 'تصدیق کے لیے DELETE لکھیں', delGo: 'کھاتہ حذف کریں', acctDeleted: 'کھاتہ حذف ہو گیا', badWord: 'لفظ DELETE بڑے حروف میں لکھیں',
     sendWa: 'واٹس ایپ پر بھیجیں', whatsapp: 'واٹس ایپ', selEntries: 'منتخب اندراجات', nSel: n => `${n} منتخب`, acctBal: 'بیلنس',
-    holdHint: 'اندراج چننے کے لیے اس پر ٹیپ کریں، پھر حذف یا شیئر کریں۔',
+    holdHint: 'حذف یا شیئر کرنے کے لیے اندراج کو دبا کر رکھیں یا اسے ایک طرف سرکائیں۔',
     chatPh: 'اندراج یا سوال لکھیں', send: 'بھیجیں', tryAsking: 'سوال پوچھنے کے لیے', toAdd: 'اندراج کرنے کے لیے',
     chatHello: 'جو لین دین ہوا وہ لکھیں، میں اندراج تیار کر دوں گا اور آپ تصدیق کر دیں۔ آپ اپنے ریکارڈ کے بارے میں سوال بھی پوچھ سکتے ہیں۔',
     entryExamples: p => [`${p} کو 500 نقد دیے`, 'خالد سے 2000 چیک ملے', 'کل مالک مکان کو 4000 چیک دیے کرایہ'],
@@ -503,7 +503,7 @@ const T = {
     delAcct: 'حذف این حساب', delWarn: (n, c) => `حساب «${n}» و ${c} آن برای همیشه حذف می‌شود. فقط از فایل پشتیبان قابل بازگردانی است.`,
     delWarn0: n => `حساب خالی «${n}» حذف شود؟`, typeDelete: 'برای تأیید DELETE را بنویسید', delGo: 'حذف حساب', acctDeleted: 'حساب حذف شد', badWord: 'کلمه DELETE را با حروف بزرگ بنویسید',
     sendWa: 'ارسال در واتساپ', whatsapp: 'واتساپ', selEntries: 'ثبت‌های انتخاب‌شده', nSel: n => `${n} انتخاب شد`, acctBal: 'تراز',
-    holdHint: 'برای انتخاب، روی ثبت بزنید؛ سپس حذف یا اشتراک‌گذاری.',
+    holdHint: 'برای حذف یا اشتراک‌گذاری، ثبت را نگه دارید یا آن را به کنار بکشید.',
     chatPh: 'یک ثبت یا سؤال بنویسید', send: 'ارسال', tryAsking: 'برای پرسیدن سؤال', toAdd: 'برای افزودن ثبت',
     chatHello: 'بنویسید چه اتفاقی افتاد تا ثبت را آماده کنم و شما تأیید کنید. همچنین می‌توانید درباره سوابق خود سؤال بپرسید.',
     entryExamples: p => [`به ${p} 500 نقد دادم`, 'از خالد 2000 چک گرفتم', 'دیروز به صاحبخانه 4000 چک دادم برای اجاره'],
@@ -582,7 +582,7 @@ const T = {
     delAcct: 'Ҳазфи ин ҳисоб', delWarn: (n, c) => `Ҳисоби «${n}» ва ${c} он барои ҳамеша ҳазф мешавад. Онро танҳо аз файли нусхаи эҳтиётӣ баргардондан мумкин аст.`,
     delWarn0: n => `Ҳисоби холии «${n}» ҳазф шавад?`, typeDelete: 'Барои тасдиқ DELETE нависед', delGo: 'Ҳазфи ҳисоб', acctDeleted: 'Ҳисоб ҳазф шуд', badWord: 'Калимаи DELETE-ро бо ҳарфҳои калон нависед',
     sendWa: 'Фиристодан ба WhatsApp', whatsapp: 'WhatsApp', selEntries: 'Сабтҳои интихобшуда', nSel: n => `${n} интихоб шуд`, acctBal: 'Бақия',
-    holdHint: 'Барои интихоб сабтро пахш кунед, сипас «Нест кардан» ё «Мубодила».',
+    holdHint: 'Барои нест кардан ё мубодила сабтро пахш карда доред ё ба паҳлӯ кашед.',
     chatPh: 'Сабт ё савол нависед', send: 'Фиристодан', tryAsking: 'Барои савол додан', toAdd: 'Барои илова кардани сабт',
     chatHello: 'Нависед, ки чӣ шуд, ва ман сабтро барои тасдиқи шумо омода мекунам. Инчунин дар бораи сабтҳоятон савол дода метавонед.',
     entryExamples: p => [`Ба ${p} 500 нақд додам`, 'Аз Холид 2000 чек гирифтам', 'Дирӯз ба соҳибхона 4000 чек додам барои иҷора'],
@@ -650,7 +650,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '46';
+const VERSION = '47';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -905,11 +905,11 @@ function sheet(title, html) {
 function openNewAcct() {
   if (!canWrite()) return;
   sheet(t('newAcct'), `<div class="field"><label for="an-name">${t('acctName')}</label><input id="an-name" type="text" maxlength="80" autocomplete="off"></div>
-    <div class="field"><label for="an-wa">${t('waLabel')}</label><input id="an-wa" type="tel" dir="ltr" autocomplete="off" placeholder="+971 50 123 4567"></div>
+    <div class="field"><label for="an-wa">${t('waLabel')}</label><input id="an-wa" type="tel" dir="ltr" autocomplete="off"></div>
     ${curSelect('an', defCur, false)}
     ${openFields('an', 0)}
     <button class="btn pri" id="an-add">${t('add')}</button>`);
-  $('#an-name').focus();
+  document.activeElement && document.activeElement.blur();   // no keyboard until a box is tapped
 }
 function openAcctSettings() {
   const a = acctOf(chatAcct);
@@ -1913,8 +1913,8 @@ $('#main').addEventListener('click', async ev => {
   const el = ev.target;
   const row = el.closest('[data-id]');
   if (row) {
-    // no editing: a tap selects the entry (Delete or Share); a wrong one is deleted and typed again
-    if (row.classList.contains('bub')) { if (lpFired) { lpFired = false; return; } return toggleSel(row.dataset.id); }
+    // no editing: press and hold or slide sideways selects (Delete or Share); a plain tap only adds to a selection already started
+    if (row.classList.contains('bub')) { if (lpFired) { lpFired = false; return; } if (sel.size) toggleSel(row.dataset.id); return; }
     const e = entries.find(x => x.id === row.dataset.id); if (!e) return;
     chatAcct = e.person; cPeriod = isExp(chatAcct) ? 'thisMonth' : 'all'; cAsk = false; sel.clear(); tab = 'ask'; render(); return;
   }
@@ -2005,15 +2005,24 @@ $('#main').addEventListener('click', async ev => {
   if (el.dataset.rm) { methods.splice(+el.dataset.rm, 1); await saveSetting('methods', methods); return render(); }
 });
 // press and hold an entry in an account's chat to start selecting
-let lpTimer = 0, lpXY = null;
+let lpTimer = 0, lpXY = null, lpBub = null;
 const lpStop = () => clearTimeout(lpTimer);
 $('#main').addEventListener('pointerdown', ev => {
   const b = ev.target.closest('.bub'); if (!b) return;
-  lpFired = false; lpXY = [ev.clientX, ev.clientY]; lpStop();
+  lpFired = false; lpXY = [ev.clientX, ev.clientY]; lpBub = b; lpStop();
   lpTimer = setTimeout(() => { lpFired = true; toggleSel(b.dataset.id); if (navigator.vibrate) navigator.vibrate(15); }, 480);
 });
-['pointerup', 'pointercancel', 'pointerleave'].forEach(n => $('#main').addEventListener(n, lpStop));
-$('#main').addEventListener('pointermove', ev => { if (lpXY && Math.hypot(ev.clientX - lpXY[0], ev.clientY - lpXY[1]) > 10) lpStop(); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(n => $('#main').addEventListener(n, () => { lpStop(); lpBub = null; }));
+$('#main').addEventListener('pointermove', ev => {
+  if (!lpXY) return;
+  const dx = ev.clientX - lpXY[0], dy = ev.clientY - lpXY[1];
+  if (Math.hypot(dx, dy) > 10) lpStop();
+  // slide an entry sideways to select it, like a message
+  if (lpBub && !lpFired && Math.abs(dx) > 45 && Math.abs(dy) < 30) {
+    lpFired = true; const id = lpBub.dataset.id; lpBub = null;
+    if (!sel.has(id)) toggleSel(id); if (navigator.vibrate) navigator.vibrate(15);
+  }
+});
 $('#main').addEventListener('contextmenu', ev => { if (ev.target.closest('.bub')) ev.preventDefault(); });
 $('#main').addEventListener('input', ev => {
   const m = { q: 'q', ft: 'type', fm: 'method', ff: 'from', fto: 'to' }[ev.target.id];
