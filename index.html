@@ -650,7 +650,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '50';
+const VERSION = '51';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -665,6 +665,7 @@ const locked = () => !licensed && trialLeft() <= 0;
 function canWrite() {
   if (!locked()) return true;
   if ($('#dlg').open) $('#dlg').close();
+  if ($('#adlg').open) $('#adlg').close();
   tab = 'more'; sp = 'act'; render(); $('#main').scrollTop = 0; toast(t('lockedMsg'));
   return false;
 }
@@ -787,6 +788,7 @@ function walletHTML() {
 }
 // add capital to the wallet or take some out, without it being a payment to anyone
 function openWalletMove(sign) {
+  if (!canWrite()) return;
   const cs = Object.keys(wallet);
   sheet(t(sign > 0 ? 'walletAdd' : 'walletTake'), `${cs.length > 1 ? `<div class="field"><label for="wm-cur">${t('currency')}</label><select id="wm-cur">${cs.map(c => `<option value="${c}">${esc(curL(c))}</option>`).join('')}</select></div>` : ''}
     <div class="field"><label for="wm-amt">${t('amount')}</label><input id="wm-amt" type="text" inputmode="decimal" autocomplete="off"></div>
@@ -800,6 +802,7 @@ function openWalletMove(sign) {
   };
 }
 function openWallet(c) {
+  if (!canWrite()) return;
   c = c || defCur; const has = !!wallet[c];
   sheet(t('wallet'), `${curSelect('w', c, false)}<div class="field"><label for="w-amt">${t('walletNow')}</label><input id="w-amt" type="text" inputmode="decimal" autocomplete="off" value="${has && walletShown ? walletNow(c) / 100 : ''}"></div>
     <button class="btn pri" id="w-save">${t('save')}</button>${has ? `<button class="btn danger" id="w-del">${t('walletRemove')}</button>` : ''}`);
@@ -945,7 +948,7 @@ $('#adlg').addEventListener('click', async ev => {
     let a = acctOf(chatAcct);
     const open = readOpen('as');
     if (open === null) { toast(t('badAmount')); return $('#as-open').focus(); }
-    if (open && !canWrite()) return;
+    if (!canWrite()) return;
     if (!a) accounts.push(a = { name: chatAcct, wa: '', created: Date.now() });
     if ((a.open || 0) !== open) { a.open = open; a.openDate = ymd(new Date()); }
     if (!$('#as-cur').disabled && $('#as-cur').value) a.cur = $('#as-cur').value;
@@ -1990,7 +1993,7 @@ $('#main').addEventListener('click', async ev => {
   if (el.id === 'copyP') return shareStatement(true);
   if (el.id === 'bk') return doBackup();
   if (el.id === 'csv') return entries.length ? doCSV() : toast(t('nothingExport'));
-  if (el.id === 'imp') return $('#file').click();
+  if (el.id === 'imp') { if (canWrite()) $('#file').click(); return; }
   if (el.id === 'addm') {
     const v = $('#newm').value.trim();
     if (!v) return;
