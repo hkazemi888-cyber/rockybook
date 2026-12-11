@@ -346,7 +346,7 @@ const T = {
     delAcct: 'Delete this account', delWarn: (n, c) => `This deletes the account “${n}” and its ${c} for good. It can only be brought back from a backup file.`,
     delWarn0: n => `Delete the empty account “${n}”?`, typeDelete: 'Type DELETE to confirm', delGo: 'Delete account', acctDeleted: 'Account deleted', badWord: 'Type the word DELETE in capital letters',
     sendWa: 'Send on WhatsApp', whatsapp: 'WhatsApp', selEntries: 'Selected entries', nSel: n => `${n} selected`, acctBal: 'Balance',
-    holdHint: 'Tap an entry to change it. Press and hold to select several.',
+    holdHint: 'Tap an entry to select it, then Delete or Share.',
     chatPh: 'Type an entry or a question', send: 'Send', tryAsking: 'To ask a question', toAdd: 'To add an entry',
     chatHello: 'Type what happened and I will prepare the entry for you to confirm. You can also ask questions about your records.',
     entryExamples: p => [`Paid ${p} 500 cash for wiring`, 'Received 2000 from Khalid by cheque', 'Paid landlord 4000 cheque yesterday for rent'],
@@ -424,7 +424,7 @@ const T = {
     delAcct: 'یہ کھاتہ حذف کریں', delWarn: (n, c) => `اس سے کھاتہ “${n}” اور اس کے ${c} ہمیشہ کے لیے حذف ہو جائیں گے۔ یہ صرف بیک اپ فائل سے واپس آ سکتے ہیں۔`,
     delWarn0: n => `خالی کھاتہ “${n}” حذف کریں؟`, typeDelete: 'تصدیق کے لیے DELETE لکھیں', delGo: 'کھاتہ حذف کریں', acctDeleted: 'کھاتہ حذف ہو گیا', badWord: 'لفظ DELETE بڑے حروف میں لکھیں',
     sendWa: 'واٹس ایپ پر بھیجیں', whatsapp: 'واٹس ایپ', selEntries: 'منتخب اندراجات', nSel: n => `${n} منتخب`, acctBal: 'بیلنس',
-    holdHint: 'بدلنے کے لیے اندراج پر ٹیپ کریں۔ کئی چننے کے لیے دبا کر رکھیں۔',
+    holdHint: 'اندراج چننے کے لیے اس پر ٹیپ کریں، پھر حذف یا شیئر کریں۔',
     chatPh: 'اندراج یا سوال لکھیں', send: 'بھیجیں', tryAsking: 'سوال پوچھنے کے لیے', toAdd: 'اندراج کرنے کے لیے',
     chatHello: 'جو لین دین ہوا وہ لکھیں، میں اندراج تیار کر دوں گا اور آپ تصدیق کر دیں۔ آپ اپنے ریکارڈ کے بارے میں سوال بھی پوچھ سکتے ہیں۔',
     entryExamples: p => [`${p} کو 500 نقد دیے`, 'خالد سے 2000 چیک ملے', 'کل مالک مکان کو 4000 چیک دیے کرایہ'],
@@ -503,7 +503,7 @@ const T = {
     delAcct: 'حذف این حساب', delWarn: (n, c) => `حساب «${n}» و ${c} آن برای همیشه حذف می‌شود. فقط از فایل پشتیبان قابل بازگردانی است.`,
     delWarn0: n => `حساب خالی «${n}» حذف شود؟`, typeDelete: 'برای تأیید DELETE را بنویسید', delGo: 'حذف حساب', acctDeleted: 'حساب حذف شد', badWord: 'کلمه DELETE را با حروف بزرگ بنویسید',
     sendWa: 'ارسال در واتساپ', whatsapp: 'واتساپ', selEntries: 'ثبت‌های انتخاب‌شده', nSel: n => `${n} انتخاب شد`, acctBal: 'تراز',
-    holdHint: 'برای تغییر، روی ثبت بزنید. برای انتخاب چند ثبت، نگه دارید.',
+    holdHint: 'برای انتخاب، روی ثبت بزنید؛ سپس حذف یا اشتراک‌گذاری.',
     chatPh: 'یک ثبت یا سؤال بنویسید', send: 'ارسال', tryAsking: 'برای پرسیدن سؤال', toAdd: 'برای افزودن ثبت',
     chatHello: 'بنویسید چه اتفاقی افتاد تا ثبت را آماده کنم و شما تأیید کنید. همچنین می‌توانید درباره سوابق خود سؤال بپرسید.',
     entryExamples: p => [`به ${p} 500 نقد دادم`, 'از خالد 2000 چک گرفتم', 'دیروز به صاحبخانه 4000 چک دادم برای اجاره'],
@@ -582,7 +582,7 @@ const T = {
     delAcct: 'Ҳазфи ин ҳисоб', delWarn: (n, c) => `Ҳисоби «${n}» ва ${c} он барои ҳамеша ҳазф мешавад. Онро танҳо аз файли нусхаи эҳтиётӣ баргардондан мумкин аст.`,
     delWarn0: n => `Ҳисоби холии «${n}» ҳазф шавад?`, typeDelete: 'Барои тасдиқ DELETE нависед', delGo: 'Ҳазфи ҳисоб', acctDeleted: 'Ҳисоб ҳазф шуд', badWord: 'Калимаи DELETE-ро бо ҳарфҳои калон нависед',
     sendWa: 'Фиристодан ба WhatsApp', whatsapp: 'WhatsApp', selEntries: 'Сабтҳои интихобшуда', nSel: n => `${n} интихоб шуд`, acctBal: 'Бақия',
-    holdHint: 'Барои тағйир сабтро пахш кунед. Барои интихоби чанд сабт пахш карда доред.',
+    holdHint: 'Барои интихоб сабтро пахш кунед, сипас «Нест кардан» ё «Мубодила».',
     chatPh: 'Сабт ё савол нависед', send: 'Фиристодан', tryAsking: 'Барои савол додан', toAdd: 'Барои илова кардани сабт',
     chatHello: 'Нависед, ки чӣ шуд, ва ман сабтро барои тасдиқи шумо омода мекунам. Инчунин дар бораи сабтҳоятон савол дода метавонед.',
     entryExamples: p => [`Ба ${p} 500 нақд додам`, 'Аз Холид 2000 чек гирифтам', 'Дирӯз ба соҳибхона 4000 чек додам барои иҷора'],
@@ -650,7 +650,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '45';
+const VERSION = '46';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -1496,7 +1496,7 @@ $('#fdlg').addEventListener('click', ev => {
   if (el.id === 'fclr') { foxLog[foxScope] = []; return renderFoxy(); }
   if (el.closest('[data-fex]')) return foxAsk(el.closest('[data-fex]').textContent);
   const row = el.closest('[data-id]');
-  if (row) { const e = entries.find(x => x.id === row.dataset.id); if (e) { $('#fdlg').close(); openEdit(e); } return; }
+  if (row) { const e = entries.find(x => x.id === row.dataset.id); if (e) { $('#fdlg').close(); chatAcct = e.person; cPeriod = isExp(chatAcct) ? 'thisMonth' : 'all'; cAsk = false; sel.clear(); tab = 'ask'; render(); } return; }
   const pr = el.closest('[data-person],[data-acct]');
   if (pr) { $('#fdlg').close(); chatAcct = pr.dataset.person || pr.dataset.acct; cPeriod = 'all'; cAsk = false; sel.clear(); tab = 'ask'; render(); }
 });
@@ -1913,8 +1913,10 @@ $('#main').addEventListener('click', async ev => {
   const el = ev.target;
   const row = el.closest('[data-id]');
   if (row) {
-    if (row.classList.contains('bub')) { if (lpFired) { lpFired = false; return; } if (sel.size) return toggleSel(row.dataset.id); }
-    return openEdit(entries.find(e => e.id === row.dataset.id));
+    // no editing: a tap selects the entry (Delete or Share); a wrong one is deleted and typed again
+    if (row.classList.contains('bub')) { if (lpFired) { lpFired = false; return; } return toggleSel(row.dataset.id); }
+    const e = entries.find(x => x.id === row.dataset.id); if (!e) return;
+    chatAcct = e.person; cPeriod = isExp(chatAcct) ? 'thisMonth' : 'all'; cAsk = false; sel.clear(); tab = 'ask'; render(); return;
   }
   const lb = el.closest('[data-lang]');
   if (lb) return setLang(lb.dataset.lang);
