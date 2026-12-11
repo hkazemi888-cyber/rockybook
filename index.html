@@ -162,7 +162,7 @@ details.msum summary{font-size:13px;text-transform:uppercase;letter-spacing:.05e
 .bub.sel{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
 #selbar{display:flex;align-items:center;gap:8px;margin-top:8px}
 #selbar span{flex:1;font-weight:600}
-#selbar .btn{margin:0;width:auto;padding:11px 14px}
+#selbar .btn{margin:0;width:auto;padding:11px 14px}#selbar span{min-width:0;font-size:14px}
 .hans{border:1px solid var(--accent);border-radius:14px;padding:4px 10px 2px;margin-bottom:12px}
 .hans .linkbtn{display:block;margin-inline-start:auto;padding:6px}
 #fab.txt{font-size:15px;font-weight:700;line-height:1.1}
@@ -332,6 +332,7 @@ const T = {
     acctHint: 'Choose I paid or I received, then type the amount, for example "200 cash cable". It is saved straight away. Tap a saved entry to change or delete it.',
     expName: 'Personal expenses', spent: 'Spent', expPh: 'Amount and what for, e.g. 45 grocery', totalSpent: 'Total spent',
     examplesAll: ['Who did I pay the most?', 'Total paid this month', 'Total received last month', 'Biggest payment', 'Total paid by cash'],
+    confirmDelN: n => `Delete ${n} entries? This cannot be undone.`,
     foxy: 'Ask Foxy', foxDel: 'Delete', foxClear: 'Clear all',
     searchAcct: 'Search name', monthSum: 'Monthly summary', homeEmpty: 'No accounts yet. Tap + to add one.',
     askAll: 'Ask about all accounts', askAbout: n => `Ask about ${n}`, askPh2: 'Type your question',
@@ -409,6 +410,7 @@ const T = {
     acctHint: '"میں نے ادا کیے" یا "مجھے وصول ہوئے" چنیں، پھر رقم لکھیں، مثلاً "200 نقد کیبل"۔ اندراج فوراً محفوظ ہو جاتا ہے۔ بدلنے یا حذف کرنے کے لیے اندراج پر ٹیپ کریں۔',
     expName: 'ذاتی اخراجات', spent: 'خرچ', expPh: 'رقم اور کس لیے، مثلاً 45 راشن', totalSpent: 'کل خرچ',
     examplesAll: ['سب سے زیادہ کس کو ادا کیے؟', 'اس مہینے کل کتنے ادا کیے؟', 'پچھلے مہینے کل کتنے وصول ہوئے؟', 'سب سے بڑی ادائیگی', 'نقد سے کل کتنے ادا کیے؟'],
+    confirmDelN: n => `${n} اندراجات حذف کریں؟ یہ واپس نہیں ہو سکتا۔`,
     foxy: 'فوکسی سے پوچھیں', foxDel: 'حذف کریں', foxClear: 'سب صاف کریں',
     searchAcct: 'نام تلاش کریں', monthSum: 'ماہانہ خلاصہ', homeEmpty: 'ابھی کوئی کھاتہ نہیں۔ نیا کھاتہ بنانے کے لیے + دبائیں۔',
     askAll: 'تمام کھاتوں کے بارے میں پوچھیں', askAbout: n => `${n} کے بارے میں پوچھیں`, askPh2: 'اپنا سوال لکھیں',
@@ -487,6 +489,7 @@ const T = {
     acctHint: '«پرداخت کردم» یا «دریافت کردم» را انتخاب کنید، سپس مبلغ را بنویسید، مثلاً «200 نقد کابل». بلافاصله ذخیره می‌شود. برای تغییر یا حذف، روی ثبت بزنید.',
     expName: 'هزینه‌های شخصی', spent: 'خرج', expPh: 'مبلغ و بابت چه، مثلاً 45 خواربار', totalSpent: 'جمع خرج',
     examplesAll: ['به چه کسی بیشترین پرداخت را داشتم؟', 'این ماه چقدر پرداخت کردم؟', 'ماه گذشته چقدر دریافت کردم؟', 'بزرگترین پرداخت', 'چقدر نقد پرداخت کردم؟'],
+    confirmDelN: n => `${n} ثبت حذف شود؟ این کار برگشت‌پذیر نیست.`,
     foxy: 'از فاکسی بپرس', foxDel: 'حذف', foxClear: 'پاک کردن همه',
     searchAcct: 'جستجوی نام', monthSum: 'خلاصه ماهانه', homeEmpty: 'هنوز حسابی نیست. برای افزودن، + را بزنید.',
     askAll: 'پرسش درباره همه حساب‌ها', askAbout: n => `پرسش درباره ${n}`, askPh2: 'سؤال خود را بنویسید',
@@ -565,6 +568,7 @@ const T = {
     acctHint: '«Пардохт кардам» ё «Дарёфт кардам»-ро интихоб кунед, сипас маблағро нависед, масалан «200 нақд кабел». Дарҳол сабт мешавад. Барои тағйир ё ҳазф сабтро пахш кунед.',
     expName: 'Хароҷоти шахсӣ', spent: 'Харҷ', expPh: 'Маблағ ва барои чӣ, масалан 45 хӯрокворӣ', totalSpent: 'Ҳамагӣ харҷ',
     examplesAll: ['Ба кӣ аз ҳама зиёд додам?', 'Ин моҳ чӣ қадар пардохт кардам?', 'Моҳи гузашта чӣ қадар гирифтам?', 'Калонтарин пардохт', 'Бо нақд чӣ қадар пардохт кардам?'],
+    confirmDelN: n => `${n} сабт нест карда шавад? Инро баргардондан намешавад.`,
     foxy: 'Аз Фокси пурс', foxDel: 'Нест кардан', foxClear: 'Тоза кардани ҳама',
     searchAcct: 'Ҷустуҷӯи ном', monthSum: 'Хулосаи моҳона', homeEmpty: 'Ҳанӯз ҳисоб нест. Барои илова + -ро пахш кунед.',
     askAll: 'Пурсиш дар бораи ҳамаи ҳисобҳо', askAbout: n => `Пурсиш дар бораи ${n}`, askPh2: 'Саволи худро нависед',
@@ -646,7 +650,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '44';
+const VERSION = '45';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -1523,7 +1527,7 @@ function renderFoot() {
   if (!el) return;
   if (sel.size) {
     const s = sums(entries.filter(e => sel.has(e.id)));
-    el.innerHTML = `<div id="selbar"><span>${t('nSel', sel.size)} · <bdi dir="ltr">${signed(s.net)}</bdi></span><button class="btn pri" id="selwa">${t(acctOf(chatAcct) && acctOf(chatAcct).wa ? 'whatsapp' : 'share')}</button><button class="btn" id="selx">${t('cancel')}</button></div>`;
+    el.innerHTML = `<div id="selbar"><span>${t('nSel', sel.size)} · <bdi dir="ltr">${signed(s.net)}</bdi></span><button class="btn danger" id="seldel">${t('foxDel')}</button><button class="btn pri" id="selwa">${t(acctOf(chatAcct) && acctOf(chatAcct).wa ? 'whatsapp' : 'share')}</button><button class="btn" id="selx" aria-label="${t('cancel')}">✕</button></div>`;
     return;
   }
   const up = '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>', down = '<svg viewBox="0 0 24 24"><path d="M17 7L7 17M15 17H7V9"/></svg>';
@@ -1936,6 +1940,13 @@ $('#main').addEventListener('click', async ev => {
   if (el.id === 'cask') { sel.clear(); renderFoot(); renderLog(); return openFoxy(chatAcct); }
   if (el.id === 'hfox') return openFoxy(filter.person);
   if (el.id === 'selx') { sel.clear(); return renderAsk(); }
+  if (el.id === 'seldel') {
+    if (!canWrite()) return;
+    const ids = [...sel];
+    if (!ids.length || !confirm(ids.length === 1 ? t('confirmDel') : t('confirmDelN', ids.length))) return;
+    await run('entries', 'readwrite', st => { ids.forEach(id => st.delete(id)); });
+    entries = entries.filter(x => !ids.includes(x.id)); sel.clear(); render(); return toast(t('deleted'));
+  }
   if (el.id === 'hclr') { hLog = []; return render(); }
   if (el.id === 'caskx') { cAsk = false; return renderAsk(); }
   if (el.closest('[data-cex]')) return chatAsk(el.closest('[data-cex]').textContent);
