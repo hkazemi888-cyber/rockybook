@@ -650,7 +650,7 @@ const saveSetting = (k, v) => run('settings', 'readwrite', s => s.put(v, k));
 // ---------- activation (codes are signed by the seller; only the public key is here) ----------
 const PUB = 'BMtZ38vMaxESeG3mwADC7xWxITlPcmcpo-P-jg4C7FqM_JqidStL1Atdu2aRorYOzrmUITga_w9OGhpiAcq_870';
 const TRIAL_DAYS = 7;
-const VERSION = '51';
+const VERSION = '52';
 let deviceId = '', firstRun = 0, licensed = false;
 const b64d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const devFmt = () => deviceId.slice(0, 4) + '-' + deviceId.slice(4);
@@ -1837,9 +1837,16 @@ async function giveFile(name, text, mime) {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   return true;
 }
+// Backup files (version 2) show amounts the way the app does, "10000.00"; inside the app they stay whole fils.
+// Version 1 files hold fils and still restore.
+const bkAmt = f => (f / 100).toFixed(2);
+const bkFils = v => Math.round(Number(v) * 100);
 async function doBackup() {
   const ok = await giveFile(`rockybook-backup-${ymd(new Date())}.json`,
-    JSON.stringify({ app: 'cashbook', version: 1, exported: new Date().toISOString(), trialStart: firstRun, methods, accounts, wallet, entries }, null, 1), 'application/json');
+    JSON.stringify({ app: 'cashbook', version: 2, exported: new Date().toISOString(), trialStart: firstRun, methods,
+      accounts: accounts.map(a => ({ ...a, ...(a.open ? { open: bkAmt(a.open) } : {}) })),
+      wallet: Object.fromEntries(Object.entries(wallet).map(([c, w]) => [c, { ...w, amount: bkAmt(w.amount), moves: (w.moves || []).map(m => ({ ...m, amt: bkAmt(m.amt) })) }])),
+      entries: entries.map(e => ({ ...e, amount: bkAmt(e.amount) })) }, null, 1), 'application/json');
   if (ok) { lastBackup = Date.now(); await saveSetting('lastBackup', lastBackup); render(); toast(t('backupDone')); }
 }
 function doCSV() {
@@ -1852,8 +1859,13 @@ function doCSV() {
 async function doImport(file) {
   let data;
   try { data = JSON.parse(await file.text()); } catch { toast(t('notBackup')); return; }
-  const list = Array.isArray(data) ? data : data && data.entries;
+  let list = Array.isArray(data) ? data : data && data.entries;
   if (!Array.isArray(list)) { toast(t('notBackup')); return; }
+  if (!Array.isArray(data) && Number(data.version) >= 2) {
+    list = list.map(e => e && typeof e === 'object' ? { ...e, amount: bkFils(e.amount) } : e);
+    if (Array.isArray(data.accounts)) data.accounts = data.accounts.map(a => a && a.open != null ? { ...a, open: bkFils(a.open) } : a);
+    if (data.wallet && typeof data.wallet === 'object') for (const w of Object.values(data.wallet)) if (w && typeof w === 'object') { w.amount = bkFils(w.amount); if (Array.isArray(w.moves)) w.moves = w.moves.map(m => m ? { ...m, amt: bkFils(m.amt) } : m); }
+  }
   const good = list.filter(e => e && e.id && (e.type === 'in' || e.type === 'out') && Number.isInteger(e.amount) && e.amount > 0 &&
     typeof e.person === 'string' && e.person && /^\d{4}-\d\d-\d\d$/.test(e.date) && /^\d\d:\d\d$/.test(e.time))
     .map(e => ({ id: String(e.id), type: e.type, amount: e.amount, person: e.person, date: e.date, time: e.time,
